@@ -1,0 +1,407 @@
+{
+  "shop": {
+    "name": "\u0421\u0442\u043E \u0438 \u0434\u0432\u0430\u043D\u0430\u0434\u0435\u0441\u0435\u0442",
+    "phones": [
+      {
+        "number": "\u002B359 889 107 481",
+        "nameBg": "\u041B\u044E\u0431\u043E\u043C\u0438\u0440 \u0426\u0435\u043A\u043E\u0432",
+        "nameEn": "Lyubomir Tsekov"
+      },
+      {
+        "number": "\u002B359 888 677 202",
+        "nameBg": "\u0421\u0435\u0440\u0433\u0435\u0439 \u041A\u0430\u043C\u0435\u043D\u043E\u0432",
+        "nameEn": "Sergey Kamenov"
+      }
+    ],
+    "email": "stoidvanadeset@gmail.com",
+    "addressBg": "\u0433\u0440. \u0421\u043E\u0444\u0438\u044F, \u0431\u0443\u043B. \u0415\u0432\u0440\u043E\u043F\u0430 138",
+    "addressEn": "city Sofia, bul. Evropa 138",
+    "hoursBg": "\u041F\u043E\u043D\u2013\u041F\u0435\u0442 11:00\u201316:00, ",
+    "hoursEn": "Mon-Fri 11:00-16:00",
+    "lat": 42.734,
+    "lng": 23.254972,
+    "samplePrices": true
+  },
+  "profiles": [
+    {
+      "id": "r20x20",
+      "name": "\u041A\u0443\u0442\u0438\u044F 20\u00D720\u00D71.5",
+      "kind": "rect",
+      "a": 20,
+      "b": 20,
+      "t": 1.5,
+      "roles": [
+        "infill",
+        "frame"
+      ],
+      "kgPerM": 0.871
+    },
+    {
+      "id": "r30x20",
+      "name": "\u041A\u0443\u0442\u0438\u044F 30\u00D720\u00D71.5",
+      "kind": "rect",
+      "a": 30,
+      "b": 20,
+      "t": 1.5,
+      "roles": [
+        "infill",
+        "frame"
+      ],
+      "kgPerM": 1.107
+    },
+    {
+      "id": "r40x20",
+      "name": "\u041A\u0443\u0442\u0438\u044F 40\u00D720\u00D72",
+      "kind": "rect",
+      "a": 40,
+      "b": 20,
+      "t": 2,
+      "roles": [
+        "frame",
+        "infill",
+        "slat"
+      ],
+      "kgPerM": 1.758
+    },
+    {
+      "id": "r40x40",
+      "name": "\u041A\u0443\u0442\u0438\u044F 40\u00D740\u00D72",
+      "kind": "rect",
+      "a": 40,
+      "b": 40,
+      "t": 2,
+      "roles": [
+        "post",
+        "frame",
+        "handrail"
+      ],
+      "kgPerM": 2.386
+    },
+    {
+      "id": "r50x30",
+      "name": "\u041A\u0443\u0442\u0438\u044F 50\u00D730\u00D72",
+      "kind": "rect",
+      "a": 50,
+      "b": 30,
+      "t": 2,
+      "roles": [
+        "frame",
+        "handrail",
+        "post"
+      ],
+      "kgPerM": 2.386
+    },
+    {
+      "id": "r60x40",
+      "name": "\u041A\u0443\u0442\u0438\u044F 60\u00D740\u00D72",
+      "kind": "rect",
+      "a": 60,
+      "b": 40,
+      "t": 2,
+      "roles": [
+        "post",
+        "frame",
+        "handrail"
+      ],
+      "kgPerM": 3.014
+    },
+    {
+      "id": "r60x20",
+      "name": "\u041A\u0443\u0442\u0438\u044F 60\u00D720\u00D71.5",
+      "kind": "rect",
+      "a": 60,
+      "b": 20,
+      "t": 1.5,
+      "roles": [
+        "slat"
+      ],
+      "kgPerM": 1.813
+    },
+    {
+      "id": "r80x20",
+      "name": "\u041A\u0443\u0442\u0438\u044F 80\u00D720\u00D71.5",
+      "kind": "rect",
+      "a": 80,
+      "b": 20,
+      "t": 1.5,
+      "roles": [
+        "slat"
+      ],
+      "kgPerM": 2.284
+    },
+    {
+      "id": "r60x60",
+      "name": "\u041A\u0443\u0442\u0438\u044F 60\u00D760\u00D73",
+      "kind": "rect",
+      "a": 60,
+      "b": 60,
+      "t": 3,
+      "roles": [
+        "post"
+      ],
+      "kgPerM": 5.369
+    },
+    {
+      "id": "r80x80",
+      "name": "\u041A\u0443\u0442\u0438\u044F 80\u00D780\u00D73",
+      "kind": "rect",
+      "a": 80,
+      "b": 80,
+      "t": 3,
+      "roles": [
+        "post"
+      ],
+      "kgPerM": 7.253
+    },
+    {
+      "id": "o42",
+      "name": "\u0422\u0440\u044A\u0431\u0430 \u00D842\u00D72",
+      "kind": "round",
+      "a": 42.4,
+      "b": 42.4,
+      "t": 2,
+      "roles": [
+        "handrail",
+        "post"
+      ],
+      "kgPerM": 1.993
+    },
+    {
+      "id": "o27",
+      "name": "\u0422\u0440\u044A\u0431\u0430 \u00D827\u00D72",
+      "kind": "round",
+      "a": 26.9,
+      "b": 26.9,
+      "t": 2,
+      "roles": [
+        "post"
+      ],
+      "kgPerM": 1.228
+    },
+    {
+      "id": "sq12",
+      "name": "\u041A\u0432\u0430\u0434\u0440\u0430\u0442 \u043F\u043B\u044A\u0442\u0435\u043D 12\u00D712",
+      "kind": "sqbar",
+      "a": 12,
+      "b": 12,
+      "t": 0,
+      "roles": [
+        "infill"
+      ],
+      "kgPerM": 1.13
+    },
+    {
+      "id": "sq14",
+      "name": "\u041A\u0432\u0430\u0434\u0440\u0430\u0442 \u043F\u043B\u044A\u0442\u0435\u043D 14\u00D714",
+      "kind": "sqbar",
+      "a": 14,
+      "b": 14,
+      "t": 0,
+      "roles": [
+        "infill"
+      ],
+      "kgPerM": 1.539
+    },
+    {
+      "id": "sq16",
+      "name": "\u041A\u0432\u0430\u0434\u0440\u0430\u0442 \u043F\u043B\u044A\u0442\u0435\u043D 16\u00D716",
+      "kind": "sqbar",
+      "a": 16,
+      "b": 16,
+      "t": 0,
+      "roles": [
+        "infill"
+      ],
+      "kgPerM": 2.01
+    },
+    {
+      "id": "rb16",
+      "name": "\u041A\u0440\u044A\u0433\u044A\u043B \u043F\u043B\u044A\u0442\u0435\u043D \u00D816",
+      "kind": "rbar",
+      "a": 16,
+      "b": 16,
+      "t": 0,
+      "roles": [
+        "infill"
+      ],
+      "kgPerM": 1.578
+    },
+    {
+      "id": "fl12x6",
+      "name": "\u0428\u0438\u043D\u0430 12\u00D76 (\u043E\u0440\u043D\u0430\u043C\u0435\u043D\u0442\u0438)",
+      "kind": "flat",
+      "a": 12,
+      "b": 12,
+      "t": 6,
+      "roles": [
+        "ornament"
+      ],
+      "kgPerM": 0.565
+    },
+    {
+      "id": "fl20x4",
+      "name": "\u0428\u0438\u043D\u0430 20\u00D74",
+      "kind": "flat",
+      "a": 20,
+      "b": 20,
+      "t": 4,
+      "roles": [
+        "ornament",
+        "infill"
+      ],
+      "kgPerM": 0.628
+    }
+  ],
+  "fence": {
+    "postSpacing": 2500,
+    "pillarSpacing": 3000,
+    "patterns": [
+      "vbars",
+      "spears",
+      "rings",
+      "scrolls",
+      "arch",
+      "invarch",
+      "lattice",
+      "grid",
+      "hslats",
+      "sheet"
+    ],
+    "defaultProfiles": {
+      "post": "r60x60",
+      "frame": "r40x40",
+      "infill": "sq14",
+      "slat": "r60x20"
+    }
+  },
+  "railing": {
+    "postSpacing": 1200,
+    "pillarSpacing": 0,
+    "patterns": [
+      "vbars",
+      "rings",
+      "scrolls",
+      "lattice",
+      "grid",
+      "hslats",
+      "sheet"
+    ],
+    "defaultProfiles": {
+      "post": "r40x40",
+      "handrail": "r50x30",
+      "frame": "r40x20",
+      "infill": "sq12",
+      "slat": "r40x20"
+    }
+  },
+  "site": {
+    "texts": {},
+    "categoryNames": {},
+    "hiddenCategories": [],
+    "addedCategories": [],
+    "removedCategories": [],
+    "subNames": {},
+    "announcementOn": false,
+    "announcement": {
+      "bg": "",
+      "en": ""
+    },
+    "accent": "#b0532a",
+    "heroImage": "",
+    "showHow": true,
+    "showMap": true
+  },
+  "finishes": [
+    "none",
+    "paint",
+    "galv",
+    "galvpaint"
+  ],
+  "categories": [
+    {
+      "id": "fences-gates",
+      "count": 255,
+      "cover": "img/catalog/fences-gates/t/0846.jpg"
+    },
+    {
+      "id": "railings",
+      "count": 182,
+      "cover": "img/catalog/railings/t/1174.jpg"
+    },
+    {
+      "id": "beds",
+      "count": 146,
+      "cover": "img/catalog/beds/t/1553.jpg"
+    },
+    {
+      "id": "tables",
+      "count": 172,
+      "cover": "img/catalog/tables/t/0650.jpg"
+    },
+    {
+      "id": "seating",
+      "count": 142,
+      "cover": "img/catalog/seating/t/1730.jpg"
+    },
+    {
+      "id": "lamps",
+      "count": 355,
+      "cover": "img/catalog/lamps/t/0153.jpg"
+    },
+    {
+      "id": "mirrors",
+      "count": 137,
+      "cover": "img/catalog/mirrors/t/0740.jpg"
+    },
+    {
+      "id": "hooks",
+      "count": 88,
+      "cover": "img/catalog/hooks/t/0121.jpg"
+    },
+    {
+      "id": "fireplace",
+      "count": 98,
+      "cover": "img/catalog/fireplace/t/1389.jpg"
+    },
+    {
+      "id": "plant-stands",
+      "count": 58,
+      "cover": "img/catalog/plant-stands/t/1816.jpg"
+    },
+    {
+      "id": "shelves",
+      "count": 39,
+      "cover": "img/catalog/shelves/t/1630.jpg"
+    },
+    {
+      "id": "wine-racks",
+      "count": 29,
+      "cover": "img/catalog/wine-racks/t/0001.jpg"
+    },
+    {
+      "id": "curtain-rods",
+      "count": 17,
+      "cover": "img/catalog/curtain-rods/t/0136.jpg"
+    },
+    {
+      "id": "decorations",
+      "count": 15,
+      "cover": "img/catalog/decorations/t/0045.jpg"
+    },
+    {
+      "id": "panels",
+      "count": 13,
+      "cover": "img/catalog/panels/t/1124.jpg"
+    },
+    {
+      "id": "signs",
+      "count": 12,
+      "cover": "img/catalog/signs/t/1795.jpg"
+    },
+    {
+      "id": "loungers",
+      "count": 6,
+      "cover": "img/catalog/loungers/t/1877.jpg"
+    }
+  ]
+}

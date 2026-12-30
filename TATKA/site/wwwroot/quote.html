@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оферта</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  body { background: #e9e6e0; }
+  .sheet { background: #fff; width: min(210mm, 100%); margin: 1.5rem auto; padding: 16mm 16mm 12mm; box-shadow: var(--shadow); }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--iron); padding-bottom: .8rem; margin-bottom: 1.2rem; }
+  .top .brand { color: var(--iron); font-size: 2rem; }
+  .top .brand b { color: var(--rust); }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 1rem 0; }
+  .shots img { border: 1px solid var(--line); border-radius: 4px; width: 100%; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  td { padding: .5rem 0; border-bottom: 1px solid var(--paper-2); }
+  td:last-child { text-align: right; font-weight: 600; }
+  tr.total td { font-size: 1.3rem; font-family: var(--serif); border-bottom: 0; border-top: 2px solid var(--iron); }
+  ul.spec { padding-left: 1.1rem; margin: 0; }
+  .actions { text-align: center; margin: 1rem; }
+  @media print { body { background: #fff; } .sheet { box-shadow: none; margin: 0; width: auto; padding: 0; } .actions { display: none; } @page { size: A4; margin: 14mm; } }
+</style>
+</head>
+<body>
+<div class="actions"><button class="btn accent" onclick="print()" id="pbtn">Запази като PDF</button></div>
+<div class="sheet" id="q"></div>
+<script type="module">
+import { esc } from '/js/common.js';
+const d = JSON.parse(localStorage.getItem('sto12-quote') || 'null');
+const en = d?.lang === 'en';
+const L = en ? {
+  title: 'Quote', no: 'Inquiry no.', date: 'Date', spec: 'Specification', product: 'Product (manufacture)', install: 'Installation', total: 'Total',
+  site: 'Installation address', note: 'Price on request. The price, lead time and payment method are confirmed after we contact you.',
+  noinst: 'not included', pending: 'to be confirmed', onreq: 'On request', save: 'Save as PDF', weight: 'Approx. weight', min: 'Minimum order value applied.'
+} : {
+  title: 'Оферта', no: 'Запитване №', date: 'Дата', spec: 'Спецификация', product: 'Изделие (изработка)', install: 'Монтаж', total: 'Общо',
+  site: 'Адрес за монтаж', note: 'Цена при запитване. Цената, срокът и начинът на плащане се потвърждават, след като се свържем с вас.',
+  noinst: 'не е включен', pending: 'ще бъде уточнен', onreq: 'При запитване', save: 'Запази като PDF', weight: 'Приблизително тегло', min: 'Приложена е минималната стойност на поръчка.'
+};
+document.getElementById('pbtn').textContent = L.save;
+document.title = `${L.title} — ${d?.shop?.name || ''}`;
+if (!d) document.getElementById('q').textContent = '—';
+else {
+  const inst = d.installation ? L.onreq : L.noinst;
+  document.getElementById('q').innerHTML = `
+    <div class="top">
+      <div><div class="brand"><img src="/img/logo.svg" alt="">${esc(d.shop.name)}</div><div class="small muted">${esc(en ? d.shop.addressEn : d.shop.addressBg)} · ${esc((d.shop.phones || []).map(p => p.number).join(" · "))} · ${esc(d.shop.email)}</div></div>
+      <div style="text-align:right"><h2 style="margin:0">${L.title}</h2>
+        <div class="small">${d.id ? `${L.no} <strong>${esc(d.id)}</strong><br>` : ''}${L.date}: ${new Date(d.date).toLocaleDateString(en ? 'en-GB' : 'bg-BG')}</div></div>
+    </div>
+    <div class="shots">${(d.shots || []).map(s => `<img src="${s}" alt="">`).join('')}</div>
+    <h3>${L.spec}</h3>
+    <ul class="spec">${d.summary.map(l => `<li>${esc(l)}</li>`).join('')}
+      ${d.weightKg ? `<li>${L.weight}: ${(d.weightKg < 10 ? d.weightKg : Math.round(d.weightKg)).toLocaleString(en ? 'en-GB' : 'bg-BG')} ${en ? 'kg' : 'кг'}</li>` : ''}</ul>
+    ${d.address ? `<p style="margin-top:1rem"><strong>${L.site}:</strong> ${esc(d.address)}</p>` : ''}
+    <table>
+      <tr><td>${L.product}</td><td>${L.onreq}</td></tr>
+      <tr><td>${L.install}</td><td>${inst}</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:1.5rem">${L.note}</p>`;
+  if (d.shots?.length) Promise.all([...document.images].map(i => i.decode().catch(() => {}))).then(() => setTimeout(() => print(), 300));
+}
+</script>
+</body>
+</html>
