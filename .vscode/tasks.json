@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Сто и 12: start server",
+      "detail": "Inquiries, real prices and the owner panel. Go Live forwards /api to it.",
+      "type": "shell",
+      "command": "dotnet run --project \"${workspaceFolder}/TATKA/site/Sto12.csproj\" --urls http://127.0.0.1:5112",
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "silent", "panel": "dedicated" }
+    }
+  ]
+}

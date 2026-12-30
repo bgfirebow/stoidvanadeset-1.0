@@ -1,0 +1,3836 @@
+[
+    {
+        "id":  "d0004",
+        "cat":  "wine-racks",
+        "img":  "img/catalog/wine-racks/0004.jpg",
+        "w":  787,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "оо",
+                          "x":  372,
+                          "y":  1292,
+                          "w":  10,
+                          "h":  24,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "oo",
+                          "x":  372,
+                          "y":  1292,
+                          "w":  10,
+                          "h":  24,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0006",
+        "cat":  "wine-racks",
+        "img":  "img/catalog/wine-racks/0006.jpg",
+        "w":  524,
+        "h":  640,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "!æaa",
+                          "x":  339,
+                          "y":  64,
+                          "w":  117,
+                          "h":  373,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0036",
+        "cat":  "decorations",
+        "img":  "img/catalog/decorations/0036.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "\u0027 е:аг;.\u0027",
+                          "x":  178,
+                          "y":  291,
+                          "w":  21,
+                          "h":  56,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "Ълг",
+                          "x":  948,
+                          "y":  601,
+                          "w":  28,
+                          "h":  39,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0037",
+        "cat":  "decorations",
+        "img":  "img/catalog/decorations/0037.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "\u0027iAk.",
+                          "x":  437,
+                          "y":  557,
+                          "w":  29,
+                          "h":  52,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "41",
+                          "x":  724,
+                          "y":  394,
+                          "w":  35,
+                          "h":  30,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0108",
+        "cat":  "hooks",
+        "img":  "img/catalog/hooks/0108.jpg",
+        "w":  240,
+        "h":  400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  ". А//К=А",
+                          "x":  104,
+                          "y":  24,
+                          "w":  97,
+                          "h":  362,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  ". A//KSA{",
+                          "x":  104,
+                          "y":  24,
+                          "w":  97,
+                          "h":  362,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0113",
+        "cat":  "hooks",
+        "img":  "img/catalog/hooks/0113.jpg",
+        "w":  960,
+        "h":  640,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "71",
+                          "x":  430,
+                          "y":  40,
+                          "w":  64,
+                          "h":  58,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0174",
+        "cat":  "lamps",
+        "img":  "img/catalog/lamps/0174.jpg",
+        "w":  490,
+        "h":  622,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ШЗО [L",
+                          "x":  450,
+                          "y":  388,
+                          "w":  8,
+                          "h":  35,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "LUDO L L",
+                          "x":  450,
+                          "y":  388,
+                          "w":  8,
+                          "h":  35,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0176",
+        "cat":  "lamps",
+        "img":  "img/catalog/lamps/0176.jpg",
+        "w":  768,
+        "h":  1024,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "LOOZ/GO/ZO",
+                          "x":  37,
+                          "y":  809,
+                          "w":  30,
+                          "h":  190,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "LOOZ/90/ZO",
+                          "x":  37,
+                          "y":  809,
+                          "w":  30,
+                          "h":  190,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0395",
+        "cat":  "lamps",
+        "img":  "img/catalog/lamps/0395.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  ",ђз7Зг",
+                          "x":  209,
+                          "y":  131,
+                          "w":  49,
+                          "h":  130,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0407",
+        "cat":  "lamps",
+        "img":  "img/catalog/lamps/0407.jpg",
+        "w":  300,
+        "h":  476,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "Ili",
+                          "x":  239,
+                          "y":  87,
+                          "w":  32,
+                          "h":  19,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0413",
+        "cat":  "lamps",
+        "img":  "img/catalog/lamps/0413.jpg",
+        "w":  281,
+        "h":  500,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ttp:j",
+                          "x":  268,
+                          "y":  339,
+                          "w":  11,
+                          "h":  24,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "i110Wf",
+                          "x":  268,
+                          "y":  229,
+                          "w":  9,
+                          "h":  35,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "WiiIoW•Forge •",
+                          "x":  265,
+                          "y":  375,
+                          "w":  16,
+                          "h":  94,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "ttp:/ /ww",
+                          "x":  268,
+                          "y":  313,
+                          "w":  11,
+                          "h":  50,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "illowf",
+                          "x":  268,
+                          "y":  229,
+                          "w":  9,
+                          "h":  35,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0423",
+        "cat":  "lamps",
+        "img":  "img/catalog/lamps/0423.jpg",
+        "w":  256,
+        "h":  502,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "4.5",
+                          "x":  28,
+                          "y":  272,
+                          "w":  21,
+                          "h":  29,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "45",
+                          "x":  28,
+                          "y":  272,
+                          "w":  21,
+                          "h":  29,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0447",
+        "cat":  "lamps",
+        "img":  "img/catalog/lamps/0447.jpg",
+        "w":  315,
+        "h":  500,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "Red Wi110W Fo",
+                          "x":  303,
+                          "y":  405,
+                          "w":  10,
+                          "h":  91,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "е http:j”www.redwi110Wforge.com",
+                          "x":  303,
+                          "y":  167,
+                          "w":  12,
+                          "h":  223,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "Red Willow FO",
+                          "x":  303,
+                          "y":  405,
+                          "w":  10,
+                          "h":  91,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "e • http://www.redwillowforge.com",
+                          "x":  303,
+                          "y":  167,
+                          "w":  12,
+                          "h":  223,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0457",
+        "cat":  "lamps",
+        "img":  "img/catalog/lamps/0457.jpg",
+        "w":  297,
+        "h":  500,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "- мон!м РОИ",
+                          "x":  4,
+                          "y":  169,
+                          "w":  10,
+                          "h":  122,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "- MOII!M pou",
+                          "x":  4,
+                          "y":  169,
+                          "w":  10,
+                          "h":  122,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0458",
+        "cat":  "lamps",
+        "img":  "img/catalog/lamps/0458.jpg",
+        "w":  328,
+        "h":  500,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "Red Wi110W Forge",
+                          "x":  315,
+                          "y":  385,
+                          "w":  12,
+                          "h":  113,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "Red Willow Forge -",
+                          "x":  315,
+                          "y":  376,
+                          "w":  12,
+                          "h":  122,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0538",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0538.jpg",
+        "w":  672,
+        "h":  1043,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "3.9",
+                          "x":  124,
+                          "y":  832,
+                          "w":  23,
+                          "h":  35,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0540",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0540.jpg",
+        "w":  394,
+        "h":  500,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "\u0027 :b$iiliii\u0027l\u0027",
+                          "x":  0,
+                          "y":  176,
+                          "w":  35,
+                          "h":  210,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "\u0027 lir$iiiiizß",
+                          "x":  0,
+                          "y":  176,
+                          "w":  35,
+                          "h":  210,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  ".jno",
+                          "x":  358,
+                          "y":  111,
+                          "w":  17,
+                          "h":  37,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0546",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0546.jpg",
+        "w":  800,
+        "h":  516,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "AYA",
+                          "x":  336,
+                          "y":  190,
+                          "w":  65,
+                          "h":  109,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0570",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0570.jpg",
+        "w":  1168,
+        "h":  1135,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "e,-gu",
+                          "x":  374,
+                          "y":  37,
+                          "w":  31,
+                          "h":  100,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0587",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0587.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "00",
+                          "x":  79,
+                          "y":  1191,
+                          "w":  21,
+                          "h":  50,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "гат",
+                          "x":  225,
+                          "y":  423,
+                          "w":  65,
+                          "h":  89,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "дхз??",
+                          "x":  825,
+                          "y":  879,
+                          "w":  46,
+                          "h":  69,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "no",
+                          "x":  79,
+                          "y":  1191,
+                          "w":  21,
+                          "h":  50,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0608",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0608.jpg",
+        "w":  400,
+        "h":  300,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "iiU11",
+                          "x":  141,
+                          "y":  86,
+                          "w":  18,
+                          "h":  47,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "ran.l",
+                          "x":  375,
+                          "y":  0,
+                          "w":  25,
+                          "h":  67,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0614",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0614.jpg",
+        "w":  417,
+        "h":  240,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "11",
+                          "x":  127,
+                          "y":  61,
+                          "w":  16,
+                          "h":  17,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0636",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0636.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "миве-т",
+                          "x":  629,
+                          "y":  0,
+                          "w":  32,
+                          "h":  152,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0657",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0657.jpg",
+        "w":  800,
+        "h":  506,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "Ч iiv,.",
+                          "x":  594,
+                          "y":  309,
+                          "w":  32,
+                          "h":  76,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0677",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0677.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "577",
+                          "x":  786,
+                          "y":  21,
+                          "w":  256,
+                          "h":  296,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0695",
+        "cat":  "tables",
+        "img":  "img/catalog/tables/0695.jpg",
+        "w":  200,
+        "h":  89,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "3E3t",
+                          "x":  166,
+                          "y":  10,
+                          "w":  25,
+                          "h":  50,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0732",
+        "cat":  "mirrors",
+        "img":  "img/catalog/mirrors/0732.jpg",
+        "w":  768,
+        "h":  1024,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "9006/90/9",
+                          "x":  24,
+                          "y":  819,
+                          "w":  33,
+                          "h":  170,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "900t/80/9",
+                          "x":  24,
+                          "y":  819,
+                          "w":  33,
+                          "h":  170,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0765",
+        "cat":  "mirrors",
+        "img":  "img/catalog/mirrors/0765.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "gooz \u00270L",
+                          "x":  74,
+                          "y":  1258,
+                          "w":  25,
+                          "h":  111,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "gooz \u0027OL",
+                          "x":  74,
+                          "y":  1258,
+                          "w":  25,
+                          "h":  111,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "1.1",
+                          "x":  942,
+                          "y":  419,
+                          "w":  14,
+                          "h":  19,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0794",
+        "cat":  "mirrors",
+        "img":  "img/catalog/mirrors/0794.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "9006/90/ -ь",
+                          "x":  51,
+                          "y":  1110,
+                          "w":  40,
+                          "h":  254,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "J7—.l",
+                          "x":  212,
+                          "y":  622,
+                          "w":  20,
+                          "h":  36,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "900Z/90/",
+                          "x":  51,
+                          "y":  1164,
+                          "w":  40,
+                          "h":  200,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0814",
+        "cat":  "mirrors",
+        "img":  "img/catalog/mirrors/0814.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "дооа \u0027zz",
+                          "x":  74,
+                          "y":  1255,
+                          "w":  25,
+                          "h":  115,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "gooz \u0027zz",
+                          "x":  74,
+                          "y":  1255,
+                          "w":  25,
+                          "h":  115,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0819",
+        "cat":  "mirrors",
+        "img":  "img/catalog/mirrors/0819.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "900710b/ t",
+                          "x":  61,
+                          "y":  1118,
+                          "w":  48,
+                          "h":  258,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0847",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0847.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "впит",
+                          "x":  304,
+                          "y":  765,
+                          "w":  31,
+                          "h":  105,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "iii",
+                          "x":  287,
+                          "y":  184,
+                          "w":  109,
+                          "h":  203,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "шап",
+                          "x":  399,
+                          "y":  196,
+                          "w":  70,
+                          "h":  195,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "швп",
+                          "x":  474,
+                          "y":  205,
+                          "w":  63,
+                          "h":  190,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "шва",
+                          "x":  544,
+                          "y":  213,
+                          "w":  60,
+                          "h":  185,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "лап",
+                          "x":  610,
+                          "y":  222,
+                          "w":  56,
+                          "h":  180,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "unuv",
+                          "x":  304,
+                          "y":  765,
+                          "w":  31,
+                          "h":  105,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "iää",
+                          "x":  287,
+                          "y":  184,
+                          "w":  109,
+                          "h":  203,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0861",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0861.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "41",
+                          "x":  692,
+                          "y":  522,
+                          "w":  25,
+                          "h":  23,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0862",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0862.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "змпп»и",
+                          "x":  576,
+                          "y":  587,
+                          "w":  25,
+                          "h":  113,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "mww—",
+                          "x":  685,
+                          "y":  533,
+                          "w":  26,
+                          "h":  167,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "умп.ы",
+                          "x":  994,
+                          "y":  634,
+                          "w":  16,
+                          "h":  67,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "вам",
+                          "x":  1021,
+                          "y":  712,
+                          "w":  24,
+                          "h":  84,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0863",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0863.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "\u0027iii*!",
+                          "x":  165,
+                          "y":  336,
+                          "w":  16,
+                          "h":  25,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  ",nazumfd",
+                          "x":  948,
+                          "y":  528,
+                          "w":  49,
+                          "h":  220,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  ":iiiiö!",
+                          "x":  165,
+                          "y":  336,
+                          "w":  16,
+                          "h":  25,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0864",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0864.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "UTEVN",
+                          "x":  1038,
+                          "y":  535,
+                          "w":  26,
+                          "h":  96,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0865",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0865.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "——411",
+                          "x":  387,
+                          "y":  645,
+                          "w":  18,
+                          "h":  68,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0867",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0867.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "2-2",
+                          "x":  214,
+                          "y":  1027,
+                          "w":  12,
+                          "h":  27,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "!АуЧ",
+                          "x":  293,
+                          "y":  366,
+                          "w":  13,
+                          "h":  36,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "2-2",
+                          "x":  214,
+                          "y":  1027,
+                          "w":  12,
+                          "h":  27,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0871",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0871.jpg",
+        "w":  1152,
+        "h":  864,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ц;",
+                          "x":  45,
+                          "y":  41,
+                          "w":  16,
+                          "h":  25,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0876",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0876.jpg",
+        "w":  600,
+        "h":  800,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "о-обт ох хтзто",
+                          "x":  528,
+                          "y":  248,
+                          "w":  28,
+                          "h":  273,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "o-oöm ox xm?mo",
+                          "x":  528,
+                          "y":  248,
+                          "w":  28,
+                          "h":  273,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0878",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0878.jpg",
+        "w":  800,
+        "h":  600,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ииншл",
+                          "x":  111,
+                          "y":  485,
+                          "w":  15,
+                          "h":  81,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "ишшлп:",
+                          "x":  181,
+                          "y":  467,
+                          "w":  16,
+                          "h":  80,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "тхыпш,",
+                          "x":  282,
+                          "y":  453,
+                          "w":  13,
+                          "h":  53,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "мптипя, W",
+                          "x":  355,
+                          "y":  417,
+                          "w":  14,
+                          "h":  71,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "1.2",
+                          "x":  354,
+                          "y":  68,
+                          "w":  29,
+                          "h":  30,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "mritt",
+                          "x":  231,
+                          "y":  409,
+                          "w":  17,
+                          "h":  44,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "1.2",
+                          "x":  354,
+                          "y":  68,
+                          "w":  29,
+                          "h":  30,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0879",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0879.jpg",
+        "w":  287,
+        "h":  404,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "cms ю",
+                          "x":  198,
+                          "y":  267,
+                          "w":  10,
+                          "h":  102,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "CY\u0027S",
+                          "x":  198,
+                          "y":  335,
+                          "w":  10,
+                          "h":  34,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0883",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0883.jpg",
+        "w":  1400,
+        "h":  492,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "45.",
+                          "x":  118,
+                          "y":  74,
+                          "w":  29,
+                          "h":  32,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "iSiB\u0027W„.t",
+                          "x":  345,
+                          "y":  173,
+                          "w":  40,
+                          "h":  153,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0896",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0896.jpg",
+        "w":  800,
+        "h":  1067,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "FiF",
+                          "x":  314,
+                          "y":  864,
+                          "w":  36,
+                          "h":  58,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0902",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0902.jpg",
+        "w":  800,
+        "h":  600,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "1)",
+                          "x":  725,
+                          "y":  165,
+                          "w":  16,
+                          "h":  18,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0904",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0904.jpg",
+        "w":  448,
+        "h":  336,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ШО6Ф",
+                          "x":  430,
+                          "y":  137,
+                          "w":  11,
+                          "h":  46,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0907",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0907.jpg",
+        "w":  960,
+        "h":  720,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "$3",
+                          "x":  90,
+                          "y":  58,
+                          "w":  69,
+                          "h":  75,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0910",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0910.jpg",
+        "w":  520,
+        "h":  389,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ьтг.•",
+                          "x":  213,
+                          "y":  202,
+                          "w":  17,
+                          "h":  68,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "—ЗЕЕ",
+                          "x":  380,
+                          "y":  194,
+                          "w":  14,
+                          "h":  62,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "LW.U",
+                          "x":  213,
+                          "y":  202,
+                          "w":  17,
+                          "h":  68,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "gmre",
+                          "x":  394,
+                          "y":  194,
+                          "w":  15,
+                          "h":  61,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0912",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0912.jpg",
+        "w":  577,
+        "h":  400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  ", в-•ли",
+                          "x":  12,
+                          "y":  132,
+                          "w":  8,
+                          "h":  44,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0914",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0914.jpg",
+        "w":  356,
+        "h":  242,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "а — ама.»",
+                          "x":  46,
+                          "y":  109,
+                          "w":  26,
+                          "h":  130,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0920",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0920.jpg",
+        "w":  321,
+        "h":  292,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "Јаипг",
+                          "x":  87,
+                          "y":  203,
+                          "w":  21,
+                          "h":  27,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0923",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0923.jpg",
+        "w":  633,
+        "h":  368,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "в ААК.„,",
+                          "x":  146,
+                          "y":  59,
+                          "w":  21,
+                          "h":  230,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0925",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0925.jpg",
+        "w":  532,
+        "h":  261,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "iL..Aii,7\u0027",
+                          "x":  0,
+                          "y":  54,
+                          "w":  24,
+                          "h":  104,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0939",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0939.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "р,лй",
+                          "x":  306,
+                          "y":  828,
+                          "w":  105,
+                          "h":  123,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0941",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0941.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "Augmon.",
+                          "x":  450,
+                          "y":  478,
+                          "w":  51,
+                          "h":  277,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "IZLi",
+                          "x":  520,
+                          "y":  361,
+                          "w":  19,
+                          "h":  63,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0942",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0942.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "•x:seaavav",
+                          "x":  344,
+                          "y":  601,
+                          "w":  42,
+                          "h":  348,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "вата Тх",
+                          "x":  633,
+                          "y":  745,
+                          "w":  58,
+                          "h":  304,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0952",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0952.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "Ј•ит а",
+                          "x":  670,
+                          "y":  571,
+                          "w":  72,
+                          "h":  274,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0953",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0953.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "la•v",
+                          "x":  802,
+                          "y":  693,
+                          "w":  27,
+                          "h":  97,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0956",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0956.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "еле.",
+                          "x":  608,
+                          "y":  965,
+                          "w":  17,
+                          "h":  35,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "IMO.",
+                          "x":  608,
+                          "y":  965,
+                          "w":  17,
+                          "h":  35,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0972",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0972.jpg",
+        "w":  800,
+        "h":  600,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "гы:нза",
+                          "x":  433,
+                          "y":  245,
+                          "w":  13,
+                          "h":  47,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0977",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0977.jpg",
+        "w":  780,
+        "h":  455,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "уг",
+                          "x":  198,
+                          "y":  230,
+                          "w":  36,
+                          "h":  51,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0979",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0979.jpg",
+        "w":  800,
+        "h":  600,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "76i",
+                          "x":  101,
+                          "y":  373,
+                          "w":  26,
+                          "h":  54,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "itäi",
+                          "x":  101,
+                          "y":  373,
+                          "w":  26,
+                          "h":  54,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0988",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0988.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "-era. W",
+                          "x":  85,
+                          "y":  458,
+                          "w":  10,
+                          "h":  60,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0994",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0994.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "17-",
+                          "x":  276,
+                          "y":  252,
+                          "w":  17,
+                          "h":  17,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "17- t?",
+                          "x":  276,
+                          "y":  236,
+                          "w":  17,
+                          "h":  33,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d0997",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/0997.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "\u0027 lii",
+                          "x":  134,
+                          "y":  755,
+                          "w":  64,
+                          "h":  96,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "а пазтгп:—",
+                          "x":  435,
+                          "y":  182,
+                          "w":  41,
+                          "h":  366,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "a tasevvn;ar-",
+                          "x":  435,
+                          "y":  182,
+                          "w":  41,
+                          "h":  366,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1004",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1004.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "llq",
+                          "x":  1020,
+                          "y":  0,
+                          "w":  103,
+                          "h":  71,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1008",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1008.jpg",
+        "w":  640,
+        "h":  480,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  ". - ВЪВ. —",
+                          "x":  588,
+                          "y":  195,
+                          "w":  12,
+                          "h":  61,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1009",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1009.jpg",
+        "w":  733,
+        "h":  466,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "шваъ",
+                          "x":  582,
+                          "y":  147,
+                          "w":  24,
+                          "h":  94,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1014",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1014.jpg",
+        "w":  1280,
+        "h":  960,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "ora",
+                          "x":  625,
+                          "y":  755,
+                          "w":  34,
+                          "h":  74,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1015",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1015.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "sit.t.",
+                          "x":  934,
+                          "y":  102,
+                          "w":  22,
+                          "h":  43,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1019",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1019.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "4,2,",
+                          "x":  632,
+                          "y":  110,
+                          "w":  50,
+                          "h":  60,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1020",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1020.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ч“пчдв;.—•",
+                          "x":  911,
+                          "y":  514,
+                          "w":  35,
+                          "h":  212,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1023",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1023.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "чаъи",
+                          "x":  567,
+                          "y":  644,
+                          "w":  23,
+                          "h":  81,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "ЛИШИШ“",
+                          "x":  864,
+                          "y":  485,
+                          "w":  45,
+                          "h":  215,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1024",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1024.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "“fll\u0027•;",
+                          "x":  501,
+                          "y":  588,
+                          "w":  23,
+                          "h":  55,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "гшшиш",
+                          "x":  500,
+                          "y":  477,
+                          "w":  21,
+                          "h":  99,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "АЕдиъи",
+                          "x":  556,
+                          "y":  667,
+                          "w":  24,
+                          "h":  124,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "п»шиијш",
+                          "x":  616,
+                          "y":  488,
+                          "w":  27,
+                          "h":  170,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1025",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1025.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "т:тт:",
+                          "x":  692,
+                          "y":  409,
+                          "w":  14,
+                          "h":  45,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  ".94.",
+                          "x":  1001,
+                          "y":  448,
+                          "w":  37,
+                          "h":  46,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1028",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1028.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ГОА",
+                          "x":  16,
+                          "y":  288,
+                          "w":  55,
+                          "h":  65,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1031",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1031.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "-“tjt¯",
+                          "x":  774,
+                          "y":  520,
+                          "w":  29,
+                          "h":  51,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1033",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1033.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "i-g:zt-",
+                          "x":  1042,
+                          "y":  336,
+                          "w":  35,
+                          "h":  67,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1034",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1034.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "U*ll",
+                          "x":  1317,
+                          "y":  449,
+                          "w":  16,
+                          "h":  51,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1039",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1039.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "Ofg",
+                          "x":  164,
+                          "y":  0,
+                          "w":  51,
+                          "h":  58,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1041",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1041.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ДДТ",
+                          "x":  867,
+                          "y":  496,
+                          "w":  50,
+                          "h":  159,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "д,шдг",
+                          "x":  1035,
+                          "y":  528,
+                          "w":  89,
+                          "h":  180,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1043",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1043.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "умм«хх —",
+                          "x":  836,
+                          "y":  334,
+                          "w":  16,
+                          "h":  116,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "liii",
+                          "x":  211,
+                          "y":  52,
+                          "w":  80,
+                          "h":  121,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1045",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1045.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "знс,.",
+                          "x":  1239,
+                          "y":  301,
+                          "w":  18,
+                          "h":  38,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1047",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1047.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "rc•E",
+                          "x":  374,
+                          "y":  552,
+                          "w":  16,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "и.млт",
+                          "x":  888,
+                          "y":  649,
+                          "w":  8,
+                          "h":  43,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "•n.mr—",
+                          "x":  840,
+                          "y":  638,
+                          "w":  9,
+                          "h":  53,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1049",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1049.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "В,.ДХ",
+                          "x":  530,
+                          "y":  96,
+                          "w":  30,
+                          "h":  93,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1050",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1050.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "TTli\u0027",
+                          "x":  395,
+                          "y":  678,
+                          "w":  35,
+                          "h":  98,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "11",
+                          "x":  454,
+                          "y":  692,
+                          "w":  18,
+                          "h":  23,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1051",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1051.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "N1113",
+                          "x":  355,
+                          "y":  681,
+                          "w":  25,
+                          "h":  91,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1071",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1071.jpg",
+        "w":  800,
+        "h":  468,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "-jiij",
+                          "x":  19,
+                          "y":  0,
+                          "w":  92,
+                          "h":  192,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1072",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1072.jpg",
+        "w":  400,
+        "h":  350,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "4-3",
+                          "x":  56,
+                          "y":  133,
+                          "w":  11,
+                          "h":  17,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1088",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1088.jpg",
+        "w":  800,
+        "h":  600,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "е.",
+                          "x":  657,
+                          "y":  334,
+                          "w":  13,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "1",
+                          "x":  641,
+                          "y":  373,
+                          "w":  39,
+                          "h":  16,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  ".zct--.-",
+                          "x":  762,
+                          "y":  139,
+                          "w":  19,
+                          "h":  57,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1089",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1089.jpg",
+        "w":  800,
+        "h":  600,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "i!ij",
+                          "x":  0,
+                          "y":  0,
+                          "w":  472,
+                          "h":  360,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1094",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1094.jpg",
+        "w":  700,
+        "h":  525,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "5.",
+                          "x":  347,
+                          "y":  151,
+                          "w":  13,
+                          "h":  32,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1100",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1100.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "vee,",
+                          "x":  1173,
+                          "y":  461,
+                          "w":  17,
+                          "h":  35,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1110",
+        "cat":  "fences-gates",
+        "img":  "img/catalog/fences-gates/1110.jpg",
+        "w":  1152,
+        "h":  864,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "\u0027 тап",
+                          "x":  958,
+                          "y":  579,
+                          "w":  73,
+                          "h":  245,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1120",
+        "cat":  "panels",
+        "img":  "img/catalog/panels/1120.jpg",
+        "w":  324,
+        "h":  300,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "44",
+                          "x":  199,
+                          "y":  19,
+                          "w":  60,
+                          "h":  79,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "44",
+                          "x":  199,
+                          "y":  19,
+                          "w":  60,
+                          "h":  79,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1130",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1130.jpg",
+        "w":  428,
+        "h":  599,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "il\u0026kii",
+                          "x":  0,
+                          "y":  367,
+                          "w":  55,
+                          "h":  183,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1132",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1132.jpg",
+        "w":  428,
+        "h":  599,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "jW\u0026iijFi4",
+                          "x":  314,
+                          "y":  173,
+                          "w":  114,
+                          "h":  390,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1137",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1137.jpg",
+        "w":  428,
+        "h":  599,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "00",
+                          "x":  84,
+                          "y":  308,
+                          "w":  24,
+                          "h":  38,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "00",
+                          "x":  84,
+                          "y":  308,
+                          "w":  24,
+                          "h":  38,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1144",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1144.jpg",
+        "w":  450,
+        "h":  340,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "-4S",
+                          "x":  166,
+                          "y":  167,
+                          "w":  16,
+                          "h":  48,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1160",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1160.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "00 \u0027.5",
+                          "x":  1271,
+                          "y":  923,
+                          "w":  16,
+                          "h":  48,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1165",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1165.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "(0",
+                          "x":  204,
+                          "y":  926,
+                          "w":  15,
+                          "h":  21,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "(0",
+                          "x":  204,
+                          "y":  926,
+                          "w":  15,
+                          "h":  21,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1179",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1179.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "4",
+                          "x":  370,
+                          "y":  740,
+                          "w":  16,
+                          "h":  15,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "4",
+                          "x":  370,
+                          "y":  740,
+                          "w":  16,
+                          "h":  15,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1181",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1181.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  ". з; ъэ..\u0027ћ",
+                          "x":  206,
+                          "y":  367,
+                          "w":  24,
+                          "h":  59,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1187",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1187.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "КУА\\",
+                          "x":  496,
+                          "y":  219,
+                          "w":  164,
+                          "h":  188,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1189",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1189.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "45",
+                          "x":  411,
+                          "y":  299,
+                          "w":  17,
+                          "h":  25,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "45",
+                          "x":  411,
+                          "y":  299,
+                          "w":  17,
+                          "h":  25,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1194",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1194.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "4-4SS4sA",
+                          "x":  254,
+                          "y":  233,
+                          "w":  55,
+                          "h":  246,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1195",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1195.jpg",
+        "w":  787,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  ":eiß.: .",
+                          "x":  381,
+                          "y":  676,
+                          "w":  19,
+                          "h":  53,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1202",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1202.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "П2ПЗЕ•ЗР",
+                          "x":  755,
+                          "y":  23,
+                          "w":  175,
+                          "h":  786,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1204",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1204.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "оо",
+                          "x":  91,
+                          "y":  914,
+                          "w":  22,
+                          "h":  48,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "00",
+                          "x":  91,
+                          "y":  914,
+                          "w":  22,
+                          "h":  48,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1225",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1225.jpg",
+        "w":  599,
+        "h":  428,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "aeuu",
+                          "x":  333,
+                          "y":  315,
+                          "w":  9,
+                          "h":  46,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1227",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1227.jpg",
+        "w":  599,
+        "h":  428,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "/llV/VlVl//j",
+                          "x":  37,
+                          "y":  44,
+                          "w":  29,
+                          "h":  124,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "////l///le)y—",
+                          "x":  106,
+                          "y":  15,
+                          "w":  43,
+                          "h":  158,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "////ii////c//D!e",
+                          "x":  106,
+                          "y":  15,
+                          "w":  43,
+                          "h":  158,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1264",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1264.jpg",
+        "w":  400,
+        "h":  245,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "6",
+                          "x":  80,
+                          "y":  105,
+                          "w":  17,
+                          "h":  15,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "“ lllhhhhl",
+                          "x":  163,
+                          "y":  0,
+                          "w":  41,
+                          "h":  126,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "lhhllhhl",
+                          "x":  191,
+                          "y":  0,
+                          "w":  40,
+                          "h":  91,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1273",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1273.jpg",
+        "w":  1064,
+        "h":  620,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "-—2F7A",
+                          "x":  940,
+                          "y":  337,
+                          "w":  42,
+                          "h":  144,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1279",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1279.jpg",
+        "w":  1280,
+        "h":  960,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "г=рг",
+                          "x":  905,
+                          "y":  604,
+                          "w":  75,
+                          "h":  194,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1281",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1281.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  ": 3,4,",
+                          "x":  396,
+                          "y":  666,
+                          "w":  24,
+                          "h":  28,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1284",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1284.jpg",
+        "w":  488,
+        "h":  400,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "SIA\u0027 I n",
+                          "x":  386,
+                          "y":  57,
+                          "w":  23,
+                          "h":  55,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1287",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1287.jpg",
+        "w":  1400,
+        "h":  969,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "lJilJ\u0026h1L",
+                          "x":  1239,
+                          "y":  26,
+                          "w":  161,
+                          "h":  426,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1290",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1290.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "4",
+                          "x":  488,
+                          "y":  680,
+                          "w":  51,
+                          "h":  56,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1291",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1291.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "оо",
+                          "x":  1255,
+                          "y":  610,
+                          "w":  11,
+                          "h":  24,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "oo",
+                          "x":  1255,
+                          "y":  610,
+                          "w":  11,
+                          "h":  24,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1298",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1298.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "31",
+                          "x":  648,
+                          "y":  684,
+                          "w":  55,
+                          "h":  103,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1302",
+        "cat":  "railings",
+        "img":  "img/catalog/railings/1302.jpg",
+        "w":  1400,
+        "h":  787,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "-мдУ",
+                          "x":  1274,
+                          "y":  481,
+                          "w":  23,
+                          "h":  94,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1328",
+        "cat":  "fireplace",
+        "img":  "img/catalog/fireplace/1328.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "?44f",
+                          "x":  995,
+                          "y":  381,
+                          "w":  37,
+                          "h":  40,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1370",
+        "cat":  "fireplace",
+        "img":  "img/catalog/fireplace/1370.jpg",
+        "w":  480,
+        "h":  720,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "94",
+                          "x":  264,
+                          "y":  485,
+                          "w":  21,
+                          "h":  22,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1391",
+        "cat":  "fireplace",
+        "img":  "img/catalog/fireplace/1391.jpg",
+        "w":  400,
+        "h":  300,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "7,",
+                          "x":  317,
+                          "y":  0,
+                          "w":  83,
+                          "h":  112,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1413",
+        "cat":  "fireplace",
+        "img":  "img/catalog/fireplace/1413.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "дра",
+                          "x":  969,
+                          "y":  571,
+                          "w":  31,
+                          "h":  41,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1415",
+        "cat":  "fireplace",
+        "img":  "img/catalog/fireplace/1415.jpg",
+        "w":  486,
+        "h":  179,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "»пли",
+                          "x":  300,
+                          "y":  24,
+                          "w":  28,
+                          "h":  117,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1428",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1428.jpg",
+        "w":  600,
+        "h":  486,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "ceo",
+                          "x":  76,
+                          "y":  13,
+                          "w":  34,
+                          "h":  136,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1449",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1449.jpg",
+        "w":  550,
+        "h":  651,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  ":ibbiiJ \u0027",
+                          "x":  425,
+                          "y":  408,
+                          "w":  56,
+                          "h":  149,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1455",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1455.jpg",
+        "w":  800,
+        "h":  523,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ППГЛ",
+                          "x":  497,
+                          "y":  104,
+                          "w":  33,
+                          "h":  117,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1503",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1503.jpg",
+        "w":  752,
+        "h":  420,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "uiå",
+                          "x":  324,
+                          "y":  197,
+                          "w":  51,
+                          "h":  55,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1521",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1521.jpg",
+        "w":  300,
+        "h":  150,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "•к*.\u0027.",
+                          "x":  259,
+                          "y":  30,
+                          "w":  41,
+                          "h":  100,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1537",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1537.jpg",
+        "w":  1200,
+        "h":  1360,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "о ох;",
+                          "x":  984,
+                          "y":  1225,
+                          "w":  19,
+                          "h":  73,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "оо.ча",
+                          "x":  1047,
+                          "y":  1225,
+                          "w":  22,
+                          "h":  73,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1539",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1539.jpg",
+        "w":  597,
+        "h":  400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "мре",
+                          "x":  68,
+                          "y":  141,
+                          "w":  46,
+                          "h":  114,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1544",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1544.jpg",
+        "w":  1400,
+        "h":  856,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "r*ij",
+                          "x":  795,
+                          "y":  460,
+                          "w":  18,
+                          "h":  20,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1559",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1559.jpg",
+        "w":  500,
+        "h":  361,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ефф",
+                          "x":  226,
+                          "y":  234,
+                          "w":  21,
+                          "h":  55,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1562",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1562.jpg",
+        "w":  600,
+        "h":  584,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "Mil1f[tlHll",
+                          "x":  347,
+                          "y":  178,
+                          "w":  42,
+                          "h":  127,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "YIIIFIIIHII",
+                          "x":  347,
+                          "y":  178,
+                          "w":  42,
+                          "h":  127,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1581",
+        "cat":  "beds",
+        "img":  "img/catalog/beds/1581.jpg",
+        "w":  800,
+        "h":  501,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "Zif\u003e—",
+                          "x":  279,
+                          "y":  0,
+                          "w":  158,
+                          "h":  365,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1618",
+        "cat":  "shelves",
+        "img":  "img/catalog/shelves/1618.jpg",
+        "w":  768,
+        "h":  1392,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "wawa",
+                          "x":  432,
+                          "y":  304,
+                          "w":  232,
+                          "h":  824,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1630",
+        "cat":  "shelves",
+        "img":  "img/catalog/shelves/1630.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "Т,",
+                          "x":  134,
+                          "y":  39,
+                          "w":  15,
+                          "h":  23,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "L,",
+                          "x":  134,
+                          "y":  39,
+                          "w":  15,
+                          "h":  23,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1632",
+        "cat":  "shelves",
+        "img":  "img/catalog/shelves/1632.jpg",
+        "w":  250,
+        "h":  488,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "4.",
+                          "x":  171,
+                          "y":  49,
+                          "w":  18,
+                          "h":  13,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1633",
+        "cat":  "shelves",
+        "img":  "img/catalog/shelves/1633.jpg",
+        "w":  330,
+        "h":  600,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "Alli",
+                          "x":  99,
+                          "y":  523,
+                          "w":  24,
+                          "h":  22,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1645",
+        "cat":  "seating",
+        "img":  "img/catalog/seating/1645.jpg",
+        "w":  237,
+        "h":  349,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "Ill",
+                          "x":  91,
+                          "y":  28,
+                          "w":  63,
+                          "h":  72,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1674",
+        "cat":  "seating",
+        "img":  "img/catalog/seating/1674.jpg",
+        "w":  576,
+        "h":  390,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "i\u0027_i\u0027b \u0027",
+                          "x":  248,
+                          "y":  342,
+                          "w":  27,
+                          "h":  48,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1678",
+        "cat":  "seating",
+        "img":  "img/catalog/seating/1678.jpg",
+        "w":  1141,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "о",
+                          "x":  687,
+                          "y":  1221,
+                          "w":  12,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "Ь",
+                          "x":  748,
+                          "y":  1219,
+                          "w":  20,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "2",
+                          "x":  810,
+                          "y":  1217,
+                          "w":  12,
+                          "h":  16,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "о",
+                          "x":  886,
+                          "y":  1215,
+                          "w":  14,
+                          "h":  15,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "Ь",
+                          "x":  713,
+                          "y":  1186,
+                          "w":  20,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "Ь",
+                          "x":  748,
+                          "y":  1185,
+                          "w":  19,
+                          "h":  19,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "ф",
+                          "x":  823,
+                          "y":  1187,
+                          "w":  10,
+                          "h":  12,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "s",
+                          "x":  886,
+                          "y":  1182,
+                          "w":  12,
+                          "h":  15,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "о",
+                          "x":  686,
+                          "y":  1154,
+                          "w":  12,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "Ь",
+                          "x":  747,
+                          "y":  1152,
+                          "w":  20,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "0)",
+                          "x":  768,
+                          "y":  1152,
+                          "w":  12,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "2",
+                          "x":  808,
+                          "y":  1150,
+                          "w":  13,
+                          "h":  15,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "Ф",
+                          "x":  822,
+                          "y":  1153,
+                          "w":  10,
+                          "h":  12,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "о",
+                          "x":  685,
+                          "y":  1120,
+                          "w":  12,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "Ф",
+                          "x":  821,
+                          "y":  1120,
+                          "w":  10,
+                          "h":  12,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "O",
+                          "x":  687,
+                          "y":  1221,
+                          "w":  12,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "b",
+                          "x":  748,
+                          "y":  1219,
+                          "w":  20,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "o",
+                          "x":  886,
+                          "y":  1215,
+                          "w":  14,
+                          "h":  15,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "O",
+                          "x":  686,
+                          "y":  1187,
+                          "w":  13,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "b",
+                          "x":  713,
+                          "y":  1186,
+                          "w":  20,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "b",
+                          "x":  748,
+                          "y":  1185,
+                          "w":  19,
+                          "h":  19,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "s",
+                          "x":  886,
+                          "y":  1182,
+                          "w":  12,
+                          "h":  15,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "O",
+                          "x":  686,
+                          "y":  1154,
+                          "w":  12,
+                          "h":  18,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "O",
+                          "x":  685,
+                          "y":  1120,
+                          "w":  12,
+                          "h":  18,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1683",
+        "cat":  "seating",
+        "img":  "img/catalog/seating/1683.jpg",
+        "w":  528,
+        "h":  752,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "rra",
+                          "x":  242,
+                          "y":  194,
+                          "w":  8,
+                          "h":  10,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1686",
+        "cat":  "seating",
+        "img":  "img/catalog/seating/1686.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "ИВ? “ \u0027ltT",
+                          "x":  675,
+                          "y":  524,
+                          "w":  95,
+                          "h":  435,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "bg",
+                          "text":  "т.",
+                          "x":  741,
+                          "y":  449,
+                          "w":  16,
+                          "h":  15,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1705",
+        "cat":  "seating",
+        "img":  "img/catalog/seating/1705.jpg",
+        "w":  441,
+        "h":  600,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "дпрьћ",
+                          "x":  0,
+                          "y":  28,
+                          "w":  214,
+                          "h":  572,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1751",
+        "cat":  "seating",
+        "img":  "img/catalog/seating/1751.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "»;bboz»",
+                          "x":  72,
+                          "y":  1299,
+                          "w":  36,
+                          "h":  101,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1773",
+        "cat":  "seating",
+        "img":  "img/catalog/seating/1773.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  ". 908.:1\u0027",
+                          "x":  1266,
+                          "y":  876,
+                          "w":  35,
+                          "h":  142,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1800",
+        "cat":  "signs",
+        "img":  "img/catalog/signs/1800.jpg",
+        "w":  1400,
+        "h":  1050,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "4)",
+                          "x":  336,
+                          "y":  617,
+                          "w":  16,
+                          "h":  14,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1830",
+        "cat":  "plant-stands",
+        "img":  "img/catalog/plant-stands/1830.jpg",
+        "w":  859,
+        "h":  1138,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "-.Х:4ф",
+                          "x":  569,
+                          "y":  552,
+                          "w":  64,
+                          "h":  164,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1839",
+        "cat":  "plant-stands",
+        "img":  "img/catalog/plant-stands/1839.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "L0-po-6L",
+                          "x":  91,
+                          "y":  1191,
+                          "w":  58,
+                          "h":  172,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "LO-vo-61",
+                          "x":  91,
+                          "y":  1191,
+                          "w":  58,
+                          "h":  172,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1840",
+        "cat":  "plant-stands",
+        "img":  "img/catalog/plant-stands/1840.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "“LO-PO-6",
+                          "x":  0,
+                          "y":  1132,
+                          "w":  41,
+                          "h":  162,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "oz:tL \u0027LO-PO-6 L",
+                          "x":  0,
+                          "y":  1113,
+                          "w":  41,
+                          "h":  282,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1841",
+        "cat":  "plant-stands",
+        "img":  "img/catalog/plant-stands/1841.jpg",
+        "w":  1050,
+        "h":  1400,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  "LO-PO-6L",
+                          "x":  11,
+                          "y":  1113,
+                          "w":  30,
+                          "h":  175,
+                          "vertical":  true
+                      },
+                      {
+                          "lang":  "en-US",
+                          "text":  "LO-PO-61",
+                          "x":  11,
+                          "y":  1113,
+                          "w":  30,
+                          "h":  175,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1848",
+        "cat":  "plant-stands",
+        "img":  "img/catalog/plant-stands/1848.jpg",
+        "w":  650,
+        "h":  1168,
+        "lines":  [
+                      {
+                          "lang":  "bg",
+                          "text":  ";укг",
+                          "x":  230,
+                          "y":  1079,
+                          "w":  25,
+                          "h":  36,
+                          "vertical":  true
+                      }
+                  ]
+    },
+    {
+        "id":  "d1870",
+        "cat":  "plant-stands",
+        "img":  "img/catalog/plant-stands/1870.jpg",
+        "w":  532,
+        "h":  276,
+        "lines":  [
+                      {
+                          "lang":  "en-US",
+                          "text":  "5",
+                          "x":  373,
+                          "y":  235,
+                          "w":  19,
+                          "h":  15,
+                          "vertical":  true
+                      }
+                  ]
+    }
+]

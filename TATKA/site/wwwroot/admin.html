@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Панел — Сто и дванадесет</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  body { background: #eeebe5; }
+  .bar { background: var(--iron); color: #fff; }
+  .bar .wrap { display: flex; align-items: center; gap: 1rem; height: 56px; }
+  .tabs { display: flex; gap: .2rem; margin-left: 1rem; flex-wrap: wrap; }
+  .tabs button { background: none; border: 0; color: #cfc9be; padding: .5em .8em; font: inherit; cursor: pointer; border-radius: 4px; }
+  .tabs button.on { background: #fff; color: var(--iron); font-weight: 600; }
+  .bar .out { margin-left: auto; }
+  main { padding: 1.5rem 0 4rem; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; margin-bottom: 1rem; }
+  table.t { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  table.t th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: .4rem; border-bottom: 2px solid var(--paper-2); }
+  table.t td { padding: .45rem .4rem; border-bottom: 1px solid var(--paper-2); vertical-align: middle; }
+  table.t tr.click { cursor: pointer; }
+  table.t tr.click:hover { background: var(--paper); }
+  table.t input, table.t select { padding: .3em .4em; font-size: .85rem; }
+  .badge { display: inline-block; font-size: .75rem; padding: .1em .55em; border-radius: 999px; background: var(--paper-2); font-weight: 600; }
+  .badge.new { background: #fde2d3; color: var(--rust-2); }
+  .badge.done, .badge.accepted { background: #dcefdf; color: var(--ok); }
+  .accept { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; margin-bottom: 1rem; }
+  .accept span { flex: 1 1 200px; }
+  .badge.cancelled, .badge.spam { background: #eee; color: #666; }
+  .badge.damaged { background: #f8d4d4; color: #8f1d1d; }
+  .orders .oq { width: 100%; max-width: 480px; margin-bottom: .7rem; }
+  .orders .chips { margin-bottom: .8rem; }
+  .orders .oimg { width: 64px; }
+  .orders td[data-l] { white-space: nowrap; }
+  .orders .oimg img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); display: block; }
+  .orders .omsg { max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .orders .linkb { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  @media (max-width: 760px) {
+    .bar .wrap { height: auto; flex-wrap: wrap; padding-top: .5rem; padding-bottom: .5rem; }
+    .tabs { order: 3; margin-left: 0; width: 100%; }
+    .orders thead { display: none; }
+    .orders table.t, .orders tbody, .orders td { display: block; }
+    .orders tr { display: block; position: relative; padding: .7rem 0 .7rem 72px; min-height: 76px; border-bottom: 1px solid var(--line); }
+    .orders table.t td { border: 0; padding: .1rem 0; }
+    .orders td[data-l]::before { content: attr(data-l); color: var(--muted); }
+    .orders .oimg { position: absolute; left: 0; top: .7rem; }
+  }
+  .cat-add { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: flex-end; margin: .8rem 0 1rem; padding: .8rem 1rem .2rem; background: var(--paper); border-radius: var(--radius); }
+  .cat-add .field { flex: 1 1 200px; } .cat-add .btn { margin-bottom: .9rem; } .cat-add .err { flex: 1 0 100%; margin: 0 0 .6rem; } .cat-add .err:empty { display: none; }
+  .cats-t input:not([type=checkbox]) { width: 100%; } .cats-t .n { text-align: right; color: var(--muted); } .cats-t td:last-child { text-align: right; white-space: nowrap; }
+  .cats-gone { list-style: none; margin: .4rem 0 0; padding: 0; } .cats-gone li { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: center; padding: .45rem .4rem; border-bottom: 1px solid var(--paper-2); } .cats-gone .btn { margin-left: auto; }
+  .cats-t .fresh { animation: fresh 4s; } @keyframes fresh { from, 60% { background: #fff4d6; } }
+  .bare { grid-column: 1 / -1; padding: 1.5rem; text-align: center; background: #fff; border-radius: var(--radius); }
+  .selbar .mv { display: inline-flex; gap: .4rem; align-items: center; } .selbar .selto { width: auto; max-width: 14rem; padding-block: .35rem; }
+  .cat-del { padding: 1.4rem; } .cat-del h2 { padding-right: 2.5rem; }
+  .cat-del .to { margin: .3rem 0 .8rem 1.6rem; }
+  @media (max-width: 760px) {
+    .cats-t thead { display: none; } .cats-t, .cats-t tbody { display: block; }
+    .cats-t tr { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: .3rem .6rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+    table.cats-t td { border: 0; padding: 0; } .cats-t td:nth-child(3) { grid-column: 2; grid-row: 2; }  .cats-t td:last-child { grid-column: 3; grid-row: 2; }
+  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .2rem 1rem; }
+  .savebar { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: .8rem 0; display: flex; gap: .8rem; align-items: center; z-index: 5; }
+  .dgrid { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .dcard { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .8rem; }
+  .dcard img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; cursor: pointer; }
+  .dcard .m { padding: .4rem .5rem; border-top: 1px solid var(--paper-2); display: flex; justify-content: space-between; gap: .3rem; align-items: center; }
+  .dcard { position: relative; }
+  .dcard .pick { position: absolute; top: .35rem; left: .35rem; margin: 0; padding: .3rem; line-height: 0; background: rgba(255,255,255,.9); border-radius: 5px; cursor: pointer; }
+  .dcard .pick input { width: 18px; height: 18px; margin: 0; cursor: pointer; }
+  .dcard:has(.pick input:checked) { outline: 2px solid var(--rust); }
+  .dcard .rm { display: block; width: 100%; border: 0; border-top: 1px solid var(--paper-2); background: none; padding: .5rem; font: inherit; color: var(--rust-2); cursor: pointer; }
+  .dcard .rm:hover { background: var(--paper); }
+  .savebar[hidden] { display: none; }
+  .selbar { padding-left: 1rem; padding-right: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+  .toast.undo { bottom: 7.5rem; }
+  .toast button { background: none; border: 0; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; margin-left: .6rem; }
+  .dcard.hid img { opacity: .35; }
+  .dcard.flag { outline: 2px solid #e2a400; }
+  .shots img { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  .toast { position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); background: var(--iron); color: #fff; padding: .6rem 1.1rem; border-radius: 6px; z-index: 200; }
+  h2 { font-size: 1.4rem; }
+  .login { max-width: 360px; margin: 10vh auto; }
+  .login.wide { max-width: 520px; margin: 4vh auto; }
+  .code { font-size: 1.3rem; letter-spacing: .12em; max-width: 240px; }
+  .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--rust-2); text-decoration: underline; cursor: pointer; }
+  .tfsteps { padding-left: 1.2rem; }
+  .tfsteps > li { margin-bottom: 1rem; }
+  .tfsteps form { margin-top: .6rem; }
+  .qr { display: block; width: 220px; max-width: 100%; margin: .7rem 0; border: 1px solid var(--line); border-radius: 6px; }
+  .key { font-size: 1rem; word-break: break-word; }
+  .codes { list-style: none; padding: .9rem; margin: 0 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1rem; background: var(--paper); border-radius: 8px; max-width: 420px; }
+  .codes code { font-size: 1.1rem; letter-spacing: .05em; }
+  .twofa .go { margin-top: .6rem; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

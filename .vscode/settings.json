@@ -1,0 +1,12 @@
+{
+  "liveServer.settings.root": "/TATKA/site/wwwroot",
+  "liveServer.settings.port": 5500,
+  "liveServer.settings.proxy": {
+    "enable": true,
+    "baseUri": "/api",
+    "proxyUri": "http://127.0.0.1:5112/api"
+  },
+  "liveServer.settings.ignoreFiles": [
+    "**/data/**", "**/bin/**", "**/obj/**", "**/static-data/**", "**/*.cs", "**/*.csproj"
+  ]
+}

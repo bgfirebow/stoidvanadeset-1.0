@@ -1,0 +1,116 @@
+# Photo clean-up rules for tools/make-masks.ps1 (see the header there). Fractions are of width/height.
+
+# catalogue pages and other shops' captions / logos: remove all found words
+approve d0006
+approve d0057
+approve d0065
+approve d0075
+approve d0109
+approve d0112
+approve d0135
+approve d0139
+approve d0208
+approve d0255
+approve d0258
+approve d0266
+approve d0270 (?i)gar
+approve d0531
+approve d0715
+approve d0730
+approve d0731
+approve d0843
+approve d0852
+approve d0888 (?i)uy|rnek
+approve d0905
+approve d0984
+approve d0987 (?i)uy|rnek
+approve d1003 (?i)uy|rnek
+approve d1274
+approve d1473
+approve d1474
+approve d1476
+approve d1484
+approve d1489
+approve d1504
+approve d1507
+approve d1536
+approve d1537
+approve d1614
+approve d1634
+approve d1635
+approve d1665
+approve d1683
+approve d1721
+approve d1766
+approve d1767
+approve d1829
+approve d1830
+
+# text that is part of the picture: leave alone
+skip d0143   # product codes printed on a catalogue sheet
+skip d1064   # the shop's own banner
+skip d1065   # the shop's own banner
+skip d1678   # catalogue sketch with handwritten sizes
+skip d1869   # father's own drawing with sizes
+
+# watermarks OCR missed
+box d0413 0.92 0.20 1.00 1.00   # vertical "Red Willow Forge" (also found by the vertical scan)
+box d0687 0.78 0.68 0.97 0.97   # "CI 66B H: W: L:"
+box d0891 0.00 0.92 0.19 1.00   # "+ Zoom"
+box d0902 0.72 0.80 1.00 0.96   # yellow date
+box d0984 0.42 0.90 1.00 1.00   # "(c) 2003 www.wiemanniron.com"
+box d1017 0.05 0.86 0.30 0.94   # faint date
+box d1158 0.86 0.86 1.00 1.00   # time + date
+box d1159 0.86 0.86 1.00 1.00   # time + date
+box d1534 0.37 0.87 0.97 0.98   # "www.thewroughtironco.com"
+box d1614 0.08 0.83 0.92 0.90   # "Property of Home Direct Inc."
+box d1614 0.00 0.93 0.15 1.00   # broken-image icon
+
+# faint grey website text tiled over a white background
+faint d0190
+faint d0437
+faint d0438
+faint d0439
+faint d0441
+faint d0442
+faint d0443
+faint d0444
+faint d1718
+
+# people (need a hand-made mask in seed/masks/<id>.png)
+people d0187
+people d1161
+people d1873
+people d1018
+poly d1161 160,285 495,285 495,745 160,745
+poly d1161 810,325 1080,325 1080,765 810,765
+poly d1873 40,445 130,415 230,392 385,298 500,262 548,250 585,268 580,385 525,405 470,425 405,478 320,488 240,465 165,512 85,508 40,485
+poly d1873 212,212 360,212 360,335 212,335   # second person seen through the curtain
+crop d0187 0.114 0.486 0.648 0.929            # man holding the lamp: keep the lamp only
+crop d1018 0.000 0.000 0.460 1.000            # person walking past: keep the left railing section
+# second pass, after checking the first results by eye
+box d0057 0.00 0.00 0.32 0.19   # prices
+box d0117 0.64 0.85 1.00 0.97   # time after the date
+box d0270 0.01 0.82 0.25 0.90   # "Smart-Garden"
+box d0270 0.20 0.44 0.42 0.52
+box d0270 0.50 0.20 0.72 0.28
+box d0447 0.94 0.30 1.00 1.00   # rest of the vertical "Red Willow Forge"
+box d0531 0.34 0.34 1.00 0.44   # web page tooltip
+box d0531 0.92 0.22 1.00 0.62
+box d0531 0.00 0.95 0.20 1.00
+box d0585 0.80 0.82 1.00 0.98   # date + time
+box d0852 0.45 0.88 1.00 0.98   # rest of "wiemanniron.com"
+box d0888 0.00 0.00 0.50 0.07   # rest of "Örnek Uygulama"
+box d0918 0.45 0.35 0.75 0.62   # faint red logo
+box d0978 0.76 0.82 1.00 0.95   # date
+box d1014 0.02 0.84 0.26 0.93   # date
+box d1032 0.55 0.80 0.88 0.93   # date
+box d1168 0.02 0.88 0.24 0.97   # date
+box d1187 0.64 0.78 1.00 0.93   # date + time
+box d1291 0.64 0.78 1.00 0.93   # date + time
+box d1537 0.50 0.86 1.00 1.00   # shop logo and address
+box d1577 0.60 0.82 1.00 0.96   # date
+box d1665 0.50 0.92 0.95 1.00   # "Pietro Costantini"
+box d1767 0.58 0.00 1.00 0.42   # catalogue text
+crop d1161 0.34 0.00 1.00 1.00  # the railing behind the left man could not be rebuilt: keep the right part
+box d1018 0.03 0.87 0.18 0.92   # date OCR missed

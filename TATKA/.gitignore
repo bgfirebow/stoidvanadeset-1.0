@@ -1,0 +1,11 @@
+# Large or personal files kept off GitHub
+Father project pics/
+site/blender/scenes/
+*.blend1
+__pycache__/
+
+# Build output and private data
+site/bin/
+site/obj/
+site/data/
+site/tools/_work/
