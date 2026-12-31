@@ -15,7 +15,7 @@ const T = {
     tpl_gate: 'Портални врати', tpl_gate_desc: 'Готови модели врати — еднокрили и двукрили, прави или с дъга.',
     tpl_railing: 'Парапети за тераса', tpl_railing_desc: 'Готови модели парапети — монтирани отгоре на плочата или челно.',
     open_builder: 'Виж моделите в 3D', badge3d: '3D модел', see_price_3d: 'Цвят и запитване',
-    cats_title: 'Какво изработваме', cats_lead: 'Над 1800 модела от ковано желязо.',
+    cats_title: 'Какво изработваме', cats_lead: 'Модели от ковано желязо.',
     designs: 'модела', cat_empty_short: 'По поръчка',
     cat_empty: 'Тук скоро ще има снимки. Обадете ни се или ни пишете — изработваме по ваш размер.',
     how_title: 'Как работи',
@@ -65,7 +65,7 @@ const T = {
     tpl_gate: 'Gates', tpl_gate_desc: 'Ready-made gates — single or double leaf, straight or arched.',
     tpl_railing: 'Balcony railings', tpl_railing_desc: 'Ready-made railings — mounted on top of the slab or to its edge.',
     open_builder: 'See the designs in 3D', badge3d: '3D model', see_price_3d: 'Colour and inquiry',
-    cats_title: 'What we make', cats_lead: 'Over 1,800 wrought-iron designs.',
+    cats_title: 'What we make', cats_lead: 'Wrought-iron designs.',
     designs: 'designs', cat_empty_short: 'Made to order',
     cat_empty: 'Photos are coming soon. Call or write to us and we will make it to your size.',
     how_title: 'How it works',
@@ -191,9 +191,18 @@ export async function api(path, opts = {}) {
 // the built-in text, for the owner panel
 export const defaultText = (key, l) => T[l][key] ?? '';
 
+/** Puts the number of designs that visitors see, in round hundreds, in the text under "Какво изработваме". */
+export function countDesigns(categories) {
+  const n = Math.floor(((categories || []).reduce((sum, c) => sum + c.count, 0) - 1) / 100) * 100;
+  if (n < 100) return;
+  T.bg.cats_lead = `Над ${n} модела от ковано желязо.`;
+  T.en.cats_lead = `Over ${n.toLocaleString('en-GB')} wrought-iron designs.`;
+}
+
 // what the owner changed in the panel (tab "Сайт"): texts, categories, colour
 function applySite(cfg) {
   const s = cfg.site;
+  countDesigns(cfg.categories);
   if (!s) return cfg;
   for (const [k, v] of Object.entries(s.texts || {})) for (const l of LANGS) if (v[l]) T[l][k] = v[l];
   applyCategories(s);

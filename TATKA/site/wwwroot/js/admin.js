@@ -1,5 +1,5 @@
 // Shop Owner Panel (Bulgarian only).
-import { api, esc, money, modal, CATS, CAT_ORDER, applyCategories, defaultCat, subName, defaultText, brandHtml } from './common.js';
+import { api, esc, money, modal, CATS, CAT_ORDER, applyCategories, defaultCat, subName, defaultText, countDesigns, brandHtml } from './common.js';
 import { qrSvg } from './qr.js';
 
 const app = document.getElementById('app');
@@ -139,6 +139,7 @@ async function twoFactorPanel() {
 const TABS = { inq: 'Поръчки', site: 'Сайт', cats: 'Категории', designs: 'Дизайни', accounts: 'Акаунти', settings: 'Настройки' };
 async function shell() {
   settings = await api('/api/admin/settings'); applyCategories(settings.site);
+  api('/api/config').then(c => countDesigns(c.categories)).catch(() => {});   // for the grey sample text in the tab "Сайт"
   app.innerHTML = `<div class="bar"><div class="wrap"><a class="brand" href="/" target="_blank">${brandHtml(settings.shop.name)}</a>
       <nav class="tabs">${Object.entries(TABS).map(([k, v]) => `<button data-t="${k}">${v}</button>`).join('')}</nav>
       <button class="btn small ghost out" style="color:#fff;border-color:#666">Изход</button></div></div>

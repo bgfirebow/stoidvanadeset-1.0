@@ -36,7 +36,7 @@ public class Settings
         Shop ??= old.Shop;
         Shop.Name = T(Shop.Name, 80) is { Length: > 0 } name ? name : old.Shop.Name;
         Shop.Email = T(Shop.Email); Shop.NotifyEmail = T(Shop.NotifyEmail);
-        Shop.AddressBg = T(Shop.AddressBg); Shop.AddressEn = T(Shop.AddressEn); Shop.HoursBg = T(Shop.HoursBg); Shop.HoursEn = T(Shop.HoursEn);
+        Shop.AddressBg = T(Shop.AddressBg); Shop.AddressEn = T(Shop.AddressEn); Shop.HoursBg = T(Shop.HoursBg).TrimEnd(',', ' '); Shop.HoursEn = T(Shop.HoursEn).TrimEnd(',', ' ');
         Shop.Phones = (Shop.Phones ?? old.Shop.Phones).Where(p => !string.IsNullOrWhiteSpace(p?.Number))
             .Select(p => new ShopPhone { Number = T(p.Number, 40), NameBg = T(p.NameBg, 80), NameEn = T(p.NameEn, 80) }).ToList();
         if (!In.OnMap(Shop.Lat, Shop.Lng)) { Shop.Lat = old.Shop.Lat; Shop.Lng = old.Shop.Lng; }
