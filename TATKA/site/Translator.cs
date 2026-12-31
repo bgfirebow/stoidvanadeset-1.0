@@ -22,7 +22,7 @@ public class Translator(string? url, ILogger<Translator> log)
     /// <summary>English of a Bulgarian text; null when it could not be translated.</summary>
     async Task<string?> Translate(string bg, CancellationToken stop)
     {
-        if (Known.TryGetValue(bg.Trim(), out var known)) return known;
+        if (Known.TryGetValue(bg.Trim(), out var known) || InPages.TryGetValue(bg.Trim(), out known)) return known;
         try
         {
             var parts = await Task.WhenAll(Pieces(bg).Select(p => Cyrillic(p) ? Ask(p, stop) : Task.FromResult<string?>(p)));
@@ -35,22 +35,48 @@ public class Translator(string? url, ILogger<Translator> log)
         }
     }
 
+    // A word alone gets whatever somebody once saved for it ("Маса" came back as "Maeses"), so a name is asked inside a sentence about this trade.
+    const string Context = "Изделия от ковано желязо: ";
+    static bool IsName(string s) => s.Length <= 80 && !Regex.IsMatch(s, @"[.!?…:](\s|$)");
+    static string InContext(string s) => Context + (s.Length > 1 && char.IsUpper(s[1]) ? s : char.ToLowerInvariant(s[0]) + s[1..]) + ".";
+    /// <summary>The name out of "Wrought iron products: tables."; empty when the answer is something else.</summary>
+    static string OutOfContext(string en) => Regex.Match(en, @"^[^:]*\biron\b[^:]*:\s*(.+?)\.?$", RegexOptions.IgnoreCase).Groups[1].Value;
+
+    static readonly (string from, string to)[] Clearer = [("мангалите", "барбекютата"), ("мангали", "барбекюта"), ("мангалът", "барбекюто"), ("мангала", "барбекюто"), ("мангал", "барбекю")];
+    /// <summary>The service does not know the word "мангал" (it answered "Gypsies", "woks" and "rakes"), so it is asked for "барбекю".</summary>
+    static string Clear(string s)
+    {
+        foreach (var (from, to) in Clearer) s = Regex.Replace(s, from, m => char.IsUpper(m.Value[0]) ? char.ToUpperInvariant(to[0]) + to[1..] : to, RegexOptions.IgnoreCase);
+        return s;
+    }
+
+    /// <summary>The machine translation when there is one; the first answer can be of another, similar text.</summary>
+    static string Best(JsonElement root)
+    {
+        if (root.TryGetProperty("matches", out var all) && all.ValueKind == JsonValueKind.Array)
+            foreach (var m in all.EnumerateArray())
+                if (m.TryGetProperty("created-by", out var by) && by.ToString() == "MT!" && m.TryGetProperty("translation", out var en) && en.ToString() != "") return en.ToString();
+        return root.GetProperty("responseData").GetProperty("translatedText").GetString() ?? "";
+    }
+
     async Task<string?> Ask(string text, CancellationToken stop)
     {
+        var name = IsName(text); var ask = Clear(text); if (name) ask = InContext(ask);
         await _atOnce.WaitAsync(stop);
         try
         {
-            using var r = await _http.GetAsync($"{_url}?langpair=bg%7Cen&q={Uri.EscapeDataString(text)}", stop);
+            using var r = await _http.GetAsync($"{_url}?langpair=bg%7Cen&q={Uri.EscapeDataString(ask)}", stop);
             r.EnsureSuccessStatusCode();
             using var doc = JsonDocument.Parse(await r.Content.ReadAsStringAsync(stop));
             var root = doc.RootElement;
             // the service reports its own errors (such as the daily limit) in the body, as a number or as text
             var status = root.GetProperty("responseStatus").ToString();
-            var en = WebUtility.HtmlDecode(root.GetProperty("responseData").GetProperty("translatedText").GetString() ?? "");
-            en = In.OneLine(en.Replace("<", "").Replace(">", ""));
-            if (status != "200" || en == "" || Cyrillic(en) || en.StartsWith("MYMEMORY WARNING", StringComparison.OrdinalIgnoreCase))
+            var answer = In.OneLine(WebUtility.HtmlDecode(Best(root)).Replace("<", "").Replace(">", ""));
+            var en = name ? OutOfContext(answer) : answer;
+            var insult = Regex.IsMatch(en, @"\bgyps(y|ies)\b", RegexOptions.IgnoreCase) && !text.Contains("циган", StringComparison.OrdinalIgnoreCase);
+            if (status != "200" || !en.Any(char.IsLetter) || insult || Cyrillic(en) || answer.StartsWith("MYMEMORY WARNING", StringComparison.OrdinalIgnoreCase))
             {
-                log.LogWarning("Translation refused: {status} {text}", status, en);
+                log.LogWarning("Translation refused: {status} {text}", status, answer);
                 return null;
             }
             return char.IsUpper(text[0]) ? char.ToUpperInvariant(en[0]) + en[1..] : en;
@@ -104,13 +130,20 @@ public class Translator(string? url, ILogger<Translator> log)
         return Cyrillic(s) ? null : s.Trim(' ', ',');
     }
 
-    /// <summary>The words of this trade that the site already uses in English (as in wwwroot/js/common.js), so they always read the same.</summary>
+    /// <summary>The words of this trade, so they always read the same: the categories (as in wwwroot/js/common.js) and words the service gets wrong.</summary>
     static readonly Dictionary<string, string> Known = new(StringComparer.InvariantCultureIgnoreCase)
     {
-        ["Огради и врати"] = "Fences & gates", ["Огради"] = "Fences", ["Парапети"] = "Railings", ["Маси"] = "Tables", ["Столове и пейки"] = "Chairs & benches",
-        ["Лампи"] = "Lamps", ["Огледала"] = "Mirrors", ["Закачалки"] = "Coat hooks", ["Цветарници"] = "Plant stands", ["Стелажи и конзоли"] = "Shelves & brackets",
+        ["Огради и врати"] = "Fences & gates", ["Огради"] = "Fences", ["Парапети"] = "Railings", ["Столове и пейки"] = "Chairs & benches",
+        ["Лампи"] = "Lamps", ["Огледала"] = "Mirrors", ["Цветарници"] = "Plant stands", ["Стелажи и конзоли"] = "Shelves & brackets",
         ["Винарници"] = "Wine racks", ["Корнизи"] = "Curtain rods", ["Декорации"] = "Decorations", ["Пана"] = "Decorative panels", ["Табели"] = "Signs", ["Шезлонги"] = "Loungers",
         ["Прибори и решетки за камина"] = "Fireplace tools & screens",
+        ["Мангали"] = "Barbecues", ["Мангал"] = "Barbecue", ["Скари"] = "Grills", ["Скара"] = "Grill", ["Маса"] = "Table", ["Врата"] = "Gate", ["Решетка"] = "Grille",
+    };
+
+    /// <summary>The kinds that the pages translate themselves: the same list as SUB_EN in wwwroot/js/common.js. The pages know them only with these capital letters.</summary>
+    static readonly Dictionary<string, string> InPages = new(StringComparer.InvariantCultureIgnoreCase)
+    {
+        ["Закачалки"] = "Coat hooks", ["Маси"] = "Tables",
         ["Аксесоари"] = "Accessories", ["Кухненски"] = "Kitchen", ["Стенни"] = "Wall", ["Тоалетни"] = "Bathroom", ["Щендери"] = "Coat stands", ["Висящи"] = "Hanging",
         ["Комплекти"] = "Sets", ["Лампиони"] = "Street lamps", ["Модерни"] = "Modern", ["Настолни"] = "Table", ["Фенери"] = "Lanterns", ["Високи"] = "Tall",
         ["Маси Със Столове"] = "Tables with chairs", ["Нощни маси"] = "Bedside tables", ["Холна"] = "Coffee tables", ["Овални"] = "Oval", ["Прави"] = "Straight",
@@ -120,6 +153,7 @@ public class Translator(string? url, ILogger<Translator> log)
         ["Стилаж"] = "Racks", ["Бар Столове"] = "Bar stools", ["Пейки"] = "Benches", ["Столове"] = "Chairs", ["С подлакътници"] = "With armrests", ["Табуретки"] = "Stools",
         ["Фотьойли"] = "Armchairs", ["Парапетни"] = "Railing planters",
     };
+    static readonly HashSet<string> InPagesExactly = new(InPages.Keys, StringComparer.Ordinal);
 
     /// <summary>One save in the panel: translates what changed and counts what worked. All of it together takes at most 25 seconds.</summary>
     public class Job(Translator tr)
@@ -151,7 +185,7 @@ public class Translator(string? url, ILogger<Translator> log)
         public async Task<Dictionary<string, string>> Kinds(string sub, Dictionary<string, string> have)
         {
             var names = sub.Split(" / ", StringSplitOptions.RemoveEmptyEntries).Select(p => char.ToUpperInvariant(p[0]) + p[1..])
-                .Where(p => p.Length <= 60 && Cyrillic(p) && !Known.ContainsKey(p) && !have.ContainsKey(p)).Distinct().Take(5).ToList();
+                .Where(p => p.Length <= 60 && Cyrillic(p) && !InPagesExactly.Contains(p) && !have.ContainsKey(p)).Distinct().Take(5).ToList();
             var en = await Task.WhenAll(names.Select(p => Text(p, "", "", "")));
             return names.Zip(en).Where(x => x.Second != "").ToDictionary(x => x.First, x => x.Second);
         }
