@@ -184,17 +184,19 @@ def check_site(site, root):
     """The pages must open from the internet as they were uploaded, and the private files must not."""
     bad = []
     model = min((root / "models").glob("*.glb"), key=lambda p: p.stat().st_size).relative_to(root).as_posix()
-    for f in ["", "catalog.html", "builder.html", "js/common.js", "static-data/designs.json", model]:
+    for f in ["", "catalog.html", "builder.html", "account.html", "js/common.js", "static-data/designs.json", model]:
         status, _, body = fetch(site + f)
         if status != 200 or body != (root / (f or "index.html")).read_bytes():
             bad.append(f"{f or 'home page'} ({status})")
-    for f in [LIST, ".htaccess", ".user.ini", "private/orders.php", "private/"]:
+    for f in [LIST, ".htaccess", ".user.ini", "private/orders.php", "private/config.php", "private/lib.php", "private/", "error_log"]:
         status, _, _ = fetch(site + f)
         if status not in (403, 404):
             bad.append(f"{f} can be opened ({status})")
-    status, _, _ = fetch(site + "inquiry.php")   # answers only to the form
-    if status != 405:
-        bad.append(f"inquiry.php ({status})")
+    # the form answers only to a sent inquiry, the accounts only to who is signed in
+    for f, right in [("inquiry.php", 405), ("api/health", 200), ("api/account/me", 401)]:
+        status, _, _ = fetch(site + f)
+        if status != right:
+            bad.append(f"{f} ({status})")
     return bad
 
 

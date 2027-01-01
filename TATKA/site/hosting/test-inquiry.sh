@@ -1,19 +1,8 @@
 #!/bin/bash
-# Tests inquiry.php with a made-up customer; letters go to a file instead of the post. Run by .github/workflows/test-inquiry.yml
-set -e
-mkdir -p /tmp/www/shop /tmp/mail; cd /tmp/www/shop
-cp /src/hosting/inquiry.php .; cp -r /src/wwwroot/static-data .; mkdir private
-php -l inquiry.php
-cat > /tmp/sendmail.sh <<'X'
-#!/bin/bash
-echo "$@" > /tmp/mail/args; cat > /tmp/mail/letter
-X
-chmod +x /tmp/sendmail.sh
-php -d sendmail_path="/tmp/sendmail.sh -t -i" -d upload_max_filesize=16M -d post_max_size=40M -d memory_limit=256M -S 127.0.0.1:8000 -t /tmp/www > /tmp/log 2>&1 &
-sleep 1
-U=http://127.0.0.1:8000/shop/inquiry.php; fail=0
-check() { if [ "$2" = "$3" ]; then echo "ok    $1"; else echo "WRONG $1: expected $2, got $3"; fail=1; fi; }
-has() { if grep -qF -- "$2" "$3"; then echo "ok    $1"; else echo "WRONG $1: '$2' not found"; fail=1; fi; }
+# Tests inquiry.php with a made-up customer; letters go to a file instead of the post. Run by .github/workflows/test-hosting.yml
+. /src/hosting/test-server.sh
+U=http://127.0.0.1:8000/shop/inquiry.php
+
 post() { rm -f /tmp/mail/*; curl -s -o /tmp/answer -w '%{http_code}' "$@" "$U"; }
 customer='"customer":{"name":"Иван Тестов\nBcc: x@example.com","phone":"0888 000 000","email":"ivan@example.com","address":"София, ул. Пробна 1","lat":42.7,"lng":23.3,"message":"Здравейте!\nВтори ред <?php echo 1; ?>"}'
 design=$(php -r 'echo json_decode(file_get_contents("static-data/designs.json"), true)[0]["id"];')
@@ -45,7 +34,7 @@ has "subject" "— Иван Тестов Bcc: x@example.com" /tmp/read
 check "no extra recipient" 0 "$(grep -c '^Bcc' /tmp/mail/letter || true)"
 has "reply goes to the customer" "Reply-To: ivan@example.com" /tmp/read
 has "installation" "Монтаж: да" /tmp/read
-has "photo" "Снимка: https://127.0.0.1:8000/shop/img/catalog/" /tmp/read
+has "photo" "Снимка: https://preotkrivanegk.com/stoidvanadeset/img/catalog/" /tmp/read
 has "customer's file" "customer-1.jpg 300000 $(md5sum < /tmp/a.jpg | cut -d' ' -f1)" /tmp/read
 has "answer" '{"id":"W' /tmp/answer
 
@@ -66,5 +55,4 @@ for i in 4 5 6 7 8; do post --form-string "payload={\"kind\":\"design\",$custome
 check "too many in an hour" 429 "$(post --form-string "payload={\"kind\":\"design\",$customer}")"
 printf '#!/bin/bash\nexit 1\n' > /tmp/sendmail.sh; rm private/limits.php
 check "the post does not work" 500 "$(post --form-string "payload={\"kind\":\"design\",$customer}")"
-grep -iE "warning|notice|error|deprecated" /tmp/log && fail=1
-exit $fail
+done_testing

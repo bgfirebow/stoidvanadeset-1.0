@@ -171,7 +171,7 @@ export const designTitle = d => (lang === 'en' ? d.titleEn : d.titleBg) || [catN
 export const money = n => n == null ? '' : '€ ' + Number(n).toLocaleString(lang === 'en' ? 'en-GB' : 'bg-BG', { maximumFractionDigits: 0 });
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// true only in the copy on the web hosting (hosting/build.py sets it): no C# server there, inquiries go to inquiry.php
+// true only in the copy on the web hosting (hosting/build.py sets it): no C# server there, inquiries go to inquiry.php and accounts to api.php
 export const HOSTED = false;
 if (HOSTED) {   // the files go to the shop in one letter
   T.bg.files_hint = 'JPG, PNG, PDF, DXF, DWG — до 6 файла, общо до 15 MB.';
@@ -185,7 +185,8 @@ export const serverMode = () => (modeP ??= HOSTED ? Promise.resolve('static') : 
   .catch(() => 'static'));
 
 export async function api(path, opts = {}) {
-  if (path.startsWith('/api/') && await serverMode() === 'static') return (await import('./static.js')).staticApi(path, opts);
+  if (HOSTED && path.startsWith('/api/account/')) path = path.slice(1);   // the site is in a folder there
+  else if (path.startsWith('/api/') && await serverMode() === 'static') return (await import('./static.js')).staticApi(path, opts);
   const init = { ...opts, headers: { ...(opts.body && !(opts.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}), ...(opts.headers || {}) } };
   if (init.body && typeof init.body !== 'string' && !(init.body instanceof FormData)) init.body = JSON.stringify(init.body);
   const r = await fetch(path, init);
@@ -301,23 +302,23 @@ export function leaflet() {
 // ---------- account menu in the header (as on big shops: "Hello, sign in" with a drop-down) ----------
 const ICON_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
 export const accountUrl = (view = '', next = location.pathname + location.search) =>
-  `/account.html${view ? `?view=${view}&` : '?'}next=${encodeURIComponent(next)}`;
+  `account.html${view ? `?view=${view}&` : '?'}next=${encodeURIComponent(next)}`;
 
 async function mountAccountMenu() {
   const box = document.querySelector('.acct'); if (!box) return;
-  if (await serverMode() === 'static') { box.remove(); return; }
+  if (!HOSTED && await serverMode() === 'static') { box.remove(); return; }
   const me = await api('/api/account/me').catch(() => null);
-  const onAccountPage = location.pathname === '/account.html';
-  const nextHere = onAccountPage ? '/account.html' : location.pathname + location.search;
+  const onAccountPage = location.pathname.endsWith('/account.html');
+  const nextHere = location.pathname + location.search;
   box.innerHTML = `
     <button type="button" aria-haspopup="true" aria-expanded="false">${ICON_USER}
       <span><small>${esc(me ? t('acc_hello_n').replace('{n}', me.name.split(' ')[0]) : t('acc_hello'))}</small><b>${me ? t('acc_mine') : t('acc_signin')}</b></span></button>
     <div class="dd" role="menu">${me ? `
       <div class="who">${esc(me.name)}<span>${esc(me.email)}</span></div>
-      <a class="item" href="/account.html">${t('acc_mine')}</a>
-      <a class="item" href="/account.html#orders">${t('acc_orders')}</a>
-      <a class="item" href="/account.html#details">${t('acc_details')}</a>
-      <a class="item" href="/account.html#security">${t('acc_security')}</a>
+      <a class="item" href="account.html">${t('acc_mine')}</a>
+      <a class="item" href="account.html#orders">${t('acc_orders')}</a>
+      <a class="item" href="account.html#details">${t('acc_details')}</a>
+      <a class="item" href="account.html#security">${t('acc_security')}</a>
       <button type="button" class="btn ghost out">${t('acc_logout')}</button>` : `
       <a class="btn accent" href="${accountUrl('login', nextHere)}">${t('acc_login')}</a>
       <p class="small">${t('acc_new')} <a href="${accountUrl('register', nextHere)}">${t('acc_register')}</a></p>`}
@@ -327,6 +328,6 @@ async function mountAccountMenu() {
   document.addEventListener('click', e => { if (!box.contains(e.target)) box.classList.remove('open'); });
   box.querySelector('.out')?.addEventListener('click', async () => {
     await api('/api/account/logout', { method: 'POST' }).catch(() => {});
-    location.href = onAccountPage ? '/account.html?view=login' : location.href;
+    location.href = onAccountPage ? 'account.html?view=login' : location.href;
   });
 }

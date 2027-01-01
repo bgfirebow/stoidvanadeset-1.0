@@ -1,7 +1,7 @@
 // Runs the pages without the C# server: on the web hosting (HOSTED) and under a plain static server such as VS Code "Go Live".
 // Catalogue data comes from /static-data/*.json (written by the server). Prices are never
 // shown on the site (only "on request"), so only the weight is worked out here.
-// Inquiries: on the hosting inquiry.php takes them. Accounts and the owner panel need the real server.
+// Inquiries: on the hosting inquiry.php takes them (and api.php the accounts, see api() in common.js). The owner panel needs the real server.
 import { HOSTED } from './common.js';
 
 let configP, designsP;

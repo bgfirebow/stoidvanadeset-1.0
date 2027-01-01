@@ -1,0 +1,53 @@
+# Tests what the site does on the web hosting with PHP 7.4, the version there: the inquiry form and the customers' accounts.
+# Sends no real letters.
+name: Test the hosting's functions
+
+on:
+  push:
+    paths:
+      - "TATKA/site/hosting/**"
+      - "TATKA/site/wwwroot/js/*.js"
+      - "TATKA/site/wwwroot/*.html"
+      - ".github/workflows/test-hosting.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [inquiry, accounts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            TATKA/site/hosting
+            TATKA/site/wwwroot/static-data
+          persist-credentials: false
+      - run: docker run --rm -v "$PWD/TATKA/site:/src:ro" php:7.4-cli bash /src/hosting/test-${{ matrix.test }}.sh
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            TATKA/site/hosting
+            TATKA/site/wwwroot/js
+            TATKA/site/wwwroot/css
+            TATKA/site/wwwroot/static-data
+          persist-credentials: false
+      - run: |
+          python3 TATKA/site/hosting/build.py www/stoidvanadeset
+          mkdir mail
+          docker run -d --name site -p 8000:8000 -e SITE_DIR=/tmp/www/stoidvanadeset -v "$PWD/www:/tmp/www" -v "$PWD/mail:/tmp/mail" -v "$PWD/TATKA/site/hosting:/hosting:ro" php:7.4-cli bash -c '. /hosting/test-server.sh; wait'
+          cd TATKA/site/hosting && npm install --no-save --silent playwright-core@1
+          for i in $(seq 50); do curl -s -o /dev/null http://localhost:8000/ && break; sleep .2; done
+          node test-browser.mjs "$GITHUB_WORKSPACE/mail" || { docker logs site; docker exec site sh -c 'cat /tmp/log /tmp/www/stoidvanadeset/private/errors.log' | tail -40; exit 1; }

@@ -10,7 +10,7 @@ const L = en ? {
   newT: 'New customer?', newLead: 'Create an account in under a minute and:', createBtn: 'Create an account',
   perks: ['your contact details are filled in for you in every inquiry', 'you can follow the status of your inquiries', 'your installation address is saved'],
   regT: 'Create an account', regLead: 'All fields marked * are required.', name: 'Full name', phone: 'Phone', phoneHint: 'optional — so we can call you about your inquiries',
-  password2: 'Repeat the password', pwHint: 'At least 8 characters, with:', agree: 'I have read and accept the <a href="/privacy.html" target="_blank">privacy notice</a>',
+  password2: 'Repeat the password', pwHint: 'At least 8 characters, with:', agree: 'I have read and accept the <a href="privacy.html" target="_blank">privacy notice</a>',
   haveAcc: 'Already have an account?', show: 'Show password', hide: 'Hide password',
   strength: ['Too short', 'Weak', 'Fair', 'Good', 'Strong'], rules: ['8 or more characters', 'a capital letter (A–Z)', 'a small letter (a–z)', 'a symbol (e.g. ! ? - _ #)'],
   forgotT: 'Forgot your password?', forgotLead: 'Enter the email of your account and we will send you a link to choose a new password.', sendLink: 'Send the link',
@@ -40,7 +40,7 @@ const L = en ? {
   newT: 'Нов клиент?', newLead: 'Създайте профил за по-малко от минута и:', createBtn: 'Създай профил',
   perks: ['данните ви за контакт се попълват автоматично при всяко запитване', 'следите състоянието на запитванията си', 'адресът за монтаж се запазва'],
   regT: 'Създаване на профил', regLead: 'Полетата със * са задължителни.', name: 'Име и фамилия', phone: 'Телефон', phoneHint: 'по желание — за да ви се обадим за запитванията',
-  password2: 'Повторете паролата', pwHint: 'Поне 8 знака, от които:', agree: 'Прочетох и приемам <a href="/privacy.html" target="_blank">политиката за поверителност</a>',
+  password2: 'Повторете паролата', pwHint: 'Поне 8 знака, от които:', agree: 'Прочетох и приемам <a href="privacy.html" target="_blank">политиката за поверителност</a>',
   haveAcc: 'Вече имате профил?', show: 'Покажи паролата', hide: 'Скрий паролата',
   strength: ['Твърде кратка', 'Слаба', 'Средна', 'Добра', 'Силна'], rules: ['8 или повече знака', 'главна буква (А–Я, A–Z)', 'малка буква (а–я, a–z)', 'символ (напр. ! ? - _ #)'],
   forgotT: 'Забравена парола?', forgotLead: 'Въведете имейла на профила си и ще ви изпратим линк за избор на нова парола.', sendLink: 'Изпрати линк',
@@ -80,11 +80,15 @@ const I = {
 const root = document.getElementById('acc');
 const qs = new URLSearchParams(location.search);
 // where to go after signing in (only paths on this site)
-const next = /^\/(?!\/)/.test(qs.get('next') || '') && !qs.get('next').startsWith('/account.html') ? qs.get('next') : null;
+const next = (() => {
+  if (!qs.get('next')) return null;
+  try { const u = new URL(qs.get('next'), location.href); return u.origin === location.origin && u.pathname !== location.pathname ? u.pathname + u.search + u.hash : null; }
+  catch { return null; }
+})();
 const errText = ex => ex.status === 503 ? L.e.server : L.e[ex.data?.error] || (ex.status === 401 ? L.e.auth : L.e.other);
 const dateF = s => new Date(s).toLocaleDateString(en ? 'en-GB' : 'bg-BG');
 const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
-const go = (view, extra = '') => { history.pushState(null, '', `/account.html?view=${view}${next ? '&next=' + encodeURIComponent(next) : ''}${extra}`); route(); };
+const go = (view, extra = '') => { history.pushState(null, '', `account.html?view=${view}${next ? '&next=' + encodeURIComponent(next) : ''}${extra}`); route(); };
 
 const field = (name, label, type = 'text', attrs = '', hint = '') =>
   `<div class="field"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="${type}" ${attrs}>${hint ? `<div class="small muted">${hint}</div>` : ''}</div>`;
@@ -125,7 +129,7 @@ const secure = `<div class="secure">${I.lock}${L.secure}</div>`;
 function route() {
   const view = new URLSearchParams(location.search).get('view'), reset = new URLSearchParams(location.search).get('reset');
   if (reset) return showReset(reset);
-  if (me) return view && view !== 'account' ? (history.replaceState(null, '', '/account.html' + location.hash), showAccount()) : showAccount();
+  if (me) return view && view !== 'account' ? (history.replaceState(null, '', 'account.html' + location.hash), showAccount()) : showAccount();
   if (view === 'register') return showRegister();
   if (view === 'forgot') return showForgot();
   showLogin();
@@ -133,7 +137,7 @@ function route() {
 function done(acc) {
   me = acc;
   if (next) location.href = next;
-  else { history.replaceState(null, '', '/account.html'); location.reload(); }   // reload so the header shows the account
+  else { history.replaceState(null, '', 'account.html'); location.reload(); }   // reload so the header shows the account
 }
 
 // ---------- sign in ----------
@@ -221,7 +225,7 @@ async function showReset(token) {
   if (!valid) {
     root.innerHTML = `<div class="auth1"><div class="abox"><h1>${L.resetT}</h1><div class="err">${L.expired}</div>
       <button class="btn accent wide">${L.forgot}</button></div></div>`;
-    root.querySelector('button').onclick = () => { history.replaceState(null, '', '/account.html'); go('forgot'); };
+    root.querySelector('button').onclick = () => { history.replaceState(null, '', 'account.html'); go('forgot'); };
     return;
   }
   root.innerHTML = `<div class="auth1"><div class="abox"><h1>${L.resetT}</h1><p class="lead">${L.resetLead}</p>
@@ -235,7 +239,7 @@ async function showReset(token) {
     e.preventDefault(); err.textContent = '';
     if (!pwOk(form.password.value)) { err.textContent = L.e.weak; return; }
     if (form.password.value !== form.password2.value) { err.textContent = L.e.match; return; }
-    try { me = await api('/api/account/reset', { method: 'POST', body: { token, password: form.password.value } }); history.replaceState(null, '', '/account.html'); location.reload(); }
+    try { me = await api('/api/account/reset', { method: 'POST', body: { token, password: form.password.value } }); history.replaceState(null, '', 'account.html'); location.reload(); }
     catch (ex) { err.textContent = errText(ex); }
   };
 }
@@ -250,7 +254,7 @@ async function showAccount() {
       ${menu.map(([k, ic, t]) => `<a href="#${k}" class="${tab === k ? 'on' : ''}">${ic}${t}</a>`).join('')}
       <button type="button" class="out">${I.out}${L.logout}</button></nav>
     <section class="abox content"></section></div>`;
-  root.querySelector('.out').onclick = async () => { await api('/api/account/logout', { method: 'POST' }).catch(() => {}); location.href = '/account.html?view=login'; };
+  root.querySelector('.out').onclick = async () => { await api('/api/account/logout', { method: 'POST' }).catch(() => {}); location.href = 'account.html?view=login'; };
   const box = root.querySelector('.content');
   phones = ((await getConfig().catch(() => null))?.shop?.phones || []).map(p => p.number).filter(Boolean);
   inqs ??= await api('/api/account/inquiries').catch(() => []);
@@ -285,13 +289,13 @@ function wireCancel(box, redraw) {
     yes.disabled = true;
     let failed = '';
     try { await api(`/api/account/inquiries/${yes.dataset.id}/cancel`, { method: 'POST' }); }
-    catch (ex) { if (ex.status === 401) { location.href = '/account.html?view=login'; return; } failed = errText(ex); }
+    catch (ex) { if (ex.status === 401) { location.href = 'account.html?view=login'; return; } failed = errText(ex); }
     inqs = await api('/api/account/inquiries').catch(() => inqs);   // the real state, also when it was accepted meanwhile
     redraw(box);
     box.querySelector(failed ? '.err' : '.ok').textContent = failed || L.cancelled.replace('{id}', yes.dataset.id);
   });
 }
-const empty = `<div class="empty"><p>${L.none}</p><a class="btn accent" href="/catalog.html">${L.browse}</a></div>`;
+const empty = `<div class="empty"><p>${L.none}</p><a class="btn accent" href="catalog.html">${L.browse}</a></div>`;
 
 function overview(box) {
   box.innerHTML = `<h1>${esc(L.hello.replace('{n}', me.name.split(' ')[0]))}</h1><p class="lead">${L.helloLead}</p>

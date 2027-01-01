@@ -2,7 +2,7 @@
 
     python build.py OUTPUT_FOLDER
 
-Takes ../wwwroot without the pages that need the C# server (owner panel, accounts), switches the
+Takes ../wwwroot without the owner panel, which needs the C# server, switches the
 pages to hosting mode (HOSTED in js/common.js) and adds the files for the web server from this folder.
 """
 import shutil
@@ -11,8 +11,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent / "wwwroot"
-SKIP = {"admin.html", "account.html", "js/admin.js", "js/account.js"}   # work only with the C# server
-ADD = [".htaccess", ".user.ini", "api.php", "inquiry.php", "private/.htaccess"]
+SKIP = {"admin.html", "js/admin.js"}   # work only with the C# server
+ADD = [".htaccess", ".user.ini", "api.php", "inquiry.php", "private/.htaccess", "private/lib.php"]
 SWITCH = ("export const HOSTED = false;", "export const HOSTED = true;")
 
 

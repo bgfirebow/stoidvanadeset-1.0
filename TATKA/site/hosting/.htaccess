@@ -9,11 +9,14 @@ AddType model/gltf-binary .glb
 
 # Own rules, so the ones of the site in the folder above do not apply here.
 RewriteEngine On
-# list of uploaded files, settings, saved inquiries: never shown
+# list of uploaded files, settings, saved inquiries, accounts, errors: never shown
 RewriteRule (^|/)\. - [F,L]
 RewriteRule ^private(/|$) - [F,L]
+RewriteRule (^|/)error_log$ - [F,L]
 RewriteCond %{HTTPS} !on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# customers' accounts
+RewriteRule ^api/ api.php [L]
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
@@ -22,6 +25,7 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 # Pages, scripts and data are checked for a newer version every time; pictures and 3D files are kept for a while.
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
   <FilesMatch "\.(html|js|css|json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
