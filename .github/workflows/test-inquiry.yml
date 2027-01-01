@@ -1,0 +1,25 @@
+# Tests the inquiry form of the hosting (inquiry.php) on PHP 7.4, the version there. Sends no real letters.
+name: Test the inquiry form
+
+on:
+  push:
+    paths:
+      - "TATKA/site/hosting/**"
+      - ".github/workflows/test-inquiry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            TATKA/site/hosting
+            TATKA/site/wwwroot/static-data
+          persist-credentials: false
+      - run: docker run --rm -v "$PWD/TATKA/site:/src:ro" php:7.4-cli bash /src/hosting/test-inquiry.sh

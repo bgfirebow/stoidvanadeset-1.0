@@ -1,0 +1,47 @@
+# Puts the site on the web hosting after every update of its files on GitHub.
+# How it works and what it needs: TATKA/site/README.md, "On the internet".
+name: Update the website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "TATKA/site/wwwroot/**"
+      - "TATKA/site/hosting/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:   # the button "Run workflow"
+
+permissions:
+  contents: read
+
+concurrency:   # one upload at a time
+  group: website
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://preotkrivanegk.com/stoidvanadeset/
+  FTP_HOST: ftp.preotkrivanegk.com
+  FTP_TLS_NAME: web.jumphosting03.com   # the name on the hosting company's certificate (same server)
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Get the site's files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            TATKA/site/wwwroot
+            TATKA/site/hosting
+          persist-credentials: false
+      - name: Prepare the copy for the hosting
+        run: python3 TATKA/site/hosting/build.py dist
+      - name: Check the connection to the hosting
+        run: python3 TATKA/site/hosting/deploy.py dist --check
+      - name: Upload what changed
+        run: python3 -u TATKA/site/hosting/deploy.py dist
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}

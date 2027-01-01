@@ -1,10 +1,11 @@
-// Preview mode for a static server (VS Code "Go Live") when the C# server is not running.
+// Runs the pages without the C# server: on the web hosting (HOSTED) and under a plain static server such as VS Code "Go Live".
 // Catalogue data comes from /static-data/*.json (written by the server). Prices are never
 // shown on the site (only "on request"), so only the weight is worked out here.
-// Inquiries, accounts and the owner panel need the real server.
+// Inquiries: on the hosting inquiry.php takes them. Accounts and the owner panel need the real server.
+import { HOSTED } from './common.js';
 
 let configP, designsP;
-const load = f => fetch(`/static-data/${f}`).then(r => { if (!r.ok) throw new Error('static-data missing'); return r.json(); });
+const load = f => fetch(new URL(`../static-data/${f}`, import.meta.url)).then(r => { if (!r.ok) throw new Error('static-data missing'); return r.json(); });
 const config = () => (configP ??= load('config.json'));
 const designs = () => (designsP ??= load('designs.json'));
 
@@ -34,5 +35,12 @@ export async function staticApi(path, opts = {}) {
   if (url.pathname === '/api/config') return config();
   if (url.pathname === '/api/designs') { const cat = url.searchParams.get('cat'); return (await designs()).filter(d => !cat || d.cat === cat); }
   if (url.pathname === '/api/price') return price(typeof opts.body === 'string' ? JSON.parse(opts.body) : opts.body);
+  if (HOSTED && url.pathname === '/api/inquiries') {
+    const body = new FormData();
+    for (const [k, v] of opts.body) body.append(k === 'files' ? 'files[]' : k, v);   // PHP takes several files only under such a name
+    const r = await fetch('inquiry.php', { method: 'POST', body }), data = await r.json().catch(() => ({}));
+    if (r.ok && data.id) return data;
+    const e = new Error(data.error || 'send failed'); e.status = r.ok ? 500 : r.status; throw e;
+  }
   const e = new Error('server needed'); e.status = 503; throw e;
 }

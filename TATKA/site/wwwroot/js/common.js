@@ -171,9 +171,16 @@ export const designTitle = d => (lang === 'en' ? d.titleEn : d.titleBg) || [catN
 export const money = n => n == null ? '' : '€ ' + Number(n).toLocaleString(lang === 'en' ? 'en-GB' : 'bg-BG', { maximumFractionDigits: 0 });
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// true only in the copy on the web hosting (hosting/build.py sets it): no C# server there, inquiries go to inquiry.php
+export const HOSTED = false;
+if (HOSTED) {   // the files go to the shop in one letter
+  T.bg.files_hint = 'JPG, PNG, PDF, DXF, DWG — до 6 файла, общо до 15 MB.';
+  T.en.files_hint = 'JPG, PNG, PDF, DXF, DWG — up to 6 files, 15 MB in total.';
+}
+
 // "server" when the C# server answers; "static" under a plain static server such as VS Code Go Live
 let modeP;
-export const serverMode = () => (modeP ??= fetch('/api/config', { cache: 'no-store' })
+export const serverMode = () => (modeP ??= HOSTED ? Promise.resolve('static') : fetch('/api/config', { cache: 'no-store' })
   .then(r => r.ok && (r.headers.get('content-type') || '').includes('json') ? 'server' : 'static')
   .catch(() => 'static'));
 
@@ -214,7 +221,7 @@ function applySite(cfg) {
   return cfg;
 }
 // "Сто и дванадесет" → the last word in the accent colour
-export const brandHtml = name => { const w = String(name || '').trim().split(/\s+/), last = w.pop(); return `<img src="/img/logo.svg" alt=""><span>${esc(w.join(' '))} <b>${esc(last)}</b></span>`; };
+export const brandHtml = name => { const w = String(name || '').trim().split(/\s+/), last = w.pop(); return `<img src="img/logo.svg" alt=""><span>${esc(w.join(' '))} <b>${esc(last)}</b></span>`; };
 
 let configPromise;
 export const getConfig = () => (configPromise ??= api('/api/config').then(applySite));
@@ -234,17 +241,17 @@ export async function mountChrome(active) {
   const cfg = await getConfig();
   const header = document.createElement('div');
   header.innerHTML = `
-    ${await serverMode() === 'static' ? `<div class="demo-banner" style="background:#dfe9f3;color:#1f3b57;border-color:#bccfe2">${esc(t('static_mode'))}</div>` : ''}
+    ${!HOSTED && await serverMode() === 'static' ? `<div class="demo-banner" style="background:#dfe9f3;color:#1f3b57;border-color:#bccfe2">${esc(t('static_mode'))}</div>` : ''}
     ${cfg.site?.announcementOn && (cfg.site.announcement[lang] || cfg.site.announcement.bg) ? `<div class="demo-banner">${esc(cfg.site.announcement[lang] || cfg.site.announcement.bg)}</div>` : ''}
 
     <header class="site-header"><div class="wrap">
-      <a class="brand" href="/">${brandHtml(cfg.shop.name)}</a>
+      <a class="brand" href="./">${brandHtml(cfg.shop.name)}</a>
       <div class="acct"></div>
       <button class="menu-btn" aria-label="Menu">☰</button>
       <nav class="nav">
-        <a href="/" data-k="home">${t('nav_home')}</a>
-        <a href="/catalog.html" data-k="catalog">${t('nav_catalog')}</a>
-        <a href="/#contact" data-k="contact">${t('nav_contact')}</a>
+        <a href="./" data-k="home">${t('nav_home')}</a>
+        <a href="catalog.html" data-k="catalog">${t('nav_catalog')}</a>
+        <a href="./#contact" data-k="contact">${t('nav_contact')}</a>
         <div class="lang">${LANGS.map(l => `<button data-l="${l}" class="${l === lang ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
       </nav>
     </div></header>`;
@@ -257,7 +264,7 @@ export async function mountChrome(active) {
   const footer = document.querySelector('footer.site-footer');
   if (footer) footer.innerHTML = `<div class="wrap">
       <div>© ${new Date().getFullYear()} ${esc(cfg.shop.name)}. ${esc(t('footer_rights'))}</div>
-      <div><a href="/privacy.html">${t('privacy')}</a> · <a href="/admin.html">${t('admin')}</a></div>
+      <div><a href="privacy.html">${t('privacy')}</a>${HOSTED ? '' : ` · <a href="/admin.html">${t('admin')}</a>`}</div>
     </div>`;
   document.title = document.title.replace('Сто и дванадесет', () => cfg.shop.name);
   applyI18n();

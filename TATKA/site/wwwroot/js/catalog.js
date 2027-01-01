@@ -47,9 +47,9 @@ function render() {
   const rank = d => d.featured ? 2 : presetForPhoto(d.id) ? 1 : 0;
   const list = designs.filter(d => !sub || d.sub === sub || d.sub.startsWith(sub + ' / ')).sort((a, b) => rank(b) - rank(a));
   document.querySelector('.count').textContent = list.length ? `${list.length} ${t('designs')}` : '';
-  document.querySelector('.grid').innerHTML = !designs.length ? `<div class="cat-empty"><p>${t('cat_empty')}</p><a class="btn accent" href="/#contact">${t('nav_contact')}</a></div>` : list.slice(0, shown).map(d => `
+  document.querySelector('.grid').innerHTML = !designs.length ? `<div class="cat-empty"><p>${t('cat_empty')}</p><a class="btn accent" href="./#contact">${t('nav_contact')}</a></div>` : list.slice(0, shown).map(d => `
     <button class="card" data-id="${d.id}">
-      <div class="ph" style="position:relative"><img src="/${esc(d.thumb)}" alt="${esc(title(d))}" loading="lazy">${presetForPhoto(d.id) ? `<span class="badge3d">3D</span>` : ''}</div>
+      <div class="ph" style="position:relative"><img src="${esc(d.thumb)}" alt="${esc(title(d))}" loading="lazy">${presetForPhoto(d.id) ? `<span class="badge3d">3D</span>` : ''}</div>
       <div class="meta"><strong>${esc(title(d))}</strong>
         <span>${t('price_on_request')}${sizeText(d) ? ' · ' + sizeText(d) : ''}</span></div>
     </button>`).join('');
@@ -67,7 +67,7 @@ function openDesign(d) {
   const preset = presetForPhoto(d.id);
   let pv = null;
   const m = modal(`<div class="design-view">
-      <div class="ph"${preset ? ' style="height:min(70vh,560px);position:relative"' : ''}><img src="/${esc(d.img)}" alt=""></div>
+      <div class="ph"${preset ? ' style="height:min(70vh,560px);position:relative"' : ''}><img src="${esc(d.img)}" alt=""></div>
       <div class="info">
         <h2>${esc(title(d))}</h2>
         <dl class="kv">
@@ -78,7 +78,7 @@ function openDesign(d) {
         <div class="price-tag">${t('price_on_request')}</div>
         <p class="muted small" style="margin-top:.6rem">${t('inq_lead')}</p>
         <button class="btn accent ask">${t('ask_for_this')}</button>
-        ${preset ? `<p style="margin-top:.6rem"><a class="btn ghost" href="/builder.html?d=${preset.id}&view=3d">${t('see_price_3d')}</a></p>` : ''}
+        ${preset ? `<p style="margin-top:.6rem"><a class="btn ghost" href="builder.html?d=${preset.id}&view=3d">${t('see_price_3d')}</a></p>` : ''}
         <p class="muted small" style="margin-top:1rem">#${esc(d.id)}</p>
       </div></div>`, { wide: true, onClose: () => pv?.destroy() });
   m.el.querySelector('.ask').onclick = () => { m.close(); openInquiry({ kind: 'design', design: d, designTitle: title(d) }); };
@@ -86,7 +86,7 @@ function openDesign(d) {
   if (preset) import('./builder/preview.js').then(({ mountPreview }) => {
     const li = lang === 'en' ? 1 : 0;
     pv = mountPreview(m.el.querySelector('.design-view .ph'), {
-      preset, cfg, li, photo: '/' + d.img,
+      preset, cfg, li, photo: d.img,
       labels: li ? { photo: 'Photo', model: '3D', hint: touch ? 'Drag to rotate · pinch to zoom' : 'Drag to rotate · scroll to zoom' } : { photo: 'Снимка', model: '3D', hint: touch ? 'Влачете за завъртане · с два пръста за мащаб' : 'Влачете за завъртане · колелце за мащаб' },
     });
   });

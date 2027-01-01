@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сто и дванадесет — ковано желязо, огради и парапети, София</title>
 <meta name="description" content="Ковано желязо: огради, врати, парапети, спални, лампи и декорации. Много от моделите може да разгледате и в 3D. София.">
-<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <section class="hero" style="padding:0">
@@ -15,7 +15,7 @@
     <h1 data-i18n="hero_title"></h1>
     <p class="lead" data-i18n="hero_lead"></p>
     <div class="cta">
-      <a class="btn accent" href="/catalog.html" data-i18n="hero_cta_catalog"></a>
+      <a class="btn accent" href="catalog.html" data-i18n="hero_cta_catalog"></a>
     </div>
   </div>
 </section>
@@ -23,7 +23,7 @@
 <section style="background:var(--paper-2)">
   <div class="wrap">
     <div class="section-head"><div><h2 data-i18n="cats_title"></h2><p class="muted" data-i18n="cats_lead"></p></div>
-      <a class="btn ghost" href="/catalog.html" data-i18n="hero_cta_catalog"></a></div>
+      <a class="btn ghost" href="catalog.html" data-i18n="hero_cta_catalog"></a></div>
     <div class="cats"></div>
   </div>
 </section>
@@ -51,23 +51,23 @@
 <footer class="site-footer"></footer>
 
 <script type="module">
-import { mountChrome, catName, CAT_ORDER, t, esc, lang, leaflet, api } from '/js/common.js';
+import { mountChrome, catName, CAT_ORDER, t, esc, lang, leaflet, api } from './js/common.js';
 const cfg = await mountChrome('home');
 const cats = Object.fromEntries(cfg.categories.map(c => [c.id, c]));
 
 // hero collage + template card pictures, picked from the catalogue
 const heroCats = [...new Set(['fences-gates', 'railings', 'beds', 'lamps', ...CAT_ORDER])].filter(c => cats[c]?.cover).slice(0, 4);
-document.querySelector('.hero .bg').innerHTML = heroCats.map(c => `<img src="/${cats[c].cover.replace('/t/', '/')}" alt="">`).join('');
+document.querySelector('.hero .bg').innerHTML = heroCats.map(c => `<img src="${cats[c].cover.replace('/t/', '/')}" alt="">`).join('');
 // chosen in the owner panel: own photo behind the title, sections switched off
 const site = cfg.site || {};
-if (site.heroImage) { const bg = document.querySelector('.hero .bg'); bg.style.gridTemplateColumns = '1fr'; bg.innerHTML = `<img src="/${esc(site.heroImage)}" alt="">`; }
+if (site.heroImage) { const bg = document.querySelector('.hero .bg'); bg.style.gridTemplateColumns = '1fr'; bg.innerHTML = `<img src="${esc(site.heroImage)}" alt="">`; }
 if (site.showHow === false) document.getElementById('how').remove();
 if (site.showMap === false) document.getElementById('shop-map').remove();
-document.querySelectorAll('[data-cover]').forEach(img => { const c = cats[img.dataset.cover]; if (c?.cover) img.src = '/' + c.cover.replace('/t/', '/'); });
+document.querySelectorAll('[data-cover]').forEach(img => { const c = cats[img.dataset.cover]; if (c?.cover) img.src = c.cover.replace('/t/', '/'); });
 
 document.querySelector('.cats').innerHTML = CAT_ORDER.filter(id => cats[id]).map(id => `
-  <a class="cat" href="/catalog.html?cat=${id}">
-    ${cats[id].cover ? `<img src="/${esc(cats[id].cover)}" alt="" loading="lazy">` : ''}
+  <a class="cat" href="catalog.html?cat=${id}">
+    ${cats[id].cover ? `<img src="${esc(cats[id].cover)}" alt="" loading="lazy">` : ''}
     <div class="lbl"><strong>${esc(catName(id))}</strong><span>${cats[id].count ? `${cats[id].count} ${t('designs')}` : t('cat_empty_short')}</span></div>
   </a>`).join('');
 

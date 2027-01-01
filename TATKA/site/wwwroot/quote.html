@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оферта</title>
-<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="stylesheet" href="css/site.css">
 <style>
   body { background: #e9e6e0; }
   .sheet { background: #fff; width: min(210mm, 100%); margin: 1.5rem auto; padding: 16mm 16mm 12mm; box-shadow: var(--shadow); }
@@ -33,7 +33,7 @@
 <div class="actions"><button class="btn accent" onclick="print()" id="pbtn">Запази като PDF</button></div>
 <div class="sheet" id="q"></div>
 <script type="module">
-import { esc } from '/js/common.js';
+import { esc } from './js/common.js';
 const d = JSON.parse(localStorage.getItem('sto12-quote') || 'null');
 const en = d?.lang === 'en';
 const L = en ? {
@@ -52,7 +52,7 @@ else {
   const inst = d.installation ? L.onreq : L.noinst;
   document.getElementById('q').innerHTML = `
     <div class="top">
-      <div><div class="brand"><img src="/img/logo.svg" alt="">${esc(d.shop.name)}</div><div class="small muted">${esc(en ? d.shop.addressEn : d.shop.addressBg)} · ${esc((d.shop.phones || []).map(p => p.number).join(" · "))} · ${esc(d.shop.email)}</div></div>
+      <div><div class="brand"><img src="img/logo.svg" alt="">${esc(d.shop.name)}</div><div class="small muted">${esc(en ? d.shop.addressEn : d.shop.addressBg)} · ${esc((d.shop.phones || []).map(p => p.number).join(" · "))} · ${esc(d.shop.email)}</div></div>
       <div><h2 style="margin:0">${L.title}</h2>
         <div class="small">${d.id ? `${L.no} <strong>${esc(d.id)}</strong><br>` : ''}${L.date}: ${new Date(d.date).toLocaleDateString(en ? 'en-GB' : 'bg-BG')}</div></div>
     </div>

@@ -36,11 +36,11 @@ const presets = PRESETS.filter(p => photos[p.photo]).sort((a, b) => KINDS.indexO
 if (!presets.some(p => kind(p) === filter)) filter = '';
 if (!presets.length) {   // the owner has hidden or removed every design that has a 3D model
   document.querySelector('.viewer').innerHTML = `<div><h1>${esc(B.title)}</h1><p>${li ? 'There are no 3D designs at the moment.' : 'В момента няма 3D модели.'}</p>
-    <p><a class="btn accent" href="/catalog.html">${t('hero_cta_catalog')}</a></p></div>`;
+    <p><a class="btn accent" href="catalog.html">${t('hero_cta_catalog')}</a></p></div>`;
   document.querySelector('.pgrid').closest('section').remove();
   await new Promise(() => {});   // nothing more to set up on this page
 }
-const imgOf = p => '/' + photos[p.photo].img;
+const imgOf = p => photos[p.photo].img;
 
 // weight per design (colour does not change it); prices are given only on request
 const prices = {}, runs = {};
@@ -112,7 +112,8 @@ async function openQuote(extra) {
     lang, tpl: current.tpl, date: new Date().toISOString(), shop: cfg.shop, summary: m.summaryLocal,
     weightKg: pr?.weightKg, shots, ...extra,
   }));
-  if (win) win.location = '/quote.html'; else location.href = '/quote.html';
+  const page = new URL('quote.html', location.href).href;
+  if (win) win.location = page; else location.href = page;
 }
 
 // size on the card: mattress for beds, overall length × height for fences, gates and railings, all sizes for the rest
@@ -130,7 +131,7 @@ function renderGrid() {
     .filter(k => !k || presets.some(p => kind(p) === k)).map(k => `<button class="chip ${filter === k ? 'on' : ''}" data-f="${k}">${esc(k ? kindName(k) : B.all)}</button>`).join('');
   document.querySelector('.pgrid').innerHTML = shownPresets().map(p => `
     <button class="pcard ${p === current ? 'on' : ''}" data-id="${p.id}">
-      <img src="/${esc(photos[p.photo].thumb)}" alt="" loading="lazy"><span class="badge3d" data-open3d title="${B.open3d}">3D</span>
+      <img src="${esc(photos[p.photo].thumb)}" alt="" loading="lazy"><span class="badge3d" data-open3d title="${B.open3d}">3D</span>
       <div class="m"><strong>${esc(p.name[li])}</strong><span>${B.onRequest} · ${sizeOf(p)}</span></div>
     </button>`).join('');
 }

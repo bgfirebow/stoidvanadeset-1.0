@@ -36,6 +36,19 @@ Open `D:\PROJ\TATKA\site` (or `D:\PROJ\TATKA`, or `D:\PROJ`) as the folder in VS
 
 The catalogue files Go Live uses (`wwwroot/static-data/`) are rewritten by the server each time it starts or the panel changes something. Photos uploaded from the panel only show when the server is running.
 
+## On the internet
+
+Address: https://preotkrivanegk.com/stoidvanadeset/ (a folder on shared hosting; the domain itself shows another site, which is never touched).
+
+**Every update on GitHub updates the site by itself.** A push to `main` that changes `TATKA/site/wwwroot` or `TATKA/site/hosting` starts `.github/workflows/deploy.yml`, which makes the copy for the hosting (`hosting/build.py`) and uploads only the changed files over FTPS (`hosting/deploy.py`). The first upload takes much longer than the later ones. To start it by hand: GitHub → Actions → "Update the website" → Run workflow.
+
+- **Password**: kept only in the repository's encrypted secrets (GitHub → Settings → Secrets and variables → Actions): `FTP_USERNAME` and `FTP_PASSWORD`. The repository is public, so never write them in a file. After changing the FTP password on the hosting, change the secret too.
+- **What is uploaded is listed on the hosting** in `.deploy.json`; only those files are ever replaced or deleted. Changes made there by hand are overwritten the next time that file changes.
+- **The hosting has PHP only, no .NET**, so the accounts, "Моите запитвания" and the Shop Owner Panel are not there; they work only where the C# server runs. In the copy for the hosting `HOSTED` in `js/common.js` is `true`: the links to them are hidden and inquiries go to `hosting/inquiry.php`.
+- **Inquiries** arrive as a letter to the shop's email (the one in Настройки, through `static-data/config.json`), with the customer's files and the 3D pictures, up to 15 MB of files together. They do not show in the panel, and there is no DXF drawing; the cut list is in the letter. A copy of the text is kept on the hosting in `private/orders.php` (it cannot be opened from the internet; read it over FTP, and delete old ones from time to time, because they hold customers' data). The form is tested by `.github/workflows/test-inquiry.yml`.
+- **Changes made in the panel** (texts, categories, designs) are written to `wwwroot/static-data/` on this computer and reach the internet when that folder is uploaded to GitHub. Photos added from the panel are in `data/uploads` and are not on the hosting.
+- **Addresses in the pages are relative** (`catalog.html`, `img/…`, not `/catalog.html`), because the site is in a folder there.
+
 ## Pages
 
 | Page | What it does |

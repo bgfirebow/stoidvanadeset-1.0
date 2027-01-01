@@ -1,5 +1,5 @@
 // Inquiry form used by both the catalogue (kind "design") and the 3D builder (kind "builder").
-import { t, esc, api, modal, leaflet, getConfig, lang } from './common.js';
+import { t, esc, api, modal, leaflet, getConfig, lang, HOSTED } from './common.js';
 import { addressAt, placeOf, samePlace } from './geo.js';
 
 /**
@@ -24,7 +24,7 @@ export async function openInquiry(o) {
       <h2>${t('inq_title')}</h2>
       <p class="muted small">${esc(t("inq_lead"))}</p>
       ${o.design ? `<div style="display:flex;gap:.8rem;align-items:center;margin-bottom:1rem">
-          <img src="/${esc(o.design.thumb)}" style="width:72px;height:72px;object-fit:contain;background:#fff;border-radius:4px">
+          <img src="${esc(o.design.thumb)}" style="width:72px;height:72px;object-fit:contain;background:#fff;border-radius:4px">
           <div class="small"><strong>${esc(o.designTitle || '')}</strong><br><span class="muted">#${esc(o.design.id)}</span></div></div>` : ''}
       <div class="row">
         <div class="field"><label>${t('name')} *</label><input name="fullname" autocomplete="name" required value="${esc(saved.name)}"></div>
@@ -49,7 +49,7 @@ export async function openInquiry(o) {
         <input type="file" name="files" multiple accept=".jpg,.jpeg,.png,.heic,.webp,.pdf,.dxf,.dwg">
         <div class="muted small">${t('files_hint')}</div><div class="err files-err"></div></div>
       <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      <label class="check small field"><input type="checkbox" name="consent" required> <span>${t('consent')} <a href="/privacy.html" target="_blank">${t('privacy')}</a></span></label>
+      <label class="check small field"><input type="checkbox" name="consent" required> <span>${t('consent')} <a href="privacy.html" target="_blank">${t('privacy')}</a></span></label>
       <div class="totals notice hidden"></div>
       <div class="err form-err"></div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
@@ -153,7 +153,8 @@ export async function openInquiry(o) {
   const FILES = /\.(jpe?g|png|heic|webp|pdf|dxf|dwg)$/i;
   const fileError = () => {
     const l = [...form.files.files], bad = l.find(x => !FILES.test(x.name)), big = l.find(x => x.size > 15e6);
-    return l.length > 6 ? t('files_many', { n: l.length }) : bad ? t('files_type', { f: bad.name }) : big ? t('files_big', { f: big.name }) : '';
+    return l.length > 6 ? t('files_many', { n: l.length }) : bad ? t('files_type', { f: bad.name }) : big ? t('files_big', { f: big.name })
+      : HOSTED && l.reduce((sum, x) => sum + x.size, 0) > 15e6 ? t('files_hint') : '';
   };
   form.files.addEventListener('change', () => { m.el.querySelector('.files-err').textContent = fileError(); });
 
