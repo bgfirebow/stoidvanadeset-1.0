@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent / "wwwroot"
 SKIP = {"admin.html", "account.html", "js/admin.js", "js/account.js"}   # work only with the C# server
-ADD = [".htaccess", ".user.ini", "inquiry.php", "private/.htaccess"]
+ADD = [".htaccess", ".user.ini", "api.php", "inquiry.php", "private/.htaccess"]
 SWITCH = ("export const HOSTED = false;", "export const HOSTED = true;")
 
 
