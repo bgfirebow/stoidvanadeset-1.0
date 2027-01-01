@@ -111,7 +111,7 @@ class Mason:
                 s.stones(f, R, 12, 3)
         elif kind == 'cap': s.slabcap(lo, hi, c, o.get('slope', 0))
         elif kind == 'column':     # a round rendered column on a stone base ring (photo 1173)
-            x, z, r = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2, w / 2; b = r * o.get('base', 1.22); P = [(b * .985, 0), (b, 5), (b, 52), (b * .97, 58), (b * .93, 62), (b * .93, 78), (b * .9, 84), (r * 1.02, 90), (r, 100), (r * .985, h - 6), (r * .97, h), (.1, h)]
+            x, z, r = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2, w / 2; b = r * o.get('base', 1.22); P = [(b * .985, 0), (b, 5), (b, 52), (b * .97, 58), (b * .93, 62), (b * .93, 78), (b * .9, 84), (r * 1.02, 90), (r, 100), *[(r * (1 - .015 * q), 100 + (h - 106) * q) for q in (.01, .04, .25, .5, .75, .96, .99)], (r * .985, h - 6), (r * .97, h), (.1, h)]      # points along the shaft keep it straight when the profile is smoothed
             s.k.lathe(P, (x, lo[1], z), seg=s.k.lod(56, 24), mat='stone', ang=40, col=s.lin(c))
         elif kind == 'flared':     # a cap whose sides lean out towards the top (photo 1082)
             i = o.get('lean', 42); y = lo[1] + h * .10; t = hi[1] - h * .10; R = lambda y, g: [[lo[0] + g, y, hi[2] - g], [hi[0] - g, y, hi[2] - g], [hi[0] - g, y, lo[2] + g], [lo[0] + g, y, lo[2] + g]]

@@ -213,6 +213,7 @@ export class View3D {
       cloth: own({ roughness: 1 }),
       gloss: own({ roughness: .35, envMap, envMapIntensity: .5 }),
       metal: own({ metalness: .8, roughness: .32, envMap, envMapIntensity: .9 }),
+      copper: own({ metalness: 1, roughness: .2, envMap, envMapIntensity: 1.5 }),   // see copperRoom
       mirror: own({ metalness: 1, roughness: .04, envMap, envMapIntensity: 1 }),   // see studioRoom
       bottle: own({ roughness: .06, metalness: 0, envMap, envMapIntensity: .75 }),
       wicker: own({ roughness: .85 }),
@@ -256,18 +257,27 @@ export class View3D {
   /** The scene is not what it was: new shadows and a new picture. */
   redraw() { this.renderer.shadowMap.needsUpdate = true; this.frames = 3; }
 
+  /** A painted room for shiny parts to reflect. shade(height -1..1, direction, c) sets the colour c of each spot. */
+  room(shade) {
+    const pm = new THREE.PMREMGenerator(this.renderer), room = new THREE.Scene(), g = new THREE.SphereGeometry(5, 48, 32), col = [], c = new THREE.Color(), a = g.attributes.position;
+    for (let i = 0; i < a.count; i++) { shade(a.getY(i) / 5, Math.atan2(a.getX(i), a.getZ(i)), c); col.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const wall = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })); room.add(wall);
+    const env = pm.fromScene(room, .015); g.dispose(); wall.material.dispose(); pm.dispose(); return env;
+  }
   /** What a mirror shows: a light room with a window, a darker floor. Made for the first model that has a mirror. */
   studioRoom() {
     if (this.studio) return;
-    const pm = new THREE.PMREMGenerator(this.renderer), room = new THREE.Scene(), g = new THREE.SphereGeometry(5, 48, 32), col = [], c = new THREE.Color(), a = g.attributes.position;
-    for (let i = 0; i < a.count; i++) {
-      const y = a.getY(i) / 5, th = Math.atan2(a.getX(i), a.getZ(i)); const up = Math.max(0, Math.min(1, (y + .45) / .5)); c.set('#aaa195').lerp(new THREE.Color('#d3d8da'), up).lerp(new THREE.Color('#f7f7f4'), Math.max(0, Math.min(1, .45 + y * .9 + .35 * Math.sin(th * 2 + 1.1 + y * 2.4))) * (.3 + .7 * up));
-      col.push(c.r, c.g, c.b);
-    }
-    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    const wall = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })); room.add(wall);
-    this.studio = pm.fromScene(room, .015); g.dispose(); wall.material.dispose(); pm.dispose();
+    const wall = new THREE.Color('#d3d8da'), light = new THREE.Color('#f7f7f4');
+    this.studio = this.room((y, th, c) => { const up = Math.max(0, Math.min(1, (y + .45) / .5)); c.set('#aaa195').lerp(wall, up).lerp(light, Math.max(0, Math.min(1, .45 + y * .9 + .35 * Math.sin(th * 2 + 1.1 + y * 2.4))) * (.3 + .7 * up)); });
     this.envMats.mirror.envMap = this.studio.texture; this.envMats.mirror.needsUpdate = true;
+  }
+  /** What polished copper shows: tall soft windows all round over a dark floor, so that even a flat sheet gets streaks of light. */
+  copperRoom() {
+    if (this.forge) return;
+    const light = new THREE.Color('#ffffff');
+    this.forge = this.room((y, th, c) => { const up = Math.max(0, Math.min(1, (y + .5) / .6)), win = (.5 + .5 * Math.sin(th * 7 + .6 + Math.sin(th * 2) * .9)) ** 1.6; c.set('#6b5548').lerp(light, (.24 + .76 * win) * (.5 + .5 * up)); });
+    this.envMats.copper.envMap = this.forge.texture; this.envMats.copper.needsUpdate = true;
   }
 
   /** Stops rendering and frees the GPU (used when a 3D preview is toggled off or closed). */
@@ -277,7 +287,7 @@ export class View3D {
     this.controls.dispose();
     this.scene.traverse(o => { o.geometry?.dispose?.(); if (o.material && !Array.isArray(o.material)) o.material.dispose?.(); });
     Object.values(this.envMats).forEach(m => m.dispose());
-    this.env.dispose(); this.studio?.dispose();
+    this.env.dispose(); this.studio?.dispose(); this.forge?.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss?.();
     this.renderer.domElement.remove();
@@ -338,7 +348,7 @@ export class View3D {
         if (item && !loose) (bareBox ||= new THREE.Box3()).expandByObject(m);
         if (!extras && (loose || BEDDING.has(part))) { m.visible = false; return; }
         m.material = part === 'bronze' ? bronze : this.envMats[part] ? tint(part) : steel;
-        if (part === 'mirror') this.studioRoom();
+        if (part === 'mirror') this.studioRoom(); else if (part === 'copper') this.copperRoom();
         if (part === 'stone' || item && part !== 'steel' && SURFACE[part]) m.material = own[name] ||= this.finish(part, m, model);
         m.receiveShadow = part !== 'mesh'; m.castShadow = !['glass', 'glow', 'mesh', 'edge'].includes(part);
         if (!item && m.material === steel) (glbBox ||= new THREE.Box3()).expandByObject(m);

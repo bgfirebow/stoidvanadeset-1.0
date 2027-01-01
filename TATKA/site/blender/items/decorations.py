@@ -188,7 +188,7 @@ def f(o): vinepanel(o)
 @item('d-vine2', 'd0046', 'decorations', 'Пано с лоза за ниша, огледално', 'Vine panel for a niche, mirrored', wall=1330, view=(-14, 0), patina=('#8f8a84', 0.25))
 def f(o):
     with o.tf(S(-1, 1, 1)): vinepanel(o)
-@item('d-tiers', 'd0047', 'decorations', 'Етажерка за антре с волути и акант', 'Hall stand with scrolls and acanthus', view=(-14, 14))
+@item('d-tiers', 'd0047', 'decorations', 'Етажерка за антре с волути и акант', 'Hall stand with scrolls and acanthus', view=(-14, 14), patina=('#a5884a', .3, .85))
 def f(o):
     k = .74; X = px(500, 1320, k); D = 210
     def tray(x0, x1, y):
@@ -209,7 +209,8 @@ def f(o):
         o.rod(spl(X((420, 652), (560, 652), (636, 690), (660, 762), (616, 832), (540, 846), (486, 806))), 13, 12, e='-t'); o.rod(spl(X((516, 1030), (552, 1104), (616, 1122), (654, 1072), (606, 1040))), 12, 11, e='-t'); o.rod(spl(X((250, 1000), (262, 900), (360, 870), (450, 940), (512, 1026))), 12, 11, e='t-')
         for p in ((480, 612), (520, 1030), (834, 300), (836, 966)): o.band((*X(p)[0], 0), 14, 11, 12)
         o.rod(spl(X((640, 318), (690, 292), (712, 236), (690, 184), (630, 164), (580, 186), (572, 218))), 11, 10, e='tt')      # the leafy sprig that grows from the top tray
-        for p, a, L in (((704, 206), 62, 84), ((711, 246), 8, 78), ((672, 304), 218, 88), ((425, 408), 235, 100), ((505, 740), 260, 0), ((490, 800), 40, 100), ((290, 1010), 70, 110), ((300, 1000), 200, 70), ((712, 965), 120, 60)): acanth(o, X(p)[0], a, L * .95, L * .55, 6) if L else None
+        for p, a, L in (((704, 206), 62, 84), ((711, 246), 8, 78), ((672, 304), 218, 88), ((425, 408), 235, 100), ((505, 740), 260, 0), ((490, 800), 40, 100), ((290, 1010), 70, 110), ((300, 1000), 200, 70), ((712, 965), 120, 60)):
+            with o.mat('metal', '#1e3d3e'): acanth(o, X(p)[0], a, L * 1.1, L * .7, 6) if L else None
 
 def torn(o, x0, y0, sx, sy, a, b, z, seed):
     """A hammered sheet in the corner (x0, y0) of a door, its long edge torn. a, b: how far it reaches along the two sides."""

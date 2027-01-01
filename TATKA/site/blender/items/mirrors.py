@@ -1,22 +1,30 @@
 """Mirrors."""
 from .core import *
 
-@item('m-oval', 'd0714', 'mirrors', 'Овално огледало с две дъги', 'Oval mirror between two bows', '8017', wall=1550, view=(0, 0))
+@item('m-oval', 'd0714', 'mirrors', 'Овално огледало с две дъги', 'Oval mirror between two bows', '8017', wall=1550, view=(0, 0), tex=0.3, patina=('#7d4c38', .5))
 def f(o):
-    k = 1.7; o.rod(oval(152 * k, 249 * k, 64), 26, 16); pane(o, 292 * k, 486 * k, -6, 24, oval_=True)
-    for _ in o.both(): o.rod(curls(arc(0, 0, 200 * k, 263, 97, 40, ry=293 * k), (17 * k, .95, 1), (17 * k, .95, -1)), 12, e='t')
-    for y in (1, -1): o.band((0, y * 283 * k, 0), 15, 9, 9); o.bar((0, y * 283 * k, -4), (0, y * 252 * k, -4), 10)
+    k = 1.42; X = px(248, 362, k); o.rod(oval(177 * k, 290 * k, 72), 20, 14); pane(o, 340 * k, 566 * k, -6, 20, oval_=True)
+    for _ in o.both(): o.rod(spl(X((266, 54), (273, 50), (280, 57), (273, 68), (259, 63), (254, 46), (265, 29), *[(248 + 229 * cos(rad(a)), 361 - 338 * sin(rad(a))) for a in np.linspace(81, -81, 17)], (262, 690), (254, 668), (262, 656), (275, 657), (278, 667), (269, 672))), 11, e='s')      # open at the top and below, where both bows roll in
+    for y in (52, 664): o.bar(X((246, y))[0], X((250, y))[0], 9, rnd=True)
+    for y, s in ((70, 1), (652, -1)): o.lathe([(7, -5), (8, 0), (7, 5)], (0, (362 - y) * k + s * 3, 0))
 
-@item('m-leaf', 'd0712', 'mirrors', 'Овално огледало с венец от листа', 'Oval mirror with a wreath of leaves', '8017', wall=1550, view=(0, 0))
+@item('m-leaf', 'd0712', 'mirrors', 'Овално огледало с венец от листа и кристали', 'Oval mirror with a wreath of leaves and crystals', '8017', wall=1550, view=(0, 0), tex=0.5, patina=('#8a6a3c', .7, .7))
 def f(o):
-    k = 1.475; o.rod(oval(176 * k, 246 * k, 64), 24, 18); pane(o, 338 * k, 478 * k, -6, 22, oval_=True); o.rod(oval(226 * k, 300 * k, 64), 14, 14)
-    n = 14; g = lambda a, t: ((190 + 26 * t) * k * cos(rad(a)), (260 + 32 * t) * k * sin(rad(a)))
-    q = np.linspace(0, 360, 113); o.rod([g(a, .5 + .32 * sin(rad(a * 7))) for a in q], 5)
-    for a in (90, 180, 270, 0): o.bar(g(a, -.2), g(a, 1.1), 7)
-    for i in range(n * 2):
-        a = i * 180 / n + 4; p = g(a, .5 + .32 * sin(rad(a * 7))); s = 1 if i % 2 else -1; h = math.degrees(math.atan2(300 * cos(rad(a)), -226 * sin(rad(a)))); r = h + s * 34
-        o.leafat((*p, 3), r, 54, 24, curl=.25, mat='steel' if i % 3 else 'metal') if i % 3 or 1 else None
-        if i % 3 == 1: u = A(cos(rad(h - s * 40)), sin(rad(h - s * 40))) * 22; o.rod([p, (p[0] + u[0] * .5, p[1] + u[1] * .7), (p[0] + u[0], p[1] + u[1])], 3); o.ball((p[0] + u[0], p[1] + u[1], 0), 5)
+    k = 1.27; o.rod(oval(203 * k, 290 * k, 72), 17, 18); pane(o, 390 * k, 562 * k, -6, 24, oval_=True); o.rod(oval(259 * k, 348 * k, 72), 10, 15); g = lambda a, t: ((212 + 42 * t) * k * cos(rad(a)), (299 + 44 * t) * k * sin(rad(a)))
+    def crystal(p, r, s=1):
+        with o.at(p[0], p[1], 2, rz=r - 90):
+            with o.tf(S(s, s, s * .62)): o.lathe([(.1, -2), (4, 4), (11.5, 18), (13, 26), (9, 36), (.1, 40)], mat='glass', col='#dcebf2', seg=8, ang=5); o.lathe([(.1, 4), (6, 14), (8, 25), (5, 32), (.1, 35)], mat='mirror', seg=6, ang=5)
+            o.lathe([(3, -6), (4, -2), (2.5, 3)], mat='bronze')
+    for i in range(8):
+        a0 = 90 + 45 * i; rs = np.random.RandomState(i + 3); o.bar(g(a0, -.1), g(a0, 1.02), 5, 9); u = 1 if i % 2 else -1; ang = lambda t: a0 + 22.5 + u * (t - .5) * 43
+        ts = [0, .2, .42, .64, .84, 1]; hs = [.35, .72, .42, .66, .3, .55]; L = spl([g(ang(t), h) for t, h in zip(ts, hs)], 7); o.rod(L, 4.5, e='-t')
+        for j, (t, sd, what) in enumerate(((.12, 1, 'l'), (.24, -1, 'l'), (.36, 1, 'c'), (.5, 1, 'w'), (.58, -1, 'l'), (.72, 1, 'l'), (.86, -1, 'w'), (.97, 1, 'c' if i % 2 else 'l'))):
+            m = int(t * (len(L) - 2)); p = L[m]; h = math.degrees(math.atan2(*(L[m + 1] - p)[::-1])); r = h + sd * rs.uniform(28, 46)
+            if what == 'l':
+                with o.mat('metal', '#8f7444'): o.leafat((p[0], p[1], 2), r, rs.uniform(40, 52), 15, curl=.3)
+            elif what == 'c': crystal(p, r, 1.05)
+            else:      # a bare twig with two or three tips
+                v = A(cos(rad(r)), sin(rad(r))); q = p + v * 24; o.rod([p, p + v * 12 + 1, q], 3); [o.bar((*(p + v * 10), 0), (*(p + v * 10 + A(cos(rad(r + d)), sin(rad(r + d))) * 15), 0), 2.6, rnd=True) for d in (34, -30)]
 
 @item('m-wreath', 'd0719', 'mirrors', 'Кръгло огледало с девет завъртулки', 'Round mirror ringed with scrolls', wall=1550, view=(0, 0))
 def f(o):
@@ -51,24 +59,36 @@ def f(o):
         o.rod(curls(spl(X((72, 322), (50, 311), (42, 280), (52, 235), (75, 185), (85, 150), (80, 115), (60, 97))), (15 * k, .95, 1), (16 * k, .95, 1)), 13, e='s')
         o.rod(curl(spl(X((92, 96), (80, 76), (66, 58), (64, 44))), 10 * k, .95, -1), 11, e='-s'); o.rod(curl(spl(X((86, 100), (74, 92), (56, 92), (42, 78))), 11 * k, .95, -1), 11, e='-s')
 
-@item('m-rings', 'd0790', 'mirrors', 'Огледало с кръгове и преплетени дъги', 'Mirror with rings and crossing arcs', wall=1500, view=(0, 0))
+@item('m-rings', 'd0790', 'mirrors', 'Огледало с кръгове и допрени дъги', 'Mirror with rings and touching arcs', wall=1500, view=(0, 0), tex=0.4)
 def f(o):
-    k = 3.83; W, H = 166 * k, 235 * k; w, h = 124 * k, 189 * k; frame(o, W, H, 14, 14); frame(o, w, h, 26, 20); pane(o, w - 40, h - 40, -6, 24); g = (W - w) / 4 - 3; r = (W - w) / 4 - 4
-    for _ in o.quad(): o.hoop(r, 8, at=((W + w) / 4, (H + h) / 4, 0))
-    def chain(L, n, c):
+    k = 1.536; W, H = 414 * k, 577 * k; w, h = 306 * k, 456 * k; frame(o, W, H, 10, 15); frame(o, w, h, 23, 20); frame(o, w - 40, h - 40, 7, 26); pane(o, w - 46, h - 46, -6, 24); cx, cy = (W + w) / 4, (H + h) / 4; gx, gy = (W - w) / 4 - 4, (H - h) / 4 - 4
+    for sx in (1, -1):
+        for sy in (1, -1):
+            with o.at(sx * (cx - 1), sy * (cy - 1)): o.hoop(min(gx, gy) - 1, 8, 13)
+    def chain(L, n, c, g):      # arcs off the outer bar and off the frame that meet back to back
         p = L / n
         for i in range(n):
-            t = np.linspace(-.5, .5, 13); b = g * (1 - (2 * t) ** 2)
-            for s in (1, -1): o.rod(np.c_[(i + .5 - n / 2 + t) * p, c + s * b], 7)
-    for _ in o.both('y'): chain(w + 16, 4, (H + h) / 4)
-    for _ in o.spin(2, 90): chain(h + 16, 7, (W + w) / 4)
+            t = np.linspace(-.5, .5, 17)
+            for s in (1, -1): o.rod(np.c_[(i + .5 - n / 2 + t) * p, c + s * (3.6 + (g - 2) * (1 - np.sqrt(1 - (1.9 * t) ** 2)) / .688)], 7.5, 12)
+    for _ in o.both('y'): chain(w - 2, 3, cy, gy)
+    for _ in o.spin(2, 90): chain(h - 2, 5, cx, gx)
 
-@item('m-crown', 'd0793', 'mirrors', 'Широко огледало с корона от волути', 'Wide mirror with a crown of scrolls', '8017', wall=1500, view=(0, 0))
+@item('m-crown', 'd0793', 'mirrors', 'Широко огледало с корона от волути', 'Wide mirror with a crown of scrolls', '8017', wall=1500, view=(0, 0), tex=0.6, patina=('#7a5228', .6, .8))
 def f(o):
-    k = 1300 / 378; X = px(199, 189, k); a, b = X((36, 130))[0], X((362, 309))[0]; c = (a + b) / 2
-    with o.at(c[0], c[1]): frame(o, b[0] - a[0], a[1] - b[1], 24, 20); pane(o, b[0] - a[0] - 36, a[1] - b[1] - 36, -6, 22)
+    k = 1300 / 378; X = px(199, 189, k); a, b = X((36, 130))[0], X((362, 309))[0]; c = (a + b) / 2; W, H = b[0] - a[0], a[1] - b[1]
+    with o.at(c[0], c[1]):
+        frame(o, W, H, 26, 16); frame(o, W - 2, H - 2, 7, 24); frame(o, W - 38, H - 38, 7, 24); pane(o, W - 46, H - 46, -6, 22)
+        if o.rich:      # the beaded moulding between both edges
+            for L, v, t in ((W - 26, H / 2 - 13, 0), (H - 26, W / 2 - 13, 90)):
+                for s in (1, -1):
+                    with o.at(rz=t): [o.k.lathe([(5.5, -1), (4.4, 2.6), (.1, 4.2)], (x, s * v, 7), (0, 0, 1), seg=6) for x in np.linspace(-L / 2, L / 2, int(L / 15))]
     o.traced('m-crown', 9)
-    for y, s in ((30, 1), (92, 1.1)): p = X((199, y))[0]; o.spear((p[0], p[1] - 40 * s), (p[0], p[1] + 38 * s), 11 * s, 8); [o.leafat((p[0], p[1] - 22 * s, 0), 90 + v, 40 * s, 14 * s) for v in (62, -62)]
+    for y, s in ((30, 1), (92, 1.1)):      # the cast lilies
+        p = X((199, y))[0]
+        with o.at(p[0], p[1]):
+            with o.tf(S(s, s, s)):
+                o.leafat((0, -12, 3), 90, 54, 19, curl=.1); o.lathe([(.1, -5), (5, -3), (6, 0), (4, 4), (.1, 9)], (0, 44, 3)); o.band((0, -12, 0), 11, 5, 8); o.lathe([(4, -40), (7, -30), (5, -18), (7, -14)])
+                for _ in o.both(): o.rod(spl([(3, -10), (9, 4), (19, 14), (28, 10), (28, 1), (21, 0)]), 8, 7, e='tk'); o.rod(spl([(3, -16), (10, -24), (18, -23), (20, -16)]), 7, 6, e='tk')
 
 @item('m-hammer', 'd0785', 'mirrors', 'Огледало от кръстосани ковани шини', 'Mirror of crossed hammered bars', wall=1500, view=(0, 0), tex=0.5)
 def f(o):

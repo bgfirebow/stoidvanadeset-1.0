@@ -3,54 +3,61 @@ from .core import *
 from .seating import side, rim, straps, round_legs
 
 def heartchair(o, Y=455, r=200):
-    with o.hor(Y - 6): o.hoop(r, 16)
-    with o.hor(Y - 120): o.hoop(r - 22, 10)
-    o.seat(2 * r + 30, 2 * r + 30, Y, 80, col='#efe8d6', round_=True, puff=.4)
-    for i in o.ring(4, 45): o.rod(spl([(r - 10, Y - 10), (r + 4, Y - 160), (r + 30, 230), (r + 56, 10)]), 15); o.foot(r + 56, 0, 13, 8)
-    with o.at(0, Y, -r + 30, rx=-9):
-        for s in (1, -1):
-            o.rod(spl([(s * 6, 20), (s * 70, 150), (s * 150, 290), (s * 176, 400), (s * 140, 480), (s * 76, 490), (s * 24, 440), (0, 380)]), 13)
-            o.rod(curl(spl([(s * 6, 380), (s * 40, 330), (s * 86, 340), (s * 96, 390), (s * 66, 420)]), 26, 1.25, s), 10, e='-t')
-            o.rod(curl(spl([(s * 6, 60), (s * 36, 130), (s * 90, 150), (s * 106, 110)]), 24, 1.2, -s), 10, e='-t')
-        o.band((0, 380, 0), 12, 16, 10); o.bar((0, 20, 0), (0, -30, 0), 14, rnd=True)
+    with o.hor(Y - 8): o.hoop(r, 5, 24)
+    with o.hor(Y - 78): o.hoop(r - 6, 10)
+    o.seat(2 * r + 26, 2 * r + 26, Y + 2, 86, col='#e9dfcf', round_=True, puff=.2, cord='#cfc2ac')
+    for a in (45, 135): 
+        for i in o.ring(1, a): o.rod(spl([(r - 2, Y - 4), (r + 2, Y - 120), (r + 18, 230), (r + 48, 6)]), 14); o.lathe([(7, 22), (9, 14), (17, 8), (18, 2), (15, 0)][::-1], (r + 48, 0, 0))
+    for s in (1, -1):      # the back legs run on into the heart
+        o.rod(spl([(s * 104, Y + 20, -r + 24), (s * 112, Y - 60, -r + 24), (s * 130, 240, -r - 2), (s * 158, 6, -r - 46)]), 14); o.lathe([(7, 22), (9, 14), (17, 8), (18, 2), (15, 0)][::-1], (s * 158, 0, -r - 46))
+    with o.at(0, Y + 18, -r + 24, rx=-10):
+        H = spl([(0, 372), (38, 414), (95, 434), (154, 420), (190, 368), (195, 310), (184, 225), (142, 90), (104, 0)]); o.rod(np.r_[mir(H)[::-1], H[1:]], 14, corner=30)
+        P = spl([(70, 330), (61, 345), (80, 358), (93, 329), (69, 300), (34, 307), (28, 350), (57, 392), (107, 410), (152, 392), (163, 326), (142, 254), (84, 180), (0, 124), (-47, 130), (-88, 108), (-104, 70), (-88, 38), (-58, 32), (-45, 54), (-61, 72), (-71, 61)])
+        for s in (1, -1): o.rod(np.c_[P * A(s, 1), np.full(len(P), s * 3.)], 9, e='k')
 
-@item('ts-hearts', 'd0546', 'tables', 'Бистро комплект: кръгла стъклена маса и два стола със сърца', 'Bistro set: round glass table and two heart-back chairs', view=(0, 16), tex=0.2)
+@item('ts-hearts', 'd0546', 'tables', 'Бистро комплект: кръгла стъклена маса и два стола със сърца', 'Bistro set: round glass table and two heart-back chairs', view=(0, 16), tex=0.1)
 def f(o):
-    o.top(420, 742, 10)
-    with o.hor(728): o.hoop(408, 16)
-    for i in o.ring(4, 45):
-        o.rod(spl([(406, 726), (360, 690), (220, 640), (150, 590), (150, 520), (168, 430), (200, 300), (250, 140), (272, 16)]), 16); o.foot(272, 0, 14, 8)
-        o.rod(curl(spl([(150, 560), (110, 620), (60, 640), (34, 610)]), 22, 1.2, 1), 11, e='-t')
-    for y in (470, 330):
-        with o.hor(y): o.hoop(150, 13)
-    o.bar((0, 300, 0), (0, 700, 0), 14, rnd=True)
+    with o.hor(728): o.hoop(402, 6, 30)
+    with o.hor(716): o.hoop(394, 12)
+    o.top(398, 730, 10)
+    for i in o.ring(4, 45): o.rod(spl([(398, 726), (393, 672), (368, 624), (318, 600), (252, 584), (204, 556), (171, 500), (160, 440), (160, 360), (170, 300), (200, 258), (262, 238), (322, 224), (354, 186), (362, 120), (362, 4)]), 16); o.lathe([(8, 24), (10, 16), (19, 9), (20, 2), (17, 0)][::-1], (362, 0, 0))
+    for y in (500, 330):
+        with o.hor(y): o.hoop(153, 5, 22)
     for x, a in ((-720, 68), (720, -68)):
         with o.at(x, 0, 120, ry=a): heartchair(o)
 
-def barstool(o, W=420, Y=760, H=1150):
-    rim(o, W, W, Y, 22, 14); o.seat(W + 20, W + 20, Y + 8, 70, col='#efeadf', puff=.35)
-    for x in (1, -1):
-        for z in (1, -1):
-            top = H if z < 0 else Y; o.rod(spl([(x * W / 2, 30, z * W / 2), (x * (W / 2 + 6), 300, z * (W / 2 + 4)), (x * W / 2, Y * .7, z * W / 2), (x * W / 2, top, z * W / 2)]), 20); o.ball((x * W / 2, 18, z * W / 2), 17)
-            if z < 0: o.ball((x * W / 2, H + 18, z * W / 2), 15)
-            for y in (300, Y - 40): o.lathe([(13, -8), (16, -5), (16, 5), (13, 8)], (x * W / 2, y, z * W / 2))
-    with o.hor(300): o.rod(rect(W, W), 16)
-    with o.at(0, 0, -W / 2):
-        for y in (H - 30, Y + 140): o.bar((-W / 2, y, 0), (W / 2, y, 0), 16)
-        for s in (1, -1): o.bar((s * (W / 2 - 10), Y + 150, 0), (s * 30, (Y + 150 + H - 40) / 2, 0), 12); o.bar((s * (W / 2 - 10), H - 40, 0), (s * 30, (Y + 150 + H - 40) / 2, 0), 12)
-        c = (Y + 150 + H - 40) / 2
-        for a in (90, 210, 330): o.hoop(22, 7, at=(cos(rad(a)) * 18, c + sin(rad(a)) * 18, 2))
+def medal(o, r=24, w=7):
+    """The cast quatrefoil in the middle of the crosses: four linked rings with a smaller one in the centre."""
+    for a in range(4): o.hoop(r * .72, w, at=(cos(rad(45 + 90 * a)) * r * .74, sin(rad(45 + 90 * a)) * r * .74, (a % 2) * 2 - 1))
+    o.hoop(r * .42, w * .85); o.hoop(r * 1.42, w * .8)
 
-@item('ts-bar', 'd0552', 'tables', 'Бар комплект: висока маса с мраморен плот и два бар стола', 'Bar set: tall table with a marble top and two bar stools', '8017', view=(0, 12), tex=0.4, patina=('#a8683a', .5))
+def barstool(o, W=420, Y=760, H=1150):
+    o.seat(W + 20, W + 20, Y + 10, 74, col='#f0e8dc', puff=.45, r=70); h = W / 2
+    for z in (h, -h): o.bar((-h, Y - 6, z), (h, Y - 6, z), 20, 14)
+    for x in (-h, h): o.bar((x, Y - 6, -h), (x, Y - 6, h), 18, 12)
+    for x in (1, -1):
+        o.bar((x * h, 24, h), (x * h, Y + 6, h), 21, rnd=True); o.rod(spl([(x * h, 20, -h - 26), (x * h, 210, -h - 20), (x * h, 360, -h + 10), (x * h, 470, -h + 34), (x * h, 590, -h + 26), (x * h, 700, -h), (x * h, Y + 40, -h - 6), (x * h, H - 120, -h - 34), (x * h, H, -h - 62)]), 21)
+        o.ball((x * h, 16, h), 17); o.ball((x * h, 16, -h - 26), 17); o.ball((x * h, H + 10, -h - 64), 16); o.ball((x * h, Y + 8, h), 15)
+        for y, z in ((262, h), (Y - 8, h), (262, -h - 10), (Y - 8, -h - 2)): o.lathe([(11, -14), (15, -10), (17, 0), (15, 10), (11, 14)], (x * h, y, z), ang=60)
+        o.rod(spl([(x * (h + 4), Y + 96, -h - 12), (x * (h + 10), Y + 44, -h + 30), (x * (h + 12), Y + 6, -h + 130), (x * (h + 10), Y - 8, 0), (x * (h + 4), Y + 2, h)]), 17)      # the low arm that sweeps down along the seat
+        o.bar((x * h, 262, -h - 10), (x * h, 262, h), 16, rnd=True)
+    o.bar((-h, 590, -h + 26), (h, 590, -h + 26), 15, rnd=True); o.bar((-h, 430, h), (h, 430, h), 15, rnd=True)
+    for a, b in ((1, 1), (1, -1), (-1, 1), (-1, -1)): o.bar((a * h, 262, b * h), (a * 30, 262, b * 30), 13, rnd=True)
+    with o.hor(262): medal(o, 26, 8)
+    with o.at(0, Y + 74, -h - 22, rx=-10):
+        for y in (300,): o.bar((-h, y, 0), (h, y, 0), 16, rnd=True)
+        for s in (1, -1): o.bar((s * h, 284, 0), (s * 30, 168, 0), 12, rnd=True); o.bar((s * h, 30, 0), (s * 30, 128, 0), 12, rnd=True)
+        with o.at(0, 148, 0): medal(o, 30, 8)
+
+@item('ts-bar', 'd0552', 'tables', 'Бар комплект: висока маса с мраморен плот и два бар стола', 'Bar set: tall table with a marble top and two bar stools', '8017', view=(0, 12), tex=0.8, patina=('#8a4a36', .6, .7))
 def f(o):
-    o.top(390, 1060, 30, mat='stone', col='#ece5d4')
-    with o.hor(1015): o.hoop(300, 16)
+    o.top(390, 1060, 34, mat='stone', col='#ece5d4')
+    with o.hor(1020): o.hoop(215, 14)
     for i in o.ring(4, 45):
-        o.rod(spl([(300, 1015), (150, 960), (120, 860), (120, 300), (150, 160), (230, 60), (290, 10)]), 22); o.ball((292, 14, 0), 17)
-        for y in (860, 180): o.lathe([(16, -12), (22, -8), (22, 8), (16, 12)], (120 if y > 500 else 140, y, 0))
-    for y in (860, 180):
-        with o.hor(y): o.hoop(118 if y > 500 else 138, 14)
-    o.rose((0, 870, 0), 36, 8, n=(0, 1, 0))
+        o.rod(spl([(226, 1024), (196, 990), (160, 930), (148, 880), (143, 740), (145, 560), (142, 380), (146, 290), (160, 226), (196, 150), (234, 84), (252, 22)]), 24); o.ball((253, 16, 0), 18, 16)
+        for y, r in ((886, 148), (268, 150)): o.lathe([(13, -20), (19, -15), (21, -6), (20, 6), (18, 15), (13, 20)], (r, y, 0), ang=60); o.bar((52, y, 0), (r, y, 0), 15, rnd=True)
+    for y in (886, 268):
+        with o.hor(y): medal(o, 30, 10)
     for x, a in ((-760, 60), (760, -60)):
         with o.at(x, 0, 120, ry=a): barstool(o)
 

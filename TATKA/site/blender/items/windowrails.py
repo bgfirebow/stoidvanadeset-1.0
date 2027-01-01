@@ -35,37 +35,43 @@ def f(o):
     if o.rich:
         for x in (-W / 6, W / 6): bracket(o, x, 40, z0, 30)
 
-@item('fr-guard', 'd1303', 'railings', 'Предпазна решетка за прозорец с кръстосани копия и розетка', 'Window guard with crossed spears and a rosette', '7035', wall=1150, view=(-14, 6), tex=0.3)
+@item('fr-guard', 'd1303', 'railings', 'Предпазна решетка за прозорец с кръстосани копия и розетка', 'Window guard with crossed spears and a rosette', '7035', wall=1150, view=(-14, 6), tex=0.3, patina=('#7f9480', .8, .78))
 def f(o):
-    z = 70; S_ = 640; h = S_ / 2
+    from .rods import frond, blade
+    from . import core
+    z = 70; k = .68; X = lambda *P: [(x * k, y * k) for x, y in P]
     with o.at(0, 0, z):
-        for s in (1, -1):
-            o.rod(curls(spl([(s * 4, h - 70), (s * 70, h - 20), (s * 180, h - 4), (s * 268, h - 40), (s * 300, h - 120)]), None, (34, 1.25, -s)), 12, 12, e='-t')     # top: two scrolls from the middle
-            o.rod(curls(spl([(s * 4, -h + 70), (s * 70, -h + 20), (s * 180, -h + 4), (s * 268, -h + 40), (s * 300, -h + 120)]), None, (34, 1.25, s)), 12, 12, e='-t')
-            o.rod(curls(spl([(s * 296, h - 150), (s * 258, 140), (s * 236, 30), (s * 250, -80), (s * 300, -h + 150)]), (26, 1.1, s), (26, 1.1, -s)), 12, 12, e='t')     # the sides
-            o.rod(curl(spl([(0, 60), (s * 46, 128), (s * 104, 150), (s * 140, 120)]), 30, 1.3, -s), 10, 10, e='-t'); o.rod(curl(spl([(0, -60), (s * 46, -128), (s * 104, -150), (s * 140, -120)]), 30, 1.3, s), 10, 10, e='-t')
-            for y in (h - 72, -h + 72): o.band((0, y, 0), 14, 12, 14)
-        for a in (45, 135):
-            u = A(cos(rad(a)), sin(rad(a)), 0); L = 255; o.bar(-u * L, u * L, 12, rnd=True)
-            for d in (1, -1): o.spear(u * d * L, u * d * (L + 56), 17, 9)
-        o.rose((0, 0, 7), 40, 10); o.lathe([(14, 0), (10, 6), (.1, 8)], (0, 0, 9), (0, 0, 1), seg=o.k.lod(16, 8))
-        for p, r in (((-196, 222), 160), ((196, 222), 20), ((-196, -222), 200), ((196, -222), -20), ((-262, 60), 100), ((262, 60), 80), ((-262, -60), 260), ((262, -60), -80)): o.leafat((*p, 3), r, 50, 26, curl=.3)
-    for s in (1, -1):
-        for y in (h - 140, -h + 140): o.bar((s * 296, y, z), (s * 372, y, z), 28, 6, n=(0, 0, 1)); o.bar((s * 372, y, z), (s * 372, y, 0), 28, 6, n=(1, 0, 0))
+        for a in range(4):      # one eighth of the pattern, read off the photo, eight times around the rosette
+            with o.at(rz=90 * a):
+                for s in (1, -1):
+                    with o.tf(S(s, 1, 1)):
+                        o.rod(spl(X((6, 332), (9, 372), (36, 420), (85, 444), (150, 434), (240, 395), (312, 366), (360, 373), (386, 400), (376, 436), (345, 452), (321, 436), (327, 416), (345, 416))), 11, 11, e='-k')
+                        o.rod(spl(X((6, 344), (13, 300), (40, 262), (80, 228), (105, 180), (102, 130), (88, 99), (58, 91), (27, 104), (8, 128), (7, 150), (18, 168), (35, 168), (42, 152), (34, 143))), 11, 11, e='-k')
+                        o.rod(spl(X((34, 268), (70, 262), (108, 278), (134, 312), (138, 346))), 9, 9, e='st'); frond(o, X((126, 296), (139, 335), (134, 372), (106, 392), (76, 382), (56, 362)), 30, 4)
+                o.band((0, 340 * k, 0), 13, 9, 8); o.band((0, 139 * k, 0), 12, 9, 8)
+            with o.at(rz=45 + 90 * a):
+                core.strip(o, [(50 * k, 0), (350 * k, 0)], [22, 22, 20], 7, 5, .3); o.rod([(60 * k, 0, 9), (345 * k, 0, 9)], 4); blade(o, [(338 * k, 6), (344 * k, 11), (352 * k, 11), (360 * k, 8), (372 * k, 15), (388 * k, 19), (404 * k, 15), (424 * k, 7), (444 * k, 1)], 8)
+                o.box((139 * k - 8, -26, -7), (139 * k + 8, 26, 12)); o.box((139 * k - 3, -26.6, -7.6), (139 * k + 3, 26.6, 13))
+            sx, sy = ((1, 1), (-1, 1), (-1, -1), (1, -1))[a]; x, y = sx * 478 * k, sy * 344 * k
+            o.bar((sx * 372 * k, y + sy * 22, 0), (x, y, 0), 10, 10); o.bar((x, y, 4), (x, y, -z), 30, 7, n=(1, 0, 0)); o.box((x - 22, y - 16, -z), (x + 22, y + 16, -z + 6)); o.lathe([(7, 0), (6, 3), (.1, 4)], (x, y, 8), (0, 0, 1))
+            with o.at(sx * 372 * k, sy * 372 * k, 0, rz=sx * sy * 45): o.box((-9, -14, -8), (9, 14, 9))
+        o.rose((0, 0, 11), 43, 14); o.lathe([(38, -2), (40, 4), (20, 8)], (0, 0, 6), (0, 0, 1), seg=o.k.lod(36, 14)); o.lathe([(11, 0), (10, 5), (6, 8), (.1, 9)], (0, 0, 17), (0, 0, 1), seg=o.k.lod(18, 8))
 
-@item('fr-grille', 'd1311', 'railings', 'Решетка за прозорец с издута долна част и волути', 'Window grille with a bowed lower part and scrolls', '8017', wall=1300, view=(-34, 6), tex=0.4)
+@item('fr-grille', 'd1311', 'railings', 'Решетка за прозорец с издута долна част и волути', 'Window grille with a bowed lower part and scrolls', '8017', wall=1300, view=(-34, 6), tex=0.4, patina=('#8a5a40', .3))
 def f(o):
-    W, H, B = 560, 1400, 190
-    def zb(y): t = (y - 40) / 860; return B * math.sin(pi * t) ** 1.1 if 0 < t < 1 else 0
-    ys = np.linspace(40, H - 30, o.k.lod(30, 12))
-    for s in (1, -1): o.rod([(s * (W / 2 - 15), y, zb(y)) for y in ys], 30, 8, n=(1, 0, 0))
-    o.bar((-W / 2, H - 15, 0), (W / 2, H - 15, 0), 30, 8, n=(0, 1, 0)); o.bar((-W / 2, 40, 0), (W / 2, 40, 0), 30, 8, n=(0, 1, 0)); o.bar((-W / 2 + 15, 960, 0), (W / 2 - 15, 960, 0), 26, 7, n=(0, 1, 0))
-    for i in range(4): x = -W / 2 + 15 + (i + 1) * (W - 30) / 5; o.rod([(x, y, zb(y)) for y in ys], 14)
-    for c in (-(W - 30) * .3, (W - 30) * .3):
-        for s in (1, -1): o.rod(bent(curls(spl([(c + s * 4, 380), (c + s * 46, 410), (c + s * 52, 470), (c + s * 10, 520)]), (22, 1.2, s), (22, 1.2, -s)), lambda y: zb(y) + 2), 11, e='t')
-        o.band((c, 450, zb(450) + 2), 10, 26, 10)
+    W, H, M = 620, 1400, 880; Z = lambda y: 205 * float(np.interp(y, *np.array(BOW).T))
+    BOW = spl([(150, 0), (190, .16), (260, .52), (340, .84), (430, .99), (500, .98), (590, .80), (680, .47), (750, .2), (810, .05), (850, 0)]); BOW = [(0, 0), *[(a, max(0, b)) for a, b in P2(BOW)[:, :2]], (M, 0)]
+    for s in (1, -1): o.bar((s * (W / 2 - 13), 0, 0), (s * (W / 2 - 13), H, 0), 26, 26)
+    for y in (13, H - 13): o.bar((-W / 2 + 20, y, 0), (W / 2 - 20, y, 0), 26, 26)
+    o.bar((-W / 2 + 20, M, 0), (W / 2 - 20, M, 0), 24, 14); xs = np.linspace(-W / 2 + 13, W / 2 - 13, 5)
+    for i, x in enumerate(xs):      # straight above the middle rail, bowed out towards the viewer below it, a sharp kink above the sill
+        if 0 < i < 4: o.bar((x, M, 0), (x, H - 20, 0), 15)
+        ys = np.r_[np.linspace(150, 850, o.k.lod(48, 20))]; z0 = 14 if i in (0, 4) else 0; o.rod(np.r_[[(x, 20 if z0 == 0 else 120, z0)], [(x, y, Z(y) + z0) for y in ys], [(x, M if z0 == 0 else 900, z0)]], 15)
+    for x in (xs[1], xs[3]):      # two C-scrolls, back to back, held by a three-ring collar
+        for s in (1, -1): o.rod(bent(spl([(x + s * a * .9, 455 + b * .6) for a, b in ((72, 62), (62, 34), (84, 12), (112, 30), (118, 74), (88, 108), (50, 96), (24, 54), (15, 0), (24, -54), (50, -96), (88, -108), (118, -74), (112, -30), (84, -12), (62, -34), (72, -62))]), lambda y: Z(y) + 1), 10, 16, e='k')
+        for d in (-11, 0, 11): o.band((x, 455 + d, Z(455 + d) + 1), 21, 4.6, 12)
     for s in (1, -1):
-        for y in (1180, 70): o.bar((s * W / 2, y, zb(y)), (s * (W / 2 + 80), y, zb(y)), 34, 8, n=(0, 0, 1)); o.box((s * (W / 2 + 70), y - 34, zb(y) - 40), (s * (W / 2 + 86), y + 34, zb(y) + 40))
+        for y in (1130, 215): o.bar((s * (W / 2 - 4), y, -4), (s * (W / 2 + 52), y, -4), 20, 20); o.box((s * (W / 2 + 64) - 14, y - 34, -38), (s * (W / 2 + 64) + 14, y + 34, 30)); o.box((s * (W / 2 + 46) - 8, y - 22, -26), (s * (W / 2 + 46) + 8, y + 22, 18))
 
 @item('fr-meander', 'd1307', 'railings', 'Прав френски балкон с меандър и топки', 'Straight French balcony with a Greek key and beads', '7016', scene='yard', wall=650, view=(-24, 8), tex=0.15)
 def f(o):
@@ -92,40 +98,55 @@ def post(o, x, H, w=40, gold='#b8913c', top='ball'):
     if top == 'ball': o.lathe([(w * .55, 0), (w * .55, 8), (w * .3, 14)], (x, H, 0), mat='metal', col=gold); o.ball((x, H + 34, 0), w * .62, mat='metal', col=gold); o.lathe([(w * .3, 0), (w * .45, 6), (.1, 14)], (x, H + 58, 0), mat='metal', col=gold)
     else: o.lathe([(w * .5, 0), (w * .7, 20), (w * .62, 60), (w * .35, 90), (w * .45, 110), (.1, 160)], (x, H, 0), mat='metal', col=gold)
 
-@item('ri-ogee', 'd1129', 'railings', 'Готов парапетен елемент с остри овали и златни акценти', 'Ready-made railing panel with pointed ovals and gold accents', '9010', scene='yard', view=(-18, 8), tex=0.05)
+@item('ri-ogee', 'd1129', 'railings', 'Готов парапетен елемент с остри овали и златни акценти', 'Ready-made railing panel with pointed ovals and gold accents', '9010', scene='yard', view=(-18, 8), tex=0.05, patina=('#c29a4c', .4))
 def f(o):
-    W, H, n = 1500, 860, 6; u = W / n
-    o.bar((-W / 2, H, 0), (W / 2, H, 0), 30, 8, n=(0, 1, 0)); o.bar((-W / 2, 80, 0), (W / 2, 80, 0), 30, 8, n=(0, 1, 0))
-    q = np.linspace(0, 1, o.k.lod(30, 14))
-    for i in range(n):
-        c = -W / 2 + (i + .5) * u
+    W, H, n = 1500, 860, 14; u = W / n; kx = u / 84; Y = lambda y: 80 + (785 - y) * (H - 80) / 595
+    for y in (H, 80): o.bar((-W / 2, y, 0), (W / 2, y, 0), 26, 9, n=(0, 1, 0))
+    for j in range(n + 1):
+        b = -W / 2 + j * u; t_ = 1 if j % 2 else -1      # the long bars swing around the pointed ovals, one way above and the other below
+        o.rod(spl([(b + t_ * q * kx, Y(y)) for q, y in ((2, 190), (14, 250), (19, 330), (14, 400), (0, 474), (-12, 540), (-20, 600), (-15, 680), (2, 785))]), 13, 11)
+    for j in range(n):      # pointed ovals, alternately hanging above and standing below; each ends in a step that meets its neighbour
+        c = -W / 2 + (j + .5) * u; up = j % 2 == 0
         for s in (1, -1):
-            up = [(c + s * (u * .42 - u * .22 * math.sin(pi * t) ** .7), 470 + (H - 470) * t) for t in q]; dn = [(c + s * (u * .36 - u * .2 * math.sin(pi * t) ** .7), 80 + 400 * t) for t in q]
-            o.rod(up, 14, 10); o.rod(dn, 14, 10); o.bar((c + s * u * .42, 470, 0), (c + s * u * .36, 480, 0), 14, 10)
-        with o.mat('metal', '#c49a45'):
-            for s in (1, -1): o.rod([(c + s * u * .2 * math.sin(pi * t) ** .8, 170 + 600 * t, 6) for t in q], 10, 6)
-    post(o, W / 2 + 22, H + 40)
+            P = ((0, 232), (29, 290), (44, 345), (47, 398), (36, 452), (24, 487)) if up else ((0, 745), (35, 675), (47, 605), (43, 545), (25, 487)); Q = spl([(c + s * q * kx, Y(y)) for q, y in P]); o.rod(np.r_[Q, [(c + s * 42 * kx, Y(487))]], 11, 9, e='n-')
+            h = Y(382 if up else 580); o.bar((c + s * 46 * kx, h, 0), (c + s * 61 * kx, h, 0), 8, 8)
+    x = W / 2 + 24; o.bar((x, 0, 0), (x, H + 30, 0), 34); G = dict(mat='metal', col='#a8793a')
+    o.lathe([(18, -40), (26, -34), (26, -28), (20, -24), (29, -10), (30, 2), (27, 16), (20, 24), (26, 28), (26, 34), (18, 40)], (x, Y(445), 0), seg=8, **G); o.lathe([(32, 0), (32, 7), (20, 12), (18, 22), (34, 32), (43, 50), (44, 66), (38, 82), (20, 92), (.1, 95)], (x, H + 30, 0), seg=8, **G)
+    with o.at(x, 3, 0):
+        for i in o.ring(10): o.leafat((22, 0, 0), 0, 44, 26, curl=.1, mat='brass')
+        o.lathe([(50, 0), (44, 6), (24, 10)], seg=o.k.lod(30, 12), **G)
 
-@item('ri-bells', 'd1139', 'railings', 'Готов парапетен елемент с камбанки', 'Ready-made railing panel with bell arches', '8017', scene='yard', view=(-20, 10), tex=0.3, patina=('#b07a3c', .5))
+@item('ri-bells', 'd1139', 'railings', 'Готов парапетен елемент с камбанки', 'Ready-made railing panel with bell arches', '8017', scene='yard', view=(-20, 10), tex=0.7, patina=('#8f7a4a', .5, .75))
 def f(o):
-    W, H, n = 1500, 780, 12; u = W / n
-    o.bar((-W / 2, H, 0), (W / 2, H, 0), 14); o.bar((-W / 2, 20, 0), (W / 2, 20, 0), 14)
-    for i in range(n + 1): x = -W / 2 + i * u; o.bar((x, 20, 0), (x, H, 0), 12)
+    from .rods import beaten
+    W, H, n = 1500, 780, 12; u = W / n; h = u / 2
+    o.bar((-W / 2, H, 0), (W / 2 + 20, H, 0), 15); o.bar((-W / 2, 20, 0), (W / 2 + 20, 20, 0), 15)
     for i in range(n):
-        c = -W / 2 + (i + .5) * u
-        for y in (H - 90, 400, 130):
-            for s in (1, -1): o.rod(spl([(c - s * u / 2, y - 60), (c - s * u * .42, y - 20), (c - s * u * .16, y + 6), (c - s * u * .05, y + 32), (c, y + 60)]), 9)
-    post(o, W / 2 + 22, H + 20, 44, '#8e6233', top='knob')
+        x = -W / 2 + (i + .5) * u
+        for s in (1, -1):      # from the top: a short bar opens into a hanging scallop, an ogee closes on the long bar; below the same the other way up
+            m = lambda *P: [(x + s * q * h / 62, y) for q, y in P]
+            o.rod(np.r_[m((s * .5, H), (s * .5, 700)), spl(m((1, 690), (8, 664), (28, 647), (62, 639)))], 11, 11, e='-t'); o.rod(spl(m((62, 641), (50, 612), (24, 580), (7, 552), (1, 515))), 11, 11)
+            o.rod(spl(m((1, 252), (7, 224), (26, 198), (50, 176), (62, 158))), 11, 11); o.rod(np.r_[spl(m((62, 160), (32, 152), (9, 134), (1, 104))), m((s * .5, 94), (s * .5, 20))], 11, 11, e='t-')
+        beaten(o, [(x, 250), (x, 516)], 12.5, 12.5, i); [o.ball((x, y, 0), 8) for y in (H - 100, 516, 250, 100)]
+    x = W / 2 + 44; beaten(o, [(x, 0), (x, H + 30)], 41, 41, 5); G = dict(ang=24, seg=12)
+    o.lathe([(21, -60), (30, -56), (30, -46), (24, -42), (36, -22), (40, 0), (37, 20), (25, 40), (30, 44), (30, 54), (21, 58)], (x, 330, 0), **G); o.lathe([(21, 0), (29, 4), (29, 14), (21, 20), (21, 30), (28, 34), (28, 42), (22, 46), (38, 62), (45, 84), (42, 104), (28, 120), (.1, 127)], (x, H + 24, 0), **G); o.lathe([(62, 0), (62, 7), (32, 13), (24, 26)], (x, 0, 0), seg=o.k.lod(36, 14))
 
-@item('ri-lyres', 'd1130', 'railings', 'Готов парапетен елемент с лири от волути', 'Ready-made railing panel with scroll lyres', '9005', scene='yard', view=(-16, 6), tex=0.6)
+@item('ri-lyres', 'd1130', 'railings', 'Готов парапетен елемент с лири от волути', 'Ready-made railing panel with scroll lyres', '9005', scene='yard', view=(-16, 6), tex=0.6, patina=('#8a5238', .35))
 def f(o):
-    W, H, n = 1500, 900, 4; u = W / n
-    o.bar((-W / 2, H, 0), (W / 2, H, 0), 30, 8, n=(0, 1, 0)); o.bar((-W / 2, 30, 0), (W / 2, 30, 0), 30, 8, n=(0, 1, 0))
-    for i in range(n + 1): x = -W / 2 + i * u; o.bar((x, 30, 0), (x, H, 0), 14, twist=0 if i in (0, n) else 0); (o.bar((x, 260, 0), (x, 680, 0), 15, twist=3) if 0 < i < n else None)
+    W, H, n = 1500, 900, 5; u = W / n; k = 1.5; c0 = 465
+    o.bar((-W / 2, H, 0), (W / 2, H, 0), 30, 9, n=(0, 1, 0)); o.bar((-W / 2, 30, 0), (W / 2, 30, 0), 30, 9, n=(0, 1, 0))
+    for i in range(n + 1):      # the bars between: two long leaf-shaped swellings around a small flower
+        x = -W / 2 + i * u; o.bar((x, 30, 0), (x, H, 0), 14)
+        for t in (1, -1):
+            o.lathe([(8, 20), (6.5, 32), (9, 46), (13, 74), (14, 104), (12, 134), (9, 160), (8, 172), (11, 176), (11, 184), (8, 188)], (x, c0, 0), (0, t, 0), seg=o.k.lod(20, 9))
+            for a in (0, 90, 180, 270):
+                with o.at(x, c0, 0, ry=a):
+                    for q in range(o.n(9, 4)): g = 52 + q * (96 / o.n(9, 4)); r = 12.6 if 66 < g < 128 else 10.6; [o.rod([(0, t * g, r + 1.4), (s * 7, t * (g + 9), r - 2)], 2.6, e='-t') for s in (1, -1)]
+        for d in (1, -1):
+            with o.at(x, c0, 0, ry=0 if d > 0 else 180): o.rose((0, 0, 8), 15, 8); o.ball((0, 0, 11), 4)
     for i in range(n):
-        c = -W / 2 + (i + .5) * u; o.bar((c, 30, 0), (c, H, 0), 12)
+        c = -W / 2 + (i + .5) * u; o.bar((c, 30, 0), (c, H, 0), 13)
         for s in (1, -1):
-            o.rod(curls(spl([(c + s * 8, 470), (c + s * 70, 560), (c + s * 92, 660), (c + s * 70, 730), (c + s * 30, 760)]), None, (32, 1.3, -s)), 12, e='-t')
-            o.rod(curls(spl([(c + s * 8, 470), (c + s * 70, 380), (c + s * 92, 280), (c + s * 70, 210), (c + s * 30, 180)]), None, (32, 1.3, s)), 12, e='-t')
-        o.lathe([(26, 0), (.1, 30)], (c, 470, 0), (0, 0, 1), seg=4); o.lathe([(26, 0), (.1, 30)], (c, 470, 0), (0, 0, -1), seg=4)
-        for y in (760, 180): o.band((c, y, 0), 24, 10, 12)
+            for t in (1, -1): o.rod(spl([(c + s * x * k, c0 + t * y * k) for x, y in ((4, 2), (20, 14), (46, 32), (70, 68), (68, 96), (44, 126), (18, 148), (8, 162), (14, 182), (32, 196), (56, 196), (74, 180), (74, 156), (56, 143), (38, 150), (36, 168), (50, 174), (54, 165))]), 13, 13, e='-k')
+        o.lathe([(33, 0), (33, 6), (.1, 27)], (c, c0, 4), (0, 0, 1), seg=4, ang=10); o.lathe([(33, 0), (33, 6), (.1, 27)], (c, c0, -4), (0, 0, -1), seg=4, ang=10)
+        with o.mat('metal', '#7d4a36'): [o.band((c, c0 + t * 160 * k, 0), 21, 9, 11) for t in (1, -1)]

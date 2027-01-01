@@ -40,56 +40,70 @@ def gothic(w, h): return np.r_[[(-w / 2, 0)], spl([(-w / 2, h * .45), (-w * .46,
 
 @item('p-gothic', 'd1809', 'plant-stands', 'Стенна кашпа с готически арки', 'Wall planter with gothic arches', scene='yard', wall=1300, view=(-14, 8), opt='pots')
 def f(o):
-    W = 560; D = 190
-    for x, y, h in ((-118, 150, 330), (118, 150, 330), (0, 400, 300)):
-        with o.at(x, y, 8):
-            w = 228; P = gothic(w, h) if y < 300 else gothic(w, h)
-            o.rod(P, 9); Q = gothic(w - 34, h - 26); o.bar((0, h - 4, 0), (0, h * .28, 0), 7, rnd=True); [o.rod(spl([(s * w * .5, h * .5), (s * w * .24, h * .52), (0, h * .74)]), 6) for s in (1, -1)]; [o.rod(spl([(0, h * .1), (s * w * .2, h * .3), (s * w * .33, h * .62)]), 6) for s in (1, -1)]
-    [o.bar((x, 0, 8), (x, 300, 8), 9, rnd=True) for x in (-232, -4, 4, 232)]
-    for y, d in ((4, D - 40), (144, D)):
-        with o.hor(y): o.rod(rect(W, d) + A(0, -d / 2 - 6), 14, 5)
-    for x in (-W * .36, -W * .12, W * .12, W * .36):
-        with o.at(x, 0, 0, ry=-90): o.rod(spl([(10, 0), (D - 44, 0), (D - 24, 40), (D - 4, 100), (D + 4, 150)]), 4, 14, e='-s')
-    with o.optional(): trough(o, W - 14, 132, D - 12, 8, D / 2 + 6, '#cb9a72', 16)
-    (ivylow if o.phone else ivy)(o, (0, 134, D / 2), 74, 170, 46, 11, 170, (W / 2 - 60, D / 2 - 40), '#5f8a3a')
+    from .planters import basin, soil, bedding
+    W, D = 560, 190; z = D / 2 + 10; m = lambda P, s=1: [(s * x, y) for x, y in P]
+    with o.at(z=8):
+        for c, y in ((-113, 0), (113, 0), (0, 198)):
+            with o.at(c, y, 0 if y else 1):
+                for s in (1, -1):
+                    low = [(112, 0), (112, 426)] if not y else [(119, 368), (116, 400)]; o.rod(np.r_[m(low[:1], s), spl(m([low[1], (105, 462), (82, 506), (48, 541), (0, 566)], s))], 8, 8)
+                    o.rod(np.r_[m([(94, 20 if not y else 300), (94, 396)], s), spl(m([(94, 400), (86, 450), (64, 494), (32, 526), (0, 537)], s))], 6.5, 6.5); o.rod(spl(m([(112, 428), (66, 404), (30, 362), (10, 320), (0, 284)], s)), 6.5, 6.5, e='-t')
+                o.bar((0, 536, 0), (0, 276, 0), 6.5, rnd=True); o.ball((0, 272, 0), 6.5); o.ball((0, 538, 0), 6)
+    pr = [(74, 0), (50, 22), (28, 58), (12, 104), (2, 150), (0, 168)]
+    with o.optional(): basin(o, W, D, pr, (0, 6, z), 0, 'copper', '#d79a72', 2)
+    with o.hor(146): o.rod(rect(W + 6, D + 6) + A(0, -z), 5, 15)
+    with o.hor(2): o.rod(rect(W - 148, D - 132) + A(0, -z + 8), 5, 15)
+    for x in (-W * .23, 0, W * .23):
+        with o.at(x, 6, z, ry=-90): o.rod(spl([(D / 2 - 66, -14), (D / 2 - 66, 2), (D / 2 - 44, 24), (D / 2 - 22, 60), (D / 2 - 6, 106), (D / 2 + 6, 152), (D / 2 + 7, 164)]), 8); o.ball((D / 2 - 66, -18, 0), 6.5); o.ball((D / 2 + 7, 166, 0), 5)
+    for s in (1, -1): o.rod(spl([(s * (W / 2 - 70), -10, z + 26), (s * (W / 2 - 46), 28, z + 44), (s * (W / 2 - 20), 78, z + 72), (s * (W / 2 + 2), 158, z + D / 2 + 3)]), 8); o.ball((s * (W / 2 - 70), -14, z + 26), 6.5); o.rod(spl([(s * (W / 2 - 70), -10, 12), (s * (W / 2 - 46), 28, 12), (s * (W / 2 - 20), 78, 12), (s * (W / 2 + 2), 158, 12)]), 8)
+    with o.optional(): soil(o, W - 40, D - 36, 156, 0, z); bedding(o, W - 30, D - 30, (0, 158, z), 120, '#6b9440', (), 0, hang=170, leaf=44, kind='ivy', w=1., dens=1.4)
 
-@item('p-shelves', 'd1815', 'plant-stands', 'Три полукръгли рафта за цветя', 'Three half-round flower shelves', '9010', scene='yard', wall=1300, view=(20, 10), opt='pots', tex=0.6)
+@item('p-shelves', 'd1815', 'plant-stands', 'Три полукръгли рафта за цветя', 'Three half-round flower shelves', '9010', scene='yard', wall=1300, view=(20, 10), opt='pots', tex=0.6, patina=('#d9cfb4', .3))
 def f(o):
-    for y, R_ in ((0, 290), (330, 235), (640, 180)):
-        d = R_ * .62; E = lambda t: (R_ * cos(rad(t)), d * sin(rad(t)))
+    for y, R_ in ((0, 290), (350, 240), (690, 190)):
+        d = R_ * .62; E = lambda t: (R_ * cos(rad(t)), d * sin(rad(t))); K = (R_ / 290) ** .35
         with o.at(0, y, 0):
-            a = np.linspace(0, 180, 40); q = np.array([(E(t)[0], 0, E(t)[1]) for t in a]); o.rod(q, 6, 26, n=(0, 1, 0)); o.bar((-R_, 0, 4), (R_, 0, 4), 22, 6)
-            for i in range(int(R_ / 32)):
-                x = -R_ + 2 * R_ * (i + 1) / (int(R_ / 32) + 1); z = d * math.sqrt(1 - (x / R_) ** 2); o.bar((x, 4, 4), (x, 4, z), 24, 3, n=(0, 1, 0))
-            for z in np.arange(34, d - 10, 38): x = R_ * math.sqrt(1 - (z / d) ** 2); o.bar((-x, 2, z), (x, 2, z), 22, 3, n=(0, 1, 0))
-            w = lambda P: [(E(180 - t)[0], h, E(180 - t)[1]) for t, h in P]
-            for m in (0, 1):
-                g = (lambda P: w(P)) if m == 0 else (lambda P: [(-x, y_, z_) for x, y_, z_ in w(P)])
-                o.bar((-R_ if m == 0 else R_, 0, 6), (-R_ if m == 0 else R_, 100, 6), 14, rnd=True); o.ball((-R_ if m == 0 else R_, 106, 6), 11)
-                o.rod(g([(t, h) for t, h in spl([(0, 84), (10, 96), (18, 74), (30, 34), (52, 22), (68, 36), (76, 62), (70, 84), (60, 84), (56, 68), (62, 58), (67, 64)])]), 8, e='tt'); o.rod(g([(t, h) for t, h in spl([(90, 12), (84, 30), (82, 60), (88, 86), (97, 80), (98, 64), (93, 60)])]), 8, e='-t') 
+            a = np.linspace(0, 180, 48); o.rod(np.array([(E(t)[0], 0, E(t)[1]) for t in a]), 6, 30, n=(0, 1, 0)); o.bar((-R_, 0, 4), (R_, 0, 4), 26, 6)
+            for i in range(int(R_ / 32)): x = -R_ + 2 * R_ * (i + 1) / (int(R_ / 32) + 1); z = d * math.sqrt(1 - (x / R_) ** 2); o.bar((x, 4, 4), (x, 4, z), 26, 3, n=(0, 1, 0))
+            for z in np.arange(34, d - 10, 38): x = R_ * math.sqrt(1 - (z / d) ** 2); o.bar((-x, 2, z), (x, 2, z), 24, 3, n=(0, 1, 0))
+            for s in (1, -1):
+                # one round bar: a curl at the post, up and over, a long S to the front and a C against its twin
+                P = spl([(11, 30), (13, 42), (19, 38), (19, 22), (11, 13), (4, 24), (2, 60), (5, 96), (13, 110), (25, 96), (39, 66), (53, 36), (66, 14), (75, 9), (82, 16), (86.5, 38), (88.3, 64), (86, 96), (80.5, 116), (74, 112), (72, 95), (76.5, 86), (79.5, 95)], 9)
+                o.rod([(s * E(t)[0], h * K, E(t)[1]) for t, h in P], 9, 9, e='k')
+                o.bar((s * R_, 0, 7), (s * R_, 118, 7), 15, rnd=True); o.ball((s * R_, 128, 7), 13); [o.lathe([(9, -4), (11, 0), (9, 4)], (s * R_, h, 7)) for h in (12, 54, 112)]
+            o.band((0, 64 * K, E(90)[1]), 9, 8, 7)
     with o.optional():
-        for x, y, z, r in ((-90, 640, 56, 52), (60, 330, 70, 56), (-130, 0, 90, 58), (110, 0, 90, 62)): pot(o, (x, y + 6, z), r, r * 1.7)
+        for x, y, z, r in ((-90, 690, 56, 52), (70, 350, 70, 56), (-150, 0, 80, 58), (120, 0, 84, 62)): pot(o, (x, y + 6, z), r, r * 1.7, '#9c3a2c')
 
 @item('p-basket', 'd1822', 'plant-stands', 'Стойка с кошница за цветя', 'Stand with a flower basket', scene='yard', view=(14, 10), opt='pots')
 def f(o):
-    R_, y = 190, 560; 
-    with o.hor(y): o.hoop(R_, 7, 30)
-    n = 12
-    for i in o.ring(n): o.rod(spl([(R_ - 2, y - 10), (R_ - 12, y - 80), (R_ * .66, y - 150), (30, y - 186)]), 5, 14)
-    o.lathe([(36, 0), (36, 5)], (0, y - 190, 0))
-    for i in o.ring(3, 90): o.rod(curl(spl([(R_ + 6, y + 10), (R_ + 6, 200), (R_ + 8, 70), (R_ + 26, 24)]), 34, 1.15, 1), 8, 30, e='-s')
-    with o.optional(): o.lathe([(.1, y - 180), (60, y - 178), (R_ * .64, y - 146), (R_ - 16, y - 78), (R_ - 8, y - 6), (R_ - 24, y - 10), (.1, y - 16)], mat='stone', col='#8a5a34', seg=o.k.lod(40, 18))
-    (ivylow if o.phone else ivy)(o, (0, y - 6, 0), 150, 150, 54, 11, 250, blooms=5)
+    from .planters import umbel; from .props import bush, leaves, ivy as trail
+    R_, y = 190, 560
+    with o.hor(y): o.hoop(R_, 7, 34)
+    for i in o.ring(14): o.rod(spl([(R_ - 3, y - 6), (R_ - 10, y - 70), (R_ * .8, y - 128), (R_ * .5, y - 172), (24, y - 192)]), 4, 13); o.lathe([(5, 0), (4, 2), (.1, 3)], (R_ + 3.5, y, 0), (1, 0, 0))
+    o.lathe([(.1, -4), (34, -4), (34, 3), (.1, 3)], (0, y - 192, 0))
+    for i in o.ring(3, 90): o.rod(spl([(R_ + 7, y + 16), (R_ + 7, 300), (R_ + 7, 60), (R_ + 15, 22), (R_ + 38, 6), (R_ + 62, 18), (R_ + 68, 44), (R_ + 52, 62), (R_ + 34, 54), (R_ + 34, 38)]), 8, 30, e='-s'); [o.lathe([(6, 0), (5, 3), (.1, 4)], (R_ + 11, h, 0), (1, 0, 0)) for h in (y + 7, y - 8)]
+    with o.optional():
+        o.lathe([(.1, y - 188), (60, y - 184), (R_ * .5, y - 168), (R_ * .79, y - 124), (R_ - 15, y - 68), (R_ - 8, y - 4), (R_ - 10, y + 12), (R_ - 24, y + 10), (R_ - 30, y - 12), (.1, y - 14)], mat='wicker', col='#9a5a2c', seg=o.k.lod(48, 20))
+        bush(o, (0, y, 0), 170, 170, 230, 3, '#47803a', 52, 'oval', .9); trail(o, (0, y + 10, 0), 240, 330, 17, 5, '#4a7f38', 38, None, .35)
+        F = []; g = np.random.RandomState(5)
+        for a, r, h in ((80, 20, 430), (150, 130, 270), (200, 60, 330), (20, 120, 320), (-60, 110, 290), (60, 130, 240)):
+            p = (r * cos(rad(a)), y + h, r * sin(rad(a))); umbel(F, p, 50, '#d23aa6', g, 34)
+            with o.mat('cloth', '#5a8a3c'): o.rod(spl([(p[0] * .4, y + 40, p[2] * .4), (p[0] * .8, y + h * .6, p[2] * .8), (p[0], p[1] - 14, p[2])]), 5)
+        leaves(o, F, 'oval')
 
-@item('p-bowl', 'd1825', 'plant-stands', 'Купа на три крака с халки', 'Bowl on three legs with rings', view=(20, 10), tex=0.9)
+@item('p-bowl', 'd1825', 'plant-stands', 'Купа на три крака с халки', 'Bowl on three legs with rings', '7016', view=(20, 12), tex=0.9)
 def f(o):
-    y = 640; o.lathe([(.1, y - 150), (90, y - 150), (150, y - 120), (196, y - 60), (222, y - 10), (240, y), (240, y + 12), (222, y + 12), (180, y - 50), (130, y - 96), (.1, y - 110)], mat='stone', col='#8a4a2c', seg=o.k.lod(56, 22)); 
-    with o.hor(y - 46): o.hoop(214, 8, 40)
-    with o.hor(290): o.hoop(96, 9, 40)
+    y = 640      # a turned bowl: grooves under the rim, steps below the collar
+    o.lathe([(.1, y - 212), (118, y - 212), (124, y - 204), (128, y - 172), (136, y - 160), (152, y - 156), (154, y - 148), (168, y - 142), (170, y - 134), (186, y - 128), (190, y - 112), (204, y - 78), (212, y - 64), (217, y - 62), (217, y - 54), (222, y - 52), (222, y - 44), (227, y - 42), (227, y - 34), (232, y - 32), (236, y - 14), (246, y - 6), (248, y + 4), (240, y + 10), (228, y + 2), (212, y - 40), (180, y - 100), (130, y - 150), (70, y - 172), (.1, y - 178)], mat='gloss', col='#542412', seg=o.k.lod(72, 26), ang=28)
+    with o.hor(y - 92): o.hoop(212, 7, 32)
+    with o.hor(y - 77): o.hoop(215, 9)
+    with o.hor(286): o.hoop(97, 8, 40)
     for i in o.ring(3, 100):
-        o.rod(curl(spl([(340, 8), (240, 34), (150, 120), (106, 240), (100, 330), (130, 440), (200, 540), (226, 620), (250, 676)]), 44, .75, -1), 12, 46, e='f-') ; o.lathe([(9, 0), (8, 5), (.1, 7)], (106, 290, 0), (1, 0, 0))
-        with o.at(300, 612, 0, ry=90): o.hoop(52, 11)
-        [o.lathe([(24, -2), (24, 2)], (276 + j * 9, 668, 0), (1, 0, 0)) for j in range(4)]
+        o.rod(spl([(352, 6), (262, 26), (172, 96), (116, 206), (100, 300), (124, 404), (184, 486), (216, 540), (224, 590)]), 11, 48, e='f-'); [o.lathe([(10, 0), (9, 6), (4, 9), (.1, 9)], (102, 286 + q, 0), (1, 0, 0)) for q in (0,)]
+        for j in range(4):      # the strap is split into four round strands that roll outwards together
+            with o.at(0, 0, (j - 1.5) * 12): o.rod(spl([(222, 578), (224, 634), (238, 672), (272, 688), (306, 670), (316, 634), (298, 604), (268, 602), (256, 622), (266, 638)]), 10.5, 10.5, e='-k')
+        with o.at(316, 592, 0, ry=90): o.hoop(50, 10)
 
 @item('p-bike', 'd1827', 'plant-stands', 'Цветарник „Велосипед“', 'Penny-farthing plant stand', scene='yard', view=(12, 6), opt='pots')
 def f(o):
@@ -129,24 +143,31 @@ def f(o):
     o.lathe([(96, 0), (96, 6), (10, 8)], (0, y - 240, 0))
     for i in o.ring(3, 80): o.rod(spl([(70, y - 240), (160, y - 220), (236, 130), (262, 40), (292, 8), (330, 8)]), 10, 44, e='-s')
 
-@item('p-copper', 'd1832', 'plant-stands', 'Меден сандък за цветя на ковани крака', 'Copper planter on forged legs', scene='yard', view=(28, 14), opt='pots')
+@item('p-copper', 'd1832', 'plant-stands', 'Меден сандък за цветя на ковани крака', 'Copper planter on forged legs', '7016', scene='yard', view=(28, 14), opt='pots')
 def f(o):
-    W, D, H = 1050, 400, 260; y = 430
-    trough(o, W, H - 16, D, y, 0, '#c4714f', 78, 'metal'); 
-    with o.hor(y + H - 16): frame(o, W + 14, D + 14, 10, 24)
-    with o.hor(y + 6): frame(o, W - 140, D - 140, 10, 34)
-    side_ = lambda s0: [(s0 + 72, H + 0), (s0 + 78, H - 16), (s0 + 74, H - 50), (s0 + 34, H * .56), (s0 + 8, H * .28), (s0 + 4, -20)]
+    from .planters import basin
+    W, D, H = 1050, 400, 262; y = 430
+    basin(o, W, D, [(102, 0), (101, 46), (94, 100), (76, 156), (44, 202), (14, 228), (2, 238), (0, 242), (0, H)], (0, y, 0), 0, 'copper', '#d98d70', 2, ang=26)
+    with o.hor(y + 238): frame(o, W + 14, D + 14, 7, 26)
+    with o.hor(y + 2): frame(o, W - 186, D - 186, 8, 46)
+    strap = lambda s0: np.r_[spl([(s0 + 11, 248), (s0 + 10, 214), (s0 + 2, 166), (s0 - 22, 112), (s0 - 58, 58), (s0 - 84, 18)]), [(s0 - 86, -14)]]
+    def rivet(x, h, z, n): o.lathe([(7.5, 0), (6.5, 3.5), (.1, 5)], (x, h, z), n)
     for zs in (1, -1):
-        for x in (-W * .33, -W * .11, W * .11, W * .33):
-            with o.at(x, y, 0, ry=-90 * zs): o.rod(spl(side_(D / 2 - 78)), 6, 30)
-            o.lathe([(7, 0), (6, 3), (.1, 4)], (x, y + H - 18, zs * (D / 2 + 10)), (0, 0, zs))
+        for x in (-W * .3, -W * .1, W * .1, W * .3):
+            with o.at(x, y, 0, ry=-90 * zs): o.rod(strap(D / 2), 6, 32)
+            o.lathe([(16, 0), (16, 6)], (x, y + 248, zs * (D / 2 + 8)), (0, 0, zs)); rivet(x, y + 248, zs * (D / 2 + 14), (0, 0, zs)); o.lathe([(16, 0), (16, 6)], (x, y - 14, zs * (D / 2 - 89)), (0, 0, zs)); rivet(x, y - 10, zs * (D / 2 - 83), (0, 0, zs))
     for xs in (1, -1):
-        with o.at(0, y, 0, ry=0 if xs > 0 else 180): o.rod(spl(side_(W / 2 - 78)), 6, 30)
-        for zs in (1, -1): o.rod(spl([(xs * (W * .33), y - 6, zs * (D / 2 - 68)), (xs * (W * .33), y - 120, zs * (D / 2 - 66)), (xs * (W * .33 + 4), 160, zs * (D / 2 - 60)), (xs * (W * .33 + 14), 50, zs * (D / 2 - 34)), (xs * (W * .33 + 20), 0, zs * (D / 2 - 6))]), 10, 40, n=(1, 0, 0)); 
+        with o.at(0, y, 0, ry=0 if xs > 0 else 180): o.rod(strap(W / 2), 6, 32)
+        rivet(xs * (W / 2 + 14), y + 246, 0, (xs, 0, 0)); rivet(xs * (W / 2 - 83), y - 6, 0, (xs, 0, 0))
         for zs in (1, -1):
-            with o.at(xs * W * .33, y - 8, zs * (D / 2 - 60)): o.lathe([(34, 0), (34, 7)], axis=(0, 0, zs)); [o.lathe([(7, 0), (6, 3), (.1, 4)], (q * 16, 6, zs * 7), (0, 0, zs)) for q in (1, -1)]
-    with o.optional(): o.box((-W / 2 + 40, y + H - 60, -D / 2 + 40), (W / 2 - 40, y + H - 46, D / 2 - 40), 'stone', '#3b2a1e')
-    greens(o, [(-380 + i * 190, y + H - 50, 0) for i in range(5)], 130)
+            x = xs * W * .3; z0 = D / 2 - 86
+            with o.at(x, y - 10, zs * (z0 + 6)): o.rod(np.r_[[(-32, 20)], arc(0, -4, 32, 180, 360, 14), [(32, 20)]], 20, 6); [o.lathe([(10, -3), (10, 3)], (q * 32, 20, 0), (0, 0, 1)) for q in (1, -1)]      # the horseshoe that carries the leg
+            [rivet(x + q * 32, y + 8, zs * (z0 + 9), (0, 0, zs)) for q in (1, -1)]
+            o.rod(spl([(x, y - 34, zs * z0), (x, y - 160, zs * z0), (x + xs * 2, 170, zs * (z0 + 2)), (x + xs * 8, 70, zs * (z0 + 26)), (x + xs * 16, 2, zs * (z0 + 68))]), 9, 36, n=(1, 0, 0))
+        with o.at(xs * (W / 2 - 92), y - 10, 0, ry=90): o.rod(np.r_[[(-30, 20)], arc(0, -4, 30, 180, 360, 12), [(30, 20)]], 18, 6)
+        o.rod(spl([(xs * (W / 2 - 94), y - 34, 0), (xs * (W / 2 - 94), y - 160, 0), (xs * (W / 2 - 92), 170, 0), (xs * (W / 2 - 68), 70, 0), (xs * (W / 2 - 26), 2, 0)]), 9, 36, n=(0, 0, 1))
+    with o.optional(): o.box((-W / 2 + 84, y + 170, -D / 2 + 84), (W / 2 - 84, y + 184, D / 2 - 84), 'stone', '#3b2a1e')
+    greens(o, [(-380 + i * 190, y + 180, 0) for i in range(5)], 130)
 
 @item('p-stand', 'd1843', 'plant-stands', 'Висока стойка за саксия с волути', 'Tall pot stand with scrolls', view=(16, 8), opt='pots')
 def f(o):

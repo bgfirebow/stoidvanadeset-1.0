@@ -1,5 +1,6 @@
 """Signs: plaques, hanging signs, cut lettering, street signs."""
 from .props import *
+from . import core
 FONT = 'C:/Windows/Fonts/'; COR, SER, SERB, SAN = (FONT + f for f in ('MTCORSVA.TTF', 'times.ttf', 'timesbd.ttf', 'arialbd.ttf'))
 GOLD, IVORY = '#b9a05c', '#e9dfc4'
 import os as _os
@@ -10,19 +11,23 @@ def raw(name): return json.load(open(f'{HERE}/traces/{name}.json'))['polys']
 @item('sg-plaque', 'd1793', 'signs', 'Табела с адрес и ъглови орнаменти', 'Address plaque with corner ornaments', '7016', wall=1650, view=(-12, 6), note=OWN_TEXT, tex=0.15)
 def f(o):
     W = 500; o.box((-W / 2, -W / 2, 0), (W / 2, W / 2, 6))
-    for s, b, z, m in ((W, 20, 14, None), (W - 34, 9, 18, GOLD), (W - 56, 12, 12, None), (W - 78, 5, 10, GOLD)):
+    for s, b, z, m in ((W, 20, 14, None), (W - 34, 9, 18, '#8a743f'), (W - 56, 12, 12, None), (W - 78, 5, 10, '#8a743f')):
         if m:
             with o.mat('metal', m): frame(o, s, s, b, z, z / 2 + 4)
         else: frame(o, s, s, b, z, z / 2 + 4)
-    with o.mat('gloss', IVORY):
+    with o.mat('gloss', '#e9dcae'):
         for y, t in ((86, 'ОБОРИЩЕ  N 63'), (-68, 'OBORISHTE N 63')):
             with o.tf(T(0, y, 8) @ S(.74, 1, 1)): o.text(t, 74, depth=5, font=SER, width=1.12)
-    with o.mat('metal', GOLD):
-        o.rose((0, 10, 8), 23, 12, 'metal')
+    with o.mat('metal', '#a8904e'):
+        o.rose((0, 10, 8), 27, 14, 'metal'); o.rose((0, 10, 12), 19, 14, 'metal'); o.lathe([(9, 0), (8, 4), (4, 7), (.1, 8)], (0, 10, 14), (0, 0, 1), 'metal')
         for _ in o.quad():
-            with o.at(-198, 198, 9):
-                acan(o, (2, -2), -45, 62, 54, 0, 5, .16, 0); acan(o, (4, -2), -4, 78, 30, 26, 3, .14, 1); acan(o, (2, -4), -86, 78, 30, -26, 3, .14, 1)
-                for F in (lambda x, y: (x, -y), lambda x, y: (y, -x)): o.rod(curl([F(8, 2), F(36, 4), F(60, 8)], 8, 1, -1 if F(1, 0)[0] else 1), 4, e='-k')
+            with o.at(-203, 203, 8):      # a cast corner: two arms with little leaves, scrolls rolled in between them and a lily on the diagonal
+                for F in (lambda x, y: (x, -y), lambda x, y: (y, -x)):
+                    m = lambda *P: [F(*p) for p in P]; d = 1 if F(1, 0)[0] else -1; core.strip(o, m((0, 3), (40, 3), (92, 2)), [9, 7, 2], 3, 1, .3)
+                    for pts, w in ((((14, 8), (34, 9), (50, 19), (48, 35), (34, 40), (25, 31), (31, 23), (38, 27)), 5), (((44, 10), (60, 8), (70, 14), (66, 22), (58, 19)), 4), (((22, 42), (34, 52), (47, 48), (46, 40)), 4)): o.rod(np.array([(*p, 4) for p in spl(m(*pts))]), w, 5, e='-k')
+                    for q, L in ((56, 20), (68, 17), (80, 13)): acan(o, (*F(q, 5), 1), (-28 if d > 0 else -62), L, L * .55, -24 * d, 3, .2, 1)
+                for r, L in ((-45, 36), (-16, 27), (-74, 27)): acan(o, (33, -33, 2), r, L, L * .6, (r + 45) * .9, 3, .25, 2)
+                o.ball((33, -33, 5), 5); o.ball((7, -7, 4), 6)
 
 @item('sg-hotel', 'd1795', 'signs', 'Висяща табела на кована конзола', 'Hanging sign on a wrought-iron bracket', wall=('side', 2300), view=(16, 4), note=OWN_TEXT, tex=0.2)
 def f(o):
@@ -55,9 +60,9 @@ def f(o):
         o.rod(spl(X((705, 330), (820, 322), (940, 296), (1030, 262), (1068, 232), (1120, 252), (1200, 308), (1280, 390), (1330, 440))), 20, 16); o.rod(curl(spl(X((1330, 195), (1220, 235), (1120, 220), (1030, 170), (985, 160), (960, 195))), 34 * k, .8, 1), 15, e='-t')
         o.rod(spl(X((1330, 170), (1250, 192), (1170, 170), (1112, 128), (1095, 150), (1106, 182))), 14, e='-t'); o.rod(curl(spl(X((1300, 405), (1262, 340), (1262, 270), (1296, 215))), 30 * k, .9, -1), 13, e='-t'); [o.leafat((*X(p)[0], 0), r, 90, 34) for p, r in (((964, 200), 260), ((1106, 176), 280))]
 
-@item('sg-esquere', 'd1799', 'signs', 'Изрязан ръкописен надпис', 'Cut handwritten lettering', '7016', wall=1900, view=(10, 4), note=OWN_TEXT, tex=0.3)
+@item('sg-esquere', 'd1799', 'signs', 'Изрязан ръкописен надпис', 'Cut handwritten lettering', '7035', wall=1900, view=(10, 4), note=OWN_TEXT, tex=0.2, patina=('#85888b', .9, .8))
 def f(o):
-    cutsheet(o, 'sg-esquere', 8, z=16); [o.bar((x, y, 0), (x, y, 14), 8, rnd=True) for x, y in ((-330, -20), (-180, -20), (20, -30), (210, -25), (360, -10))]
+    cutsheet(o, 'sg-esquere', 8, z=16); [o.bar((x, y, 0), (x, y, 14), 8, rnd=True) for x, y in ((-335, 130), (-345, -40), (-185, -42), (-100, -50), (10, -48), (125, -48), (222, -40), (320, -40))]
 
 @item('sg-toscana', 'd1800', 'signs', 'Фирмена табела с релефни букви и две лампи', 'Shop sign with raised letters and two lamps', '8017', wall=2300, view=(-22, -4), note=OWN_TEXT, tex=0.12)
 def f(o):

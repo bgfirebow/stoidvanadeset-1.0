@@ -1,5 +1,6 @@
 """Curtain rods. Shown shortened, so that the ends can be seen; made to the length of the window."""
 from .props import *
+from . import core
 LEN = [('Моделът е показан скъсен; дължината се изработва според прозореца', 'The model is shown shortened; the rod is made to the length of your window')]
 def rail(o, L, w, y=0, z=85, twist=0): o.bar((-L / 2, y, z), (L / 2, y, z), w, rnd=not twist, twist=twist)
 def shell(o, x, y=0, z=85, r=44, drop=0):
@@ -14,22 +15,45 @@ def ends(o, L, y=0, z=85):
     for _ in o.both():
         with o.at(L / 2, y, z): yield _
 
-@item('cr-spear', 'd0136', 'curtain-rods', 'Корниз с върхове „Копие“', 'Curtain rod with spear finials', '9010', wall=1900, view=(24, 6), note=LEN, cut=True)
+def blade(o, P, t):
+    """A forged spear blade along +x with a ridge down both faces: P = (x, half width) from its foot to the tip, t = half its thickness."""
+    X = P2(P); k = np.linspace(0, 1, len(X)); u = np.linspace(0, 1, o.n(34, 14)); x, w = (np.interp(u, k, X[:, j]) for j in (0, 1)); m = X[:, 1].max()
+    o.k.loft([A(*((q, w_ * c, t * (.35 + .65 * min(1, w_ / m)) * s * min(1, w_ / 3)) for c, s in ((1, 0), (.5, .42), (0, 1), (-.5, .42), (-1, 0), (-.5, -.42), (0, -1), (.5, -.42)))) for q, w_ in zip(x, w)], 'steel', 24, None); o._log(np.array([[x[0], 0, 0], [x[-1], 0, 0]]), 2 * m, 2 * t, False, ends=(0, 0))
+def beaten(o, P, w0, w1, seed=3):
+    """A round bar beaten into facets along the line P, going from w0 to w1 thick."""
+    P = A(*[(*p, 0) if len(p) == 2 else tuple(p) for p in P]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; m = max(3, int(L[-1] / 15)); t = np.linspace(0, L[-1], m + 1); C = np.stack([np.interp(t, L, P[:, j]) for j in range(3)], 1); g = np.random.RandomState(seed); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; n = A(0, 0, 1) if abs(T[:, 2]).max() < .8 else A(1, 0, 0); R_ = []
+    for i, (c, d) in enumerate(zip(C, T)):
+        b = np.cross(n, d); b /= np.linalg.norm(b); a = np.cross(d, b); r = (w0 + (w1 - w0) * i / m) / 2; R_.append(A(*(c + (b * cos(q) + a * sin(q)) * r * (1 + g.uniform(-.1, .12)) for q in np.arange(8) * TAU / 8 + .2 * sin(i * 1.7))))
+    o.k.loft(R_, 'steel', 12, None); o._log(C, max(w0, w1), max(w0, w1), True, ends=(0, 0))
+def frond(o, P, W, lobes=5, t=1.8):
+    """An acanthus leaf that grows along the line P: a narrow stalk that opens into a fluted fan, its end cut into lobes that roll forward."""
+    nu, nv = o.n(26, 10), lobes * o.n(7, 3); U, V = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(-1, 1, nv + 1), indexing='ij'); lob = np.abs(np.cos(lobes * pi / 2 * V)) ** .6; s = U * (1 - .20 * V ** 2) * (.80 + .20 * lob)
+    C = res(spl(P), 80); N = norms(C); g = np.linspace(0, 1, 80); L = np.linalg.norm(np.diff(C, axis=0), axis=1).sum(); hw = W * .62 * (.16 + .84 * s ** .95) * (1 - .06 * (1 - lob) * s); I = lambda M: np.interp(s, g, M)
+    Z = W * (.13 * lob * np.minimum(1, s * 1.8) - .16 * V ** 2 * s) + L * .16 * s ** 2.2 - L * .9 * np.maximum(0, s - .76) ** 2; gridsheet(o, np.stack([I(C[:, 0]) + I(N[:, 0]) * V * hw, I(C[:, 1]) + I(N[:, 1]) * V * hw, Z + 3], 2), t)
+def longleaf(o, P, W, z=0, t=2):
+    """A long slender leaf along the line P with a raised middle rib and fine side veins."""
+    nu, nv = o.n(64, 14), o.n(16, 6); U, V = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(-1, 1, nv + 1), indexing='ij'); C = res(spl(P), 90); N = norms(C); g = np.linspace(0, 1, 90); I = lambda M: np.interp(U, g, M); hw = W / 2 * (.10 * (1 - U) + np.sin(pi * np.minimum(1, U ** .9)) ** .85); q = np.abs(V)
+    Z = W * .16 * (1 - (2 * q - 1) ** 2) * np.sin(pi * U) ** .5 + 2.6 * np.exp(-(V / .10) ** 2) + .7 * np.cos(70 * (U - .20 * q)) * np.sin(pi * q) + 10 * np.sin(pi * U); gridsheet(o, np.stack([I(C[:, 0]) + I(N[:, 0]) * V * hw, I(C[:, 1]) + I(N[:, 1]) * V * hw, Z + z], 2), t, ang=70)
+
+@item('cr-spear', 'd0136', 'curtain-rods', 'Корниз с върхове „Копие“', 'Curtain rod with spear finials', '9010', wall=1900, view=(24, 6), note=LEN, cut=True, tex=0.5, patina=('#b8923e', .45))
 def f(o):
     L = 430; rail(o, L, 20)
     for i in ends(o, L):
-        o.lathe([(10, 0), (16, 3), (16, 10), (11, 13), (11, 22), (18, 26), (18, 36), (12, 40), (12, 50)], axis=(1, 0, 0)); o.spear((48, 0, 0), (190, 0, 0), 27, 18, .3)
-        for s in (1, -1): o.rod(curl(spl([(60, s * 6), (58, s * 26), (72, s * 38)]), 9, .8, -s), 9, 12, e='-s')
+        o.lathe([(10, 0), (13, 2), (13, 8), (17, 10), (19, 14), (17, 18), (13, 20), (13, 24), (16, 26), (17, 29), (15, 32), (10, 35), (8, 44)], axis=(1, 0, 0))
+        blade(o, [(36, 7), (52, 8), (62, 14), (74, 15.5), (88, 24), (104, 19), (126, 11), (146, 5.5), (164, 2.4), (176, .8)], 7)
+        for s in (1, -1):      # the two halves of a lily that clasp the blade
+            core.strip(o, spl([(44, s * 4), (62, s * 2), (82, s * 8), (91, s * 22), (84, s * 37), (68, s * 41), (64, s * 35)]), [7, 13, 17, 16, 13, 9, 3], 6, 6, .2); core.strip(o, spl([(44, s * 4), (62, s * 2), (82, s * 8), (91, s * 22), (84, s * 37), (68, s * 41), (64, s * 35)]), [5, 11, 15, 14, 11, 7, 2], 4, -4, 0)
+            o.rod([(x, s * y, z) for x, y, z in ((80, 6, 8), (110, 5, 6.5), (146, 2, 3.5))], 2.2, e='tt')
     for x in (-L / 2 + 20, L / 2 - 20): shell(o, x, drop=36)
 
-@item('cr-branch', 'd0138', 'curtain-rods', 'Корниз с клонки от акант', 'Curtain rod with acanthus branches', '9010', wall=1900, view=(12, 4), note=LEN, cut=True)
+@item('cr-branch', 'd0138', 'curtain-rods', 'Корниз с клонки от акант', 'Curtain rod with acanthus branches', '9010', wall=1900, view=(12, 4), note=LEN, cut=True, tex=0.5, patina=('#a9a08c', .5))
 def f(o):
-    L = 380; k = .34; X = px(280, 356, k); rail(o, L, 18)
+    L = 380; rail(o, L, 18); X = lambda *P: [((x - 165) * .74, (162 - y) * .74) for x, y in P]
     for i in ends(o, L):
-        o.lathe([(10, 0), (15, 2), (15, 8), (10, 10), (10, 26), (15, 28), (15, 34), (10, 36)], (-30, 0, 0), (1, 0, 0))
-        o.rod(spl(X((300, 350), (560, 356), (720, 390), (800, 470), (810, 560), (760, 640), (680, 660), (600, 630))), 13, e='-t'); o.rod(spl(X((800, 480), (870, 560), (980, 590), (1080, 550), (1120, 460), (1080, 390), (1010, 380))), 11, e='tt'); o.rod(spl(X((480, 352), (600, 330), (640, 290))), 9, e='-t')
-        for p, a, s, b in (((590, 336), 40, 92, 42), ((612, 634), 128, 92, -42), ((640, 654), 218, 92, 44), ((1086, 408), 84, 88, -42), ((1016, 380), 176, 78, 46)): acanth(o, X(p)[0], a, s, s * .5, bend=b)
-    for x in (-L / 2 + 6, L / 2 - 6): shell(o, x, drop=38)
+        for q in (-40, 0): o.lathe([(10, -5), (14, -4), (16, 0), (14, 4), (10, 5)], (q, 0, 0), (1, 0, 0))
+        o.rod(spl(X((160, 160), (250, 165), (320, 184), (364, 218), (378, 255), (363, 291), (326, 311), (286, 312))), 12, 11, rnd=True, e='-t'); o.rod(spl(X((160, 167), (270, 172), (340, 200), (385, 240), (425, 262), (466, 268), (501, 250), (517, 215), (512, 186), (498, 170))), 11, 10, rnd=True, e='-t')
+        for P, w in ((((180, 157), (230, 156), (262, 142), (284, 112), (302, 78)), 46), (((306, 311), (272, 300), (250, 268), (243, 235), (262, 204)), 48), (((294, 311), (256, 325), (231, 355), (216, 390), (222, 430)), 50), (((511, 196), (500, 162), (508, 125), (540, 90)), 48), (((508, 176), (476, 151), (440, 150), (411, 174), (404, 212)), 46)): frond(o, X(*P), w, 5)
+    for x in (-L / 2 - 20, L / 2 + 20): shell(o, x, drop=44)
 
 @item('cr-loop', 'd0139', 'curtain-rods', 'Два корниза: с примка и с вълна', 'Two rods: a loop and a wave', '8017', wall=1850, view=(8, 4), note=LEN, cut=True, tex=0.9)
 def f(o):
@@ -45,8 +69,10 @@ def f(o):
 
 @item('cr-scroll', 'd0141', 'curtain-rods', 'Корниз с голяма кована спирала', 'Curtain rod with a large forged scroll', '8017', wall=1850, view=(8, 4), note=LEN, cut=True, tex=0.9)
 def f(o):
-    L = 380; rail(o, L, 18)
-    for i in ends(o, L): o.rod(curl(spl([(0, 0), (60, -2), (130, -8), (176, -34), (196, -78)]), 82, 1.25, -1, .24), 17, 13, rnd=True, e='-f'); o.lathe([(12, -5), (13, 0), (12, 5)], (0, 0, 0), (1, 0, 0))
+    L = 380; beaten(o, [(-L / 2 - 4, 0, 85), (L / 2 + 4, 0, 85)], 18, 18)
+    for i in ends(o, L):
+        P = spl([((2440 - x) * .5, (66 - y) * .5) for x, y in ((2440, 66), (2370, 68), (2280, 72), (2190, 96), (2110, 152), (2068, 226), (2064, 300), (2096, 366), (2160, 402), (2240, 408), (2304, 380), (2340, 322), (2330, 264), (2296, 234), (2256, 236), (2232, 262))]); beaten(o, P, 18, 8)
+        o.lathe([(.1, -17), (8, -15), (14, -5), (15, 5), (9, 14), (.1, 17)], ((2440 - 2234) * .5, (66 - 288) * .5, 0), (-.35, 1, 0), ang=20, seg=7)
     for x in (-L / 2 + 60, L / 2 - 60): shell(o, x, r=36, drop=0)
     rings_(o, L, r=22)
 
@@ -59,35 +85,43 @@ def f(o):
     for x in (-L / 2 - 6, L / 2 + 6): hammered(o, (x, 30, 6), (x, -160, 6), 22, 9, 12, 8, 1.2, 5, 34); o.rod([(x, 0, 8), (x, 0, 40), (x, -10, 56)], 13, 13)
     rings_(o, L, z=60, n=5, r=16, w=3.5)
 
-@item('cr-leaf', 'd0145', 'curtain-rods', 'Корниз с извити клонки и листа', 'Curtain rod with curling leafy branches', wall=1850, view=(8, 4), note=LEN, cut=True)
+@item('cr-leaf', 'd0145', 'curtain-rods', 'Корниз с извити клонки и листа', 'Curtain rod with curling leafy branches', wall=1850, view=(8, 4), note=LEN, cut=True, tex=0.5, patina=('#aaa79c', .2))
 def f(o):
-    L = 380; k = 1.15; X = lambda *p: px(215, 60, k)(*p) * A(-1, 1); rail(o, L, 20)
+    L = 380; rail(o, L, 24); X = lambda *P: [((1205 - x) * .5, (155 - y) * .5) for x, y in P]
     for i in ends(o, L):
-        o.lathe([(11, 0), (17, 2), (17, 9), (12, 11), (12, 15), (17, 17), (17, 24), (11, 26)], (-8, 0, 0), (1, 0, 0))
-        o.rod(spl(X((205, 60), (170, 62), (130, 76), (90, 106), (58, 116), (36, 96), (42, 70))), 14, 11, e='-t'); o.rod(spl(X((205, 64), (176, 70), (156, 92), (160, 124), (180, 134))), 13, 11, e='-t'); o.rod(spl(X((190, 56), (150, 46), (128, 40))), 9, 9, e='-t')
-        for p, a, s in (((42, 74), 95, 62), ((44, 92), 350, 66), ((124, 42), 100, 34), ((176, 130), 100, 56), ((178, 132), 300, 66)): acanth(o, X(p)[0], a if a in (95, 100) else 180 - a, s, s * .62)
+        for q in (0, 16): o.lathe([(12, -7), (17, -6), (19, 0), (17, 6), (12, 7)], (q, 0, 0), (1, 0, 0))
+        o.rod(spl(X((1190, 152), (1100, 148), (1020, 144), (1006, 132), (1016, 122))), 20, 18, rnd=True, e='-t')
+        o.rod(spl(X((1180, 164), (1060, 165), (975, 190), (905, 245), (850, 282), (800, 292), (750, 270), (722, 232), (735, 204))), 13, 12, rnd=True, e='-t'); o.rod(spl(X((1150, 166), (1080, 178), (1030, 215), (1020, 262), (1045, 310), (1096, 340))), 13, 12, rnd=True, e='-t')
+        for P, w, n in ((((728, 236), (737, 200), (768, 165), (778, 120), (752, 80), (712, 90)), 30, 3), (((733, 208), (775, 178), (822, 174), (856, 200), (858, 232)), 34, 4), (((1066, 326), (1120, 318), (1162, 290), (1170, 260), (1148, 234)), 30, 3), (((1084, 336), (1135, 350), (1172, 375), (1190, 422)), 34, 4), (((1024, 142), (985, 130), (955, 108), (936, 72)), 22, 3)): frond(o, X(*P), w, n)
     for x in (-L / 2 + 20, L / 2 - 20): shell(o, x, r=36)
 
 @item('cr-double', 'd0148', 'curtain-rods', 'Двоен корниз с топки', 'Double curtain rod with ball finials', wall=1850, view=(24, 10), note=LEN, cut=True, tex=0.1)
 def f(o):
-    L = 430
-    for z, y in ((170, 0), (90, 0)):
-        rail(o, L, 19, y, z)
-        for i in ends(o, L, y, z): o.lathe([(10, 0), (14, 2), (14, 6), (11, 9), (15, 13), (15, 18), (11, 22), (17, 27), (17, 33), (12, 37), (12, 46), (18, 50), (18, 56), (13, 60)], axis=(1, 0, 0)); o.ball((84, 0, 0), 29)
-        for x in (-L / 2 + 70, L / 2 - 70): o.lathe([(11, -10), (15, -9), (15, 9), (11, 10)], (x, y, z), (1, 0, 0))
-    for x in (-L / 2 + 70, L / 2 - 70): o.bar((x, 0, 6), (x, 0, 178), 15, rnd=True); o.lathe([(34, 0), (34, 3), (20, 8), (9, 11)], (x, 0, 0), (0, 0, 1), seg=o.k.lod(30, 12))
+    L = 430; xb = L / 2 - 30
+    for z, reach, turns in ((170, 84, 3.6), (90, 40, 1.7)):
+        rail(o, L, 20, 0, z)
+        for i in ends(o, L, 0, z):
+            o.bar((-4, 0, 0), (reach + 6, 0, 0), 18, rnd=True); t = np.linspace(0, 1, int(turns * 22)); o.rod(np.c_[4 + (reach - 6) * t, 13.5 * np.cos(t * turns * TAU), 13.5 * np.sin(t * turns * TAU)], 6.5, 6.5, rnd=True, e='tt')      # a spring of round wire wound around the neck
+            o.lathe([(10, reach - 2), (14, reach), (14, reach + 5), (10, reach + 8)], axis=(1, 0, 0)); o.ball((reach + 29, 0, 0), 25)
+        for s in (1, -1):
+            for q in (-26, 26): o.lathe([(10, -4), (15, -3.5), (16, 0), (15, 3.5), (10, 4)], (s * xb + q, 0, z), (1, 0, 0))
+            o.lathe([(13, -14), (13, 14)], (s * xb, 0, z), (1, 0, 0))
+    for x in (-xb, xb):
+        o.bar((x, 0, 6), (x, 0, 170), 17, rnd=True); o.lathe([(36, 0), (36, 3), (22, 9), (10, 14)], (x, 0, 0), (0, 0, 1), seg=o.k.lod(40, 12))
+        for a in range(0, 360, 20): u = A(sin(rad(a)), cos(rad(a)), 0); o.rod([A(x, 0, 12) + u * 14, A(x, 0, 4) + u * 34], 3.4, e='t')
 
-@item('cr-tulip', 'd0149', 'curtain-rods', 'Корниз с дълги листа и стойки от тавана', 'Curtain rod with long leaves and drop brackets', '7016', wall=1850, view=(8, 4), note=LEN, cut=True, tex=0.9)
+@item('cr-tulip', 'd0149', 'curtain-rods', 'Корниз с дълги листа и стойки от тавана', 'Curtain rod with long leaves and drop brackets', '7016', wall=1850, view=(8, 4), note=LEN, cut=True, tex=0.9, patina=('#9b9b84', .4))
 def f(o):
-    L = 380; rail(o, L, 15)
+    L = 380; rail(o, L, 15); X = lambda *P: [((x - 1560) * .83, (211 - y) * .83) for x, y in P]
     for i in ends(o, L):
-        for a, s in ((26, 1), (0, .92), (-26, 1), (12, .8)):
-            P = spl([(0, 0), (40, a * .55), (96, a * 1.5), (148, a * 2.3 if abs(a) > 20 else a)]); t = np.linspace(0, 1, 13); C = np.stack([np.interp(t, np.linspace(0, 1, len(P)), P[:, j]) for j in (0, 1)], 1) * A(s, 1); d = np.gradient(C, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; w = 3 + 15 * np.sin(np.minimum(1, t * 1.02) * pi) ** .8
-            sheetgrid(o, lambda u, v: (lambda c, n, ww: (*(c + n * (v - .5) * 2 * ww), (0 if a else 8) + ww * .5 * (1 - (2 * v - 1) ** 2) + (4 if abs(v - .5) < .1 else 0)))(np.array([np.interp(u, t, C[:, j]) for j in (0, 1)]), np.array([-np.interp(u, t, d[:, 1]), np.interp(u, t, d[:, 0])]), np.interp(u, t, w)), o.k.lod(14, 6, 40), o.k.lod(6, 6, 16), 2, dent=.5)
+        longleaf(o, X((1572, 211), (1620, 200), (1670, 176), (1730, 166), (1785, 166), (1822, 143)), 36, 0); longleaf(o, X((1590, 218), (1636, 240), (1690, 270), (1745, 284), (1785, 300), (1806, 332)), 37, 0); longleaf(o, X((1572, 212), (1650, 212), (1710, 222), (1765, 222), (1812, 213)), 40, 7)
+        o.rod(spl([(0, 0), (20, 0), (46, -1)]), 15, e='-t')
     for x in (-L / 2 + 40, L / 2 - 40):
-        with o.at(x, 0, 92): None; o.lathe([(24, 0), (24, 4), (18, 7), (14, 4), (8, 8), (.1, 9)], (0, 8, 0), (0, 0, 1), seg=o.k.lod(26, 10))
-        o.rod(spl([(x, 6, 92), (x + 6, -70, 88), (x + 4, -170, 50), (x, -210, 8)]), 14, 9); o.lathe([(22, 0), (22, 4), (8, 7)], (x, -210, 0), (0, 0, 1))
-    rings_(o, L, r=19)
+        o.lathe([(26, 0), (26.5, 3), (20, 7), (15, 5), (12, 8), (8, 7), (5, 11), (.1, 12)], (x, 8, 92), (0, 0, 1), seg=o.k.lod(40, 12))
+        beaten(o, spl([(x, 6, 90), (x + 6, -70, 88), (x + 4, -170, 50), (x, -210, 8)]), 14, 14); o.lathe([(24, 0), (24, 4), (9, 8)], (x, -210, 0), (0, 0, 1))
+        for q in (-38, 38):      # hooks of round wire for the curtain
+            with o.at(x + q, 0, 85, ry=82): o.hoop(18, 4)
+            with o.at(x + q, -26, 85, ry=20): o.hoop(9, 3.2)
 
 @item('cr-snake', 'd0151', 'curtain-rods', 'Два корниза със змийски извивки', 'Two rods with snaking ends', wall=1850, view=(8, 4), note=LEN, cut=True)
 def f(o):
@@ -102,10 +136,12 @@ def f(o):
             with o.at(x, y0, 85): o.lathe([(16, 0), (22, 4), (22, 12), (15, 19), (7, 22), (.1, 23)], (0, 0, 4), (0, 0, 1), seg=o.k.lod(24, 10))
             o.box((x - 13, y0 - 70 if y0 > 0 else y0 - 50, 0), (x + 13, y0 + 14 if y0 > 0 else y0 + 38, 6)); o.rod([(x, y0 - 40, 6), (x, y0 - 30, 50), (x, y0, 82)], 12, 12); [o.ball((x, y, 6), 5) for y in (y0 - 56, y0 + 6)]
 
-@item('cr-twist', 'd0152', 'curtain-rods', 'Усукан зелен корниз с копия', 'Twisted green rod with spears', '6005', wall=1850, view=(14, 5), note=LEN, cut=True, tex=0.6)
+@item('cr-twist', 'd0152', 'curtain-rods', 'Усукан зелен корниз с копия', 'Twisted green rod with spears', '6005', wall=1850, view=(14, 5), note=LEN, cut=True, tex=0.6, patina=('#2f7d78', .5, .6))
 def f(o):
     L = 430; o.bar((-L / 2, 0, 85), (L / 2, 0, 85), 17, twist=4.5)
-    for i in ends(o, L): o.lathe([(11, 0), (17, 3), (17, 9), (12, 13), (12, 20), (19, 25), (22, 33), (19, 41), (12, 46), (16, 50), (16, 56), (11, 60)], axis=(1, 0, 0)); o.spear((58, 0, 0), (190, 0, 0), 25, 18, .24)
+    for i in ends(o, L):
+        o.lathe([(11, -22), (15, -20), (16, -16), (15, -12), (11, -10), (11, 12), (15, 14), (17, 18), (15, 22), (12, 24), (16, 28), (19, 34), (17, 41), (11, 46), (9, 54)], axis=(1, 0, 0))
+        blade(o, [(48, 8), (56, 9), (61, 23), (70, 21), (86, 15.5), (106, 10), (128, 4.5), (140, 1.2)], 8); o.rod([(56, 0, 8.5), (90, 0, 7.6), (136, 0, 2)], 3, e='tt')
     for x in (-L / 2 + 26, L / 2 - 26): shell(o, x, drop=26, r=40)
     rings_(o, L, r=20, n=4)
 

@@ -10,7 +10,7 @@ import bpy, json, math, os, sys, time, traceback, numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 import make, glb
 from items import core
-make.MATS.update({'wood': ((1, 1, 1), 0, .55), 'glass': ((1, 1, 1), 0, .05), 'mirror': ((1, 1, 1), 1, .03), 'shade': ((1, 1, 1), 0, .9), 'glow': ((1, 1, 1), 0, .5), 'stone': ((1, 1, 1), 0, .8), 'cloth': ((1, 1, 1), 0, 1), 'gloss': ((1, 1, 1), 0, .35), 'metal': ((1, 1, 1), 1, .32), 'mesh': ((1, 1, 1), .3, .6), 'edge': ((1, 1, 1), 0, .1), 'bottle': ((1, 1, 1), 0, .07), 'wicker': ((1, 1, 1), 0, .85)})
+make.MATS.update({'wood': ((1, 1, 1), 0, .55), 'glass': ((1, 1, 1), 0, .05), 'mirror': ((1, 1, 1), 1, .03), 'shade': ((1, 1, 1), 0, .9), 'glow': ((1, 1, 1), 0, .5), 'stone': ((1, 1, 1), 0, .8), 'cloth': ((1, 1, 1), 0, 1), 'gloss': ((1, 1, 1), 0, .35), 'metal': ((1, 1, 1), 1, .32), 'copper': ((1, 1, 1), 1, .24), 'mesh': ((1, 1, 1), .3, .6), 'edge': ((1, 1, 1), 0, .1), 'bottle': ((1, 1, 1), 0, .07), 'wicker': ((1, 1, 1), 0, .85)})
 make.MATS.update({a + k: v for k, v in list(make.MATS.items()) for a in ('x-', 'p-')})      # x- = shown on request, p- = an example that is not part of the piece
 OWN = [*core.OWN]
 

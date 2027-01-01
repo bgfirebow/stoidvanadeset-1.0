@@ -80,7 +80,7 @@ class Kit:
 
     def lathe(s, prof, at, axis=(0, 1, 0), seg=None, square=0, mat='steel', ang=42, col=None, caps=True):
         """prof: (radius, height) pairs from the bottom up; square > 0 gives a rounded-square section turned to face the viewer."""
-        prof = np.asarray(prof, float); rm = prof[:, 0].max(); seg = seg or s.lod(14 if rm > 14 else 11 if rm > 9 else 9, 7 if rm > 12 else 5)
+        prof = np.asarray(prof, float); caps = caps and not np.allclose(prof[0], prof[-1]); rm = prof[:, 0].max(); seg = seg or s.lod(14 if rm > 14 else 11 if rm > 9 else 9, 7 if rm > 12 else 5)
         if s.soft:
             if seg > 4: seg = max(seg, int(min(26, 6 + rm * .12)))      # 4 = meant to be square
             if len(prof) > 5 and not s.raw: prof = rdp(prof, min(2, max(.4, .03 * rm)))

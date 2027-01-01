@@ -21,9 +21,9 @@ def item(id, photo, cat, bg, en, color='9005', scene='room', wall=None, hang=Non
 def lin(h): c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]; return [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in c]
 OPTS = {'cushions': ('Възглавници', 'Cushions'), 'bottles': ('С бутилки', 'With bottles'), 'logs': ('С дърва', 'With firewood'), 'pots': ('Със саксии', 'With flower pots'), 'towel': ('С кърпа', 'With a towel'), 'decor': ('С аксесоари', 'With accessories'), 'curtain': ('Със завеса', 'With a curtain'), 'baskets': ('С кошове', 'With baskets'), 'pans': ('С тенджери', 'With pots and pans'), 'bed': ('Матрак и възглавници', 'Mattress and pillows')}
 # materials that carry their own colour (default); everything else is steel (the colour the customer picks) or bronze
-OWN = {'wood': '#8a5a33', 'glass': '#d8e8e6', 'mirror': '#e4eaee', 'shade': '#f4e2bd', 'glow': '#fff0c4', 'stone': '#cfc6b6', 'cloth': '#d8cbb4', 'gloss': '#f2ecdc', 'metal': '#b8894a', 'mesh': '#2a2a2a', 'edge': '#8fc4b2', 'bottle': '#20260f', 'wicker': '#a9803f'}
+OWN = {'wood': '#8a5a33', 'glass': '#d8e8e6', 'mirror': '#e4eaee', 'shade': '#f4e2bd', 'glow': '#fff0c4', 'stone': '#cfc6b6', 'cloth': '#d8cbb4', 'gloss': '#f2ecdc', 'metal': '#b8894a', 'copper': '#d98d70', 'mesh': '#2a2a2a', 'edge': '#8fc4b2', 'bottle': '#20260f', 'wicker': '#a9803f'}
 NAMES = {'wood': ('дърво', 'wood'), 'glass': ('стъкло', 'glass'), 'mirror': ('огледало', 'mirror'), 'shade': ('абажур', 'shade'), 'stone': ('камък', 'stone'), 'cloth': ('тапицерия', 'upholstery'),
-         'metal': ('месинг / мед', 'brass / copper'), 'mesh': ('метална мрежа', 'metal mesh'), 'bronze': ('бронзова патина', 'bronze patina')}
+         'metal': ('месинг / мед', 'brass / copper'), 'copper': ('полирана мед', 'polished copper'), 'mesh': ('метална мрежа', 'metal mesh'), 'bronze': ('бронзова патина', 'bronze patina')}
 
 # ---- lines in a plane --------------------------------------------------------------------------------------------------------------
 def P2(p): return np.asarray(p, float).reshape(-1, len(p[0]))
@@ -124,7 +124,7 @@ class Obj:
     # ---- bars
     def _w(s, P): M = s.k.M[-1]; return np.asarray(P, float) @ M[:3, :3].T + M[:3, 3]
     def _log(s, P, w, d, rnd, n=(0, 0, 1), ends=(1, 1)):
-        if s.k.opt or s.k.mat and s.k.mat[0] not in ('steel', 'bronze', 'metal'): return
+        if s.k.opt or s.k.mat and s.k.mat[0] not in ('steel', 'bronze', 'metal', 'copper'): return
         Q = np.asarray(P, float); P = s._w(P); L = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); s.log.append((P, w, d, bool(rnd), L)); n = A(*n); q = np.diff(Q, axis=0); q /= np.linalg.norm(q, axis=1)[:, None] + 1e-9; n = A(1, 0, 0) if np.abs(q @ n).max() > .994 else n; s.ends.append((s.k.M[-1][:3, :3] @ n, ends)); s.welds += 1
     def bar(s, a, b, w=12, d=None, rnd=False, twist=0, n=(0, 0, 1), cap='bevel'):
         """twist: number of full turns."""
@@ -157,7 +157,7 @@ class Obj:
         for i, (x, y) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1), (0, 0))): q[i][u], q[i][v] = (a, b)[x][u], (a, b)[y][v]
         s._cut(q, mat)
     def _cut(s, P, mat):
-        if mat == 'steel' and not s.k.opt and not (s.k.mat and s.k.mat[0] not in ('steel', 'bronze', 'metal')): s.cut.append(s._w(P))
+        if mat == 'steel' and not s.k.opt and not (s.k.mat and s.k.mat[0] not in ('steel', 'bronze', 'metal', 'copper')): s.cut.append(s._w(P))
     def plate(s, out, t=4, mat='steel', col=None, z=0, holes=()):
         """A sheet t thick cut along the outline `out` (drawing plane, centred on z)."""
         from mathutils.geometry import tessellate_polygon
@@ -223,8 +223,8 @@ class Obj:
         V = V.reshape(-1, 3); 
         _, ix, inv = np.unique(np.round(V, 3), axis=0, return_index=True, return_inverse=True); V = V[ix]; F = inv.ravel()[F].reshape(-1, 3); F = F[(F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])]; bpy.data.objects.remove(ob); s.k.add(V + A(*at), [F], mat, 40, col, solid=False)
     # ---- soft parts and lamps
-    def pad(s, w, h, t, mat='cloth', col=None, puff=.35, r=None, fn=None, round_=False, tuft=None, taper=1, pipe=True, soft=1, seed=3, m=None):
-        """A cushion in the drawing plane, t thick, centred on 0; fn bends the finished points; tuft = (columns, rows) of buttons; taper = width at the top / at the bottom; pipe = a cord sewn around the edge; soft = how much it creases; m = squares across."""
+    def pad(s, w, h, t, mat='cloth', col=None, puff=.35, r=None, fn=None, round_=False, tuft=None, taper=1, pipe=True, soft=1, seed=3, m=None, cord=None):
+        """A cushion in the drawing plane, t thick, centred on 0; fn bends the finished points; tuft = (columns, rows) of buttons; taper = width at the top / at the bottom; pipe = a cord sewn around the edge (cord = its colour); soft = how much it creases; m = squares across."""
         m = m or s.k.lod(26, 8, 60); u = np.linspace(-1, 1, m + 1); u = np.sign(u) * (1 - (1 - np.abs(u)) ** 1.6); U, V = np.meshgrid(u, u)
         def flat(U, V):
             if round_: X = U * np.sqrt(1 - V ** 2 / 2) * w / 2; Y = V * np.sqrt(1 - U ** 2 / 2) * h / 2
@@ -239,7 +239,7 @@ class Obj:
         fn = fn or (lambda P: P); N = (m + 1) ** 2; V_ = np.r_[np.c_[X.ravel(), Y.ravel(), Z.ravel()], np.c_[X.ravel(), Y.ravel(), -Z.ravel()]]; i = (np.arange(m)[:, None] * (m + 1) + np.arange(m)[None]).ravel(); f = np.stack([i, i + 1, i + m + 2, i + m + 1], 1); s.k.add(fn(V_), [f, f[:, ::-1] + N], mat, 75, col, solid=False)
         if pipe:
             q = np.linspace(-1, 1, 41 if s.k.fine else 9); X, Y = flat(np.r_[q, 0 * q + 1, q[::-1], 0 * q - 1], np.r_[0 * q - 1, q, 0 * q + 1, q[::-1]]); X = X * (1 + (taper - 1) * (Y / h + .5)); P = fn(np.c_[X, Y, 0 * X]); P = P[np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > .5]][:-1]
-            c = np.array(lin(col or OWN[mat]) if col is None or isinstance(col, str) else col) * .72; s.k.sweep(P, s.k.circ(max(2.2, min(4.5, t * .06)), 8 if s.k.fine else 4), (0, 0, 1) if np.ptp(P[:, 2]) < 1 else P.mean(0) - P, mat, closed=True, col=c, ang=75)
+            c = np.array(lin(col or OWN[mat]) if col is None or isinstance(col, str) else col) * .72; c = np.array(lin(cord)) if cord else c; s.k.sweep(P, s.k.circ(max(2.2, min(4.5, t * .06)), 8 if s.k.fine else 4), (0, 0, 1) if np.ptp(P[:, 2]) < 1 else P.mean(0) - P, mat, closed=True, col=c, ang=75)
             for x, y in at:
                 for sg in (1, -1) if s.k.fine else (1,): z = t / 2 * (1 - puff) + t / 2 * puff * (1 - (2 * x) ** 2) * (1 - (2 * y) ** 2) - t * .3; V_, F_ = dome(9, 4) if s.k.fine else dome(10, 5, 7, 2); s.k.add(fn(np.c_[V_[:, 0] + x * w * (1 + (taper - 1) * (y + .5)), V_[:, 1] + y * h, sg * (V_[:, 2] + z)]), [F_ if sg > 0 else F_[:, ::-1]], mat, 75, c, solid=False)
     def seat(s, w, d, y, t=45, **k):                                    # a seat pad lying with its underside at y
@@ -311,7 +311,7 @@ def section(w, d, rnd):
 def sheet(o, it):
     """Everything the page, the order and the drawing need: sizes, description, cut list, weight, centre lines."""
     ps = [(m, p) for m, q in o.k.parts.items() for p in q]; hard = np.concatenate([p[0] for m, p in ps if m[:2] not in ('x-', 'p-')]); hard = hard[hard[:, 0] > 0] if it['pair'] else hard; lo, hi = hard.min(0), hard.max(0); size = hi - lo
-    kg = sum(volume(p) for m, p in ps if m in ('steel', 'bronze', 'metal')) * 7.85e-6; rows = {}
+    kg = sum(volume(p) for m, p in ps if m in ('steel', 'bronze', 'metal', 'copper')) * 7.85e-6; rows = {}
     for P, w, d, rnd, L in o.log: key = (section(w, d, rnd), round(L / 5) * 5, len(P) > 2); rows[key] = rows.get(key, 0) + 1
     cut = [{'profile': s[0], 'len': L, 'qty': q, 'angles': '', 'role': 'огънат' if b else 'прав'} for (s, L, b), q in sorted(rows.items(), key=lambda r: (r[0][0], -r[0][1])) if L > 0]
     for (n, L, W) in o.extra: cut.append({'profile': n, 'len': round(L), 'width': round(W), 'qty': 1, 'angles': '', 'role': 'изрязана плоча'})
