@@ -208,6 +208,9 @@ def main():
     for k in ("FTP_HOST", "FTP_USERNAME", "FTP_PASSWORD", "SITE_URL"):
         if not os.environ.get(k):
             stop(f"{k} is missing. Add it in the repository: Settings > Secrets and variables > Actions.")
+        if os.environ[k] != os.environ[k].strip():   # easily copied along, and the server would refuse it
+            print(f"{k} begins or ends with a space or a new line; it is used without it.")
+            os.environ[k] = os.environ[k].strip()
     site = os.environ["SITE_URL"].rstrip("/") + "/"
     local = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file()}
     if "index.html" not in local or len(local) < 100:
@@ -215,8 +218,9 @@ def main():
 
     try:
         ftp = Ftp(context=context()).start()
-    except ftplib.error_perm:
-        stop("The FTP server refused the user name or the password.")
+    except ftplib.error_perm as e:
+        reply = str(e).replace(os.environ["FTP_USERNAME"], "***").replace(os.environ["FTP_PASSWORD"], "***")
+        stop(f"The FTP server refused to sign in. Its answer: {reply}")
     pre, before = find_folder(ftp, site)
     done = dict(before)
 
